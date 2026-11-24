@@ -30,6 +30,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm format:check
       - run: pnpm build
+      - run: pnpm audit:deps
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
