@@ -2,6 +2,7 @@ import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { Container } from '@/components/ui/Container';
 import { Fit } from '@/components/ui/Fit';
 import { companies } from '@/content/companies';
+import { sectionPaddingCompactClassName } from '@/components/ui/sectionSpacing';
 import { cn } from '@/lib/cn';
 import type { Project } from '@/types/project';
 import { LayerDiagram } from './LayerDiagram';
@@ -13,7 +14,11 @@ export function ProjectSheet({ project }: { project: Project }) {
 
   return (
     <article
-      className={cn(styles.sheet, 'scroll-sheet-edge atmosphere-surface py-14')}
+      className={cn(
+        styles.sheet,
+        'scroll-sheet-edge atmosphere-surface',
+        sectionPaddingCompactClassName,
+      )}
     >
       <AtmosphereFill />
       <Container className="grid gap-x-10 gap-y-10 lg:grid-cols-12">

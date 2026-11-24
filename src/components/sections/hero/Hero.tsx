@@ -29,7 +29,7 @@ export function Hero() {
           className={cn('absolute inset-0 -z-10', seigaihaStyles.patternHero)}
         />
       )}
-      <Container className="flex flex-1 flex-col justify-end pt-28 pb-8 md:pb-10">
+      <Container className="flex flex-1 flex-col justify-end pt-28 pb-12 md:pb-16">
         <div
           className={cn(
             styles.fade,

@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn';
 import { actionControlClassName } from './actionControl';
 import { Fit } from './Fit';
 import { SectionFrame, sectionSurfaceClassName } from './Section';
+import { sectionPaddingCompactClassName } from './sectionSpacing';
 
 interface ContactCtaProps {
   readonly text: string;
@@ -19,7 +20,7 @@ export function ContactCta({ text }: ContactCtaProps) {
   return (
     <aside className={sectionSurfaceClassName}>
       <AtmosphereFill />
-      <SectionFrame>
+      <SectionFrame className={sectionPaddingCompactClassName}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <p className="font-display max-w-[28rem] text-3xl leading-tight font-bold tracking-tight md:text-4xl">
             <Fit>{text}</Fit>

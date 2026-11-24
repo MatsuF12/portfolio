@@ -1,5 +1,6 @@
 import { Fit } from '@/components/ui/Fit';
 import { Section } from '@/components/ui/Section';
+import { blockStackClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { lighthouseReport } from '@/content/lighthouse';
 import { getContent } from '@/i18n/getContent';
@@ -22,7 +23,7 @@ export function Performance() {
           <Fit>{performance.intro.body}</Fit>
         </p>
       </div>
-      <div className="mt-16 md:mt-24">
+      <div className={blockStackClassName}>
         <p className="text-label mb-5 font-mono tracking-[0.08em] uppercase">
           <Fit>{labels.pipelineHeading}</Fit>
         </p>
@@ -43,7 +44,7 @@ export function Performance() {
           />
         </div>
       </div>
-      <div className="mt-16 md:mt-24">
+      <div className={blockStackClassName}>
         <PerformanceAreas />
       </div>
     </Section>

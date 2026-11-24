@@ -5,17 +5,37 @@ import { Fit } from './Fit';
 export function SectionTitle({
   className,
   children,
+  plainOnNarrow = false,
   ...props
-}: ComponentPropsWithoutRef<'h2'>) {
+}: SectionTitleProps) {
   return (
     <h2
       className={cn(
         'reveal-on-scroll font-display text-title leading-[0.98] font-black tracking-[-0.04em] text-balance',
+        plainOnNarrow && 'max-md:whitespace-nowrap',
         className,
       )}
       {...props}
     >
-      {typeof children === 'string' ? <Fit>{children}</Fit> : children}
+      {typeof children === 'string' ? (
+        plainOnNarrow ? (
+          <>
+            <span className="md:hidden">{children}</span>
+            <span className="hidden md:contents">
+              <Fit>{children}</Fit>
+            </span>
+          </>
+        ) : (
+          <Fit>{children}</Fit>
+        )
+      ) : (
+        children
+      )}
     </h2>
   );
+}
+
+interface SectionTitleProps extends ComponentPropsWithoutRef<'h2'> {
+  /** Skip locale-fit sizing on narrow viewports so the line can stay on one row. */
+  readonly plainOnNarrow?: boolean;
 }

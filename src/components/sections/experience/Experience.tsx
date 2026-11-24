@@ -1,4 +1,5 @@
 import { Section } from '@/components/ui/Section';
+import { blockStackClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { getContent } from '@/i18n/getContent';
 import { ExperienceRow } from './ExperienceRow';
@@ -9,7 +10,7 @@ export function Experience() {
   return (
     <Section id="experience" aria-labelledby="experience-title">
       <SectionTitle id="experience-title">{ui.experience.title}</SectionTitle>
-      <ol className="mt-12 md:mt-20">
+      <ol className={blockStackClassName}>
         {experience.map((entry) => (
           <ExperienceRow
             key={entry.companyId}

@@ -1,4 +1,5 @@
 import { Section } from '@/components/ui/Section';
+import { blockStackClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { getContent } from '@/i18n/getContent';
 import { PrimaryExpertise } from './PrimaryExpertise';
@@ -21,7 +22,7 @@ export function TechnicalExpertise() {
       {/* Bottom padding sits inside the stage so overflow clips on the sheet edge. */}
       <div className="relative pb-20 md:pb-32">
         <SectionTitle id="stack-title">{ui.stack.title}</SectionTitle>
-        <div className="mt-12 md:mt-20">
+        <div className={blockStackClassName}>
           {primary.map((group) => (
             <PrimaryExpertise key={group.id} group={group} />
           ))}

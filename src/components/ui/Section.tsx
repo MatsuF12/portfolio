@@ -3,6 +3,7 @@ import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { cn } from '@/lib/cn';
 import { Container } from './Container';
 import styles from './section.module.css';
+import { sectionPaddingClassName } from './sectionSpacing';
 
 /** Classes for an opaque section that shows the fixed atmosphere. */
 export const sectionSurfaceClassName = cn(styles.section, 'atmosphere-surface');
@@ -34,7 +35,7 @@ export function SectionFrame({
   return (
     <div className={styles.clip}>
       <div className={cn(styles.sheet, 'scroll-sheet-edge')}>
-        <Container className={cn('py-20 md:py-32', className)}>
+        <Container className={cn(sectionPaddingClassName, className)}>
           {children}
         </Container>
       </div>

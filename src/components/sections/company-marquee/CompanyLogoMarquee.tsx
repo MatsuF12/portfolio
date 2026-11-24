@@ -1,8 +1,10 @@
 import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { CompanyLogo } from '@/components/logos/CompanyLogo';
 import { Marquee } from '@/components/motion/marquee/Marquee';
+import { cn } from '@/lib/cn';
 import { Fit } from '@/components/ui/Fit';
 import { marqueeCompanyIds } from '@/content/companies';
+import { sectionPaddingCompactClassName } from '@/components/ui/sectionSpacing';
 import { getContent } from '@/i18n/getContent';
 
 const HEADING_ID = 'companies-heading';
@@ -20,7 +22,11 @@ export function CompanyLogoMarquee() {
     <section
       id="companies"
       aria-labelledby={HEADING_ID}
-      className="atmosphere-surface section-sheet-end text-ink-muted border-line border-t py-10 [--logo-height:1.75rem] md:py-4 md:[--logo-height:2.25rem]"
+      className={cn(
+        'atmosphere-surface section-sheet-end text-ink-muted border-line border-t',
+        sectionPaddingCompactClassName,
+        '[--logo-height:1.75rem] md:[--logo-height:2.25rem]',
+      )}
     >
       <AtmosphereFill />
       <Marquee

@@ -32,6 +32,12 @@
   /* Height of the fixed header, for anything that has to clear it. */
   --header-height: 4.75rem;
 
+  /*
+   * Vertical rhythm (Tailwind mirrors in sectionSpacing.ts):
+   * main sections py-20 md:py-32; compact strips py-12 md:py-16;
+   * title→body mt-10 md:mt-12; inner blocks mt-12 md:mt-20.
+   */
+
   --display-weight: 900;
   --display-tracking: -0.045em;
   --display-leading: 0.94;
