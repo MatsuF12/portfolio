@@ -27,7 +27,6 @@ export const ui = {
     pause: 'Pausar',
     play: 'Reproducir',
   },
-  about: { portrait: 'Retrato próximamente' },
   performance: {
     pipelineHeading: 'Cómo llega esta página a tu pantalla',
     labCaption: 'Lighthouse, escritorio, build de producción local',

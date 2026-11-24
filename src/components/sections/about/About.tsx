@@ -1,8 +1,10 @@
 import { Fit } from '@/components/ui/Fit';
+import { cn } from '@/lib/cn';
 import { Section } from '@/components/ui/Section';
+import { titleToBodyClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { getContent } from '@/i18n/getContent';
-import { PortraitPlaceholder } from './PortraitPlaceholder';
+import { AboutPortrait } from './AboutPortrait';
 
 export function About() {
   const { about } = getContent();
@@ -12,11 +14,18 @@ export function About() {
     <Section id="about" aria-labelledby="about-title">
       <div className="grid gap-y-8 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-0">
         <div className="md:col-span-7 md:col-start-6 md:row-start-1">
-          <SectionTitle id="about-title">{about.heading}</SectionTitle>
+          <SectionTitle id="about-title" plainOnNarrow>
+            {about.heading}
+          </SectionTitle>
         </div>
-        <PortraitPlaceholder className="max-md:max-w-96 md:col-span-4 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-3" />
+        <AboutPortrait className="max-md:max-w-96 md:col-span-4 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-3" />
         <div className="md:col-span-7 md:col-start-6 md:row-start-2">
-          <p className="text-lead max-w-[38rem] text-pretty md:mt-10">
+          <p
+            className={cn(
+              'text-lead max-w-[38rem] text-pretty max-md:mt-0',
+              titleToBodyClassName,
+            )}
+          >
             <Fit>{lead}</Fit>
           </p>
           {paragraphs.map((paragraph) => (

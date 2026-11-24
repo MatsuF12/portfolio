@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import { CompanyLogo } from '@/components/logos/CompanyLogo';
 import { Fit } from '@/components/ui/Fit';
 import { companies } from '@/content/companies';
@@ -58,12 +58,12 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
       </div>
       <div className={styles.visual}>
         {company.image ? (
-          <Image
+          <OptimizedImage
+            preset="experience"
             src={company.image}
             alt=""
             width={800}
             height={500}
-            sizes="(min-width: 48rem) 30vw, 100vw"
             className={styles.image}
           />
         ) : (

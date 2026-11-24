@@ -23,7 +23,6 @@ export interface UiStrings {
     readonly pause: string;
     readonly play: string;
   };
-  readonly about: { readonly portrait: string };
   readonly performance: {
     readonly pipelineHeading: string;
     readonly labCaption: string;
