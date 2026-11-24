@@ -1,4 +1,5 @@
 import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
+import { FooterLocalTime } from '@/components/layout/FooterLocalTime.client';
 import { Fit } from '@/components/ui/Fit';
 import { SectionFrame, sectionSurfaceClassName } from '@/components/ui/Section';
 import { sectionPaddingCompactClassName } from '@/components/ui/sectionSpacing';
@@ -12,13 +13,17 @@ export function SiteFooter() {
     <footer className={sectionSurfaceClassName}>
       <AtmosphereFill />
       <SectionFrame className={sectionPaddingCompactClassName}>
-        <div className="text-label text-ink-muted flex flex-wrap items-center justify-between gap-4 font-mono tracking-[0.08em] uppercase">
-          <p>
+        <div className="text-label text-ink-muted grid grid-cols-1 items-center gap-y-3 gap-x-4 font-mono tracking-[0.08em] uppercase sm:grid-cols-[1fr_auto_1fr]">
+          <p className="text-center sm:text-left">
             {profile.name}, <Fit inline>{meta.location}</Fit>
           </p>
+          <FooterLocalTime
+            label={ui.footerLocalTime}
+            className="justify-self-center text-center"
+          />
           <a
             href="#main"
-            className="hover:text-ink py-3 text-right transition-colors"
+            className="hover:text-ink justify-self-center py-3 transition-colors sm:justify-self-end sm:text-right"
           >
             <Fit inline>{ui.backToTop}</Fit>
           </a>

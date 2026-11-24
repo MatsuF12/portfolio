@@ -10,6 +10,7 @@ export interface UiStrings {
   readonly menu: string;
   readonly close: string;
   readonly backToTop: string;
+  readonly footerLocalTime: string;
   readonly nav: Record<NavId, string>;
   readonly hero: {
     readonly scroll: string;

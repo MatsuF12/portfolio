@@ -8,6 +8,7 @@ export const ui = {
   menu: 'Menú',
   close: 'Cerrar',
   backToTop: 'Volver arriba',
+  footerLocalTime: 'Mi hora local',
   nav: {
     about: 'Sobre mí',
     performance: 'Rendimiento',
