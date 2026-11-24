@@ -38,7 +38,10 @@ export function About() {
           ))}
           <ul className="border-line text-label mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-5 font-mono tracking-[0.08em] uppercase">
             {about.highlights.map((highlight) => (
-              <li key={highlight}>
+              <li
+                key={highlight}
+                className="hover:text-accent transition-colors"
+              >
                 <Fit>{highlight}</Fit>
               </li>
             ))}

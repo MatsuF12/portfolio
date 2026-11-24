@@ -19,7 +19,7 @@ export function LayerDiagram({ layers }: { layers: readonly ProjectLayer[] }) {
               {nodes.map((node) => (
                 <li
                   key={node}
-                  className="bg-canvas border-ink-muted text-label border border-dashed px-3 py-2.5 text-center font-mono"
+                  className="bg-canvas border-ink-muted text-label hover:text-accent border border-dashed px-3 py-2.5 text-center font-mono transition-colors"
                 >
                   <Fit>{node}</Fit>
                 </li>

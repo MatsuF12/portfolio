@@ -39,7 +39,12 @@ export function ProjectSheet({ project }: { project: Project }) {
           <LayerDiagram layers={project.layers} />
           <ul className="text-label mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono">
             {project.stack.map((technology) => (
-              <li key={technology}>{technology}</li>
+              <li
+                key={technology}
+                className="hover:text-accent transition-colors"
+              >
+                {technology}
+              </li>
             ))}
           </ul>
         </div>

@@ -42,7 +42,10 @@ export function ProjectFacts({
         <dd className="mt-2">
           <ul className="grid gap-x-10 sm:grid-cols-2">
             {contributions.map((contribution) => (
-              <li key={contribution} className="border-line border-t py-2.5">
+              <li
+                key={contribution}
+                className="border-line hover:text-accent border-t py-2.5 transition-colors"
+              >
                 <Fit>{contribution}</Fit>
               </li>
             ))}
