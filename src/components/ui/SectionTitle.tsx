@@ -19,12 +19,7 @@ export function SectionTitle({
     >
       {typeof children === 'string' ? (
         plainOnNarrow ? (
-          <>
-            <span className="md:hidden">{children}</span>
-            <span className="hidden md:inline">
-              <Fit>{children}</Fit>
-            </span>
-          </>
+          <PlainOnNarrowTitle text={children} />
         ) : (
           <Fit>{children}</Fit>
         )
@@ -38,4 +33,38 @@ export function SectionTitle({
 interface SectionTitleProps extends ComponentPropsWithoutRef<'h2'> {
   /** Skip locale-fit sizing on narrow viewports so the line can stay on one row. */
   readonly plainOnNarrow?: boolean;
+}
+
+function PlainOnNarrowTitle({ text }: { readonly text: string }) {
+  const lines = text.split('\n');
+
+  if (lines.length === 1) {
+    return (
+      <>
+        <span className="md:hidden">{text}</span>
+        <span className="hidden md:inline">
+          <Fit>{text}</Fit>
+        </span>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <span className="md:hidden">
+        {lines.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </span>
+      <span className="hidden md:inline">
+        {lines.map((line) => (
+          <span key={line} className="block">
+            <Fit>{line}</Fit>
+          </span>
+        ))}
+      </span>
+    </>
+  );
 }
