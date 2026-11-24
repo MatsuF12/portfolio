@@ -10,7 +10,12 @@ import type { Company } from '@/types/company';
 import type { ExperienceEntry } from '@/types/experience';
 import styles from './experience.module.css';
 
-export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
+export function ExperienceRow({
+  entry,
+  previouslyLabel,
+  previewHint,
+  previewSite,
+}: ExperienceRowProps) {
   const [currentRole, ...previousRoles] = entry.roles;
   const company: Company = companies[entry.companyId];
   const locale = getRequestLocale();
@@ -21,7 +26,7 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
       tabIndex={0}
       className={cn(
         styles.row,
-        'border-line group grid gap-x-10 gap-y-6 border-t py-8 md:grid-cols-3 md:py-10',
+        'border-line group grid gap-x-10 gap-y-4 border-t py-8 md:grid-cols-3 md:gap-y-6 md:py-10',
       )}
     >
       <div>
@@ -58,14 +63,33 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
       </div>
       <div className={styles.visual}>
         {company.image ? (
-          <OptimizedImage
-            preset="experience"
-            src={company.image}
-            alt=""
-            width={800}
-            height={500}
-            className={styles.image}
-          />
+          <>
+            <OptimizedImage
+              preset="experience"
+              src={company.image}
+              alt=""
+              width={800}
+              height={500}
+              className={styles.image}
+              style={
+                company.experienceImageObjectPosition
+                  ? { objectPosition: company.experienceImageObjectPosition }
+                  : undefined
+              }
+            />
+            <div className={styles.revealCue} aria-hidden="true">
+              <span className={styles.revealIcon} />
+              <span className="text-label font-mono tracking-[0.08em] uppercase">
+                <Fit>{previewSite}</Fit>
+              </span>
+              <span className={styles.revealHint}>
+                <Fit>{previewHint}</Fit>
+              </span>
+              <span className={styles.revealCompany}>
+                <Fit>{company.name}</Fit>
+              </span>
+            </div>
+          </>
         ) : (
           <div className={styles.placeholder}>
             <span className="text-label font-mono tracking-[0.08em] uppercase">
@@ -74,12 +98,9 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
           </div>
         )}
       </div>
-      <ul className="md:text-right">
+      <ul className={cn(styles.focusList, 'md:text-right')}>
         {entry.focus.map((item) => (
-          <li
-            key={item}
-            className="border-line border-b py-2.5 first:pt-0 last:border-b-0"
-          >
+          <li key={item}>
             <Fit>{item}</Fit>
           </li>
         ))}
@@ -91,6 +112,8 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
 interface ExperienceRowProps {
   readonly entry: ExperienceEntry;
   readonly previouslyLabel: string;
+  readonly previewHint: string;
+  readonly previewSite: string;
 }
 
 function previouslyVariants(

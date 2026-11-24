@@ -2,6 +2,20 @@
   outline: none;
 }
 
+.focusList {
+  display: flex;
+  flex-direction: column;
+}
+
+.focusList > li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.625rem;
+}
+
+.focusList > li:last-child {
+  border-bottom: none;
+}
+
 /*
  * Every company picture sits in the same frame: rounded like the portrait,
  * tinted toward the canvas and faded at the bottom, so screenshots of very
@@ -13,6 +27,8 @@
   position: relative;
   isolation: isolate;
   align-self: start;
+  width: 100%;
+  aspect-ratio: 8 / 5;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--visual-radius);
@@ -55,20 +71,27 @@
   transition: opacity 500ms ease-out;
 }
 
-.image,
 .placeholder {
-  display: block;
+  display: flex;
   width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 5;
+  height: 100%;
+  min-height: 100%;
+  align-items: flex-end;
+  padding: 0.75rem;
+  color: var(--ink-muted);
 }
 
 /* Toned down at rest so five different brands do not fight the page. */
 .image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top;
   filter: grayscale(1) contrast(0.9) brightness(0.8);
-  transform: scale(1.02);
+  transform: none;
   transition:
     filter 500ms ease-out,
     transform 700ms var(--ease-out-expo);
@@ -82,13 +105,55 @@
 .row:hover .image,
 .row:focus-within .image {
   filter: grayscale(1) contrast(0.95) brightness(0.9);
-  transform: none;
 }
 
-.placeholder {
-  display: flex;
-  align-items: flex-end;
-  padding: 0.75rem;
+/*
+ * Desktop pointer: invite hover before the clip-path reveal. Hidden on touch and
+ * when reduced motion forces the image to stay open (no surprise motion).
+ */
+.revealCue {
+  display: none;
+}
+
+.revealIcon {
+  position: relative;
+  width: 2.75rem;
+  height: 1.65rem;
+  border: 1px solid rgb(236 231 218 / 0.32);
+  border-radius: 0.35rem;
+  box-shadow:
+    inset 0 1px 0 rgb(236 231 218 / 0.12),
+    0 0 0 1px rgb(11 18 32 / 0.35);
+}
+
+.revealIcon::before {
+  content: '';
+  position: absolute;
+  margin-top: 0.45rem;
+  margin-left: 0.45rem;
+  width: 1.85rem;
+  height: 0.5rem;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(236 231 218 / 0.22),
+    rgb(236 231 218 / 0.08)
+  );
+  box-shadow:
+    0 0.4rem 0 -0.05rem rgb(236 231 218 / 0.14),
+    0 0.8rem 0 -0.05rem rgb(236 231 218 / 0.1);
+}
+
+.revealHint {
+  font-family: var(--font-sans-face), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.revealCompany {
+  font-size: 0.75rem;
   color: var(--ink-muted);
 }
 
@@ -98,23 +163,72 @@
  * do narrow windows, where a collapsed picture would leave a hole in the row.
  */
 @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
-  .visual {
+  .revealCue {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    text-align: center;
+    border: 1px dashed rgb(236 231 218 / 0.28);
+    border-radius: inherit;
+    background: rgb(17 26 44 / 0.82);
+    box-shadow: inset 0 1px 0 rgb(236 231 218 / 0.1);
+    transition:
+      opacity 450ms var(--ease-out-expo),
+      visibility 450ms;
+  }
+
+  .revealIcon {
+    flex-shrink: 0;
+    animation: revealFloat 2.8s ease-in-out infinite;
+  }
+
+  .image {
     clip-path: inset(0 0 100% 0 round var(--visual-radius));
     transition:
       clip-path 500ms var(--ease-out-expo),
-      border-color 500ms ease-out;
+      filter 500ms ease-out,
+      transform 700ms var(--ease-out-expo);
   }
 
-  .row:hover .visual,
-  .row:focus-within .visual {
+  .row:hover .image,
+  .row:focus-within .image {
     clip-path: inset(0 0 0 0 round var(--visual-radius));
+  }
+
+  .row:hover .revealCue,
+  .row:focus-within .revealCue {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes revealFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.2rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .visual {
+  .image {
     clip-path: none;
-    transition: none;
+  }
+
+  .revealCue {
+    display: none;
   }
 
   .visual::after,

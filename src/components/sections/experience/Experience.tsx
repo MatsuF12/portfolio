@@ -10,12 +10,20 @@ export function Experience() {
   return (
     <Section id="experience" aria-labelledby="experience-title">
       <SectionTitle id="experience-title">{ui.experience.title}</SectionTitle>
-      <ol className={blockStackClassName}>
+      <p id="experience-preview-hint" className="sr-only">
+        {ui.experience.previewSectionHint}
+      </p>
+      <ol
+        className={blockStackClassName}
+        aria-describedby="experience-preview-hint"
+      >
         {experience.map((entry) => (
           <ExperienceRow
             key={entry.companyId}
             entry={entry}
             previouslyLabel={ui.experience.previously}
+            previewHint={ui.experience.previewHint}
+            previewSite={ui.experience.previewSite}
           />
         ))}
       </ol>
