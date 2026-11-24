@@ -1,0 +1,40 @@
+import { CompanyLogo } from '@/components/logos/CompanyLogo';
+import { Marquee } from '@/components/motion/marquee/Marquee';
+import { marqueeCompanyIds } from '@/content/companies';
+import { getContent } from '@/i18n/getContent';
+
+const HEADING_ID = 'companies-heading';
+
+export function CompanyLogoMarquee() {
+  const { companies } = getContent().ui;
+  const logos = marqueeCompanyIds.map((companyId) => (
+    <CompanyLogo key={companyId} companyId={companyId} />
+  ));
+  const logoReferences = marqueeCompanyIds.map((companyId) => (
+    <CompanyLogo key={companyId} companyId={companyId} asReference />
+  ));
+
+  return (
+    <section
+      id="companies"
+      aria-labelledby={HEADING_ID}
+      className="border-line text-ink-muted border-y py-10 [--logo-height:1.75rem] md:py-4 md:[--logo-height:2.25rem]"
+    >
+      <Marquee
+        items={logos}
+        cloneItems={logoReferences}
+        pauseLabel={companies.pauseLabel}
+        pauseText={companies.pause}
+        playText={companies.play}
+        header={
+          <h2
+            id={HEADING_ID}
+            className="text-label font-mono tracking-[0.08em] uppercase"
+          >
+            {companies.heading}
+          </h2>
+        }
+      />
+    </section>
+  );
+}

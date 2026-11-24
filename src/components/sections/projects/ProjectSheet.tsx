@@ -1,0 +1,48 @@
+import { Container } from '@/components/ui/Container';
+import { companies } from '@/content/companies';
+import { cn } from '@/lib/cn';
+import type { Project } from '@/types/project';
+import { LayerDiagram } from './LayerDiagram';
+import { ProjectFacts } from './ProjectFacts';
+import styles from './projects.module.css';
+
+export function ProjectSheet({ project }: { project: Project }) {
+  const company = project.companyId && companies[project.companyId];
+
+  return (
+    <article
+      className={cn(styles.sheet, 'scroll-sheet-edge bg-canvas py-14')}
+    >
+      <Container className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
+        <header className="lg:col-span-7">
+          {company && (
+            <p className="text-label text-ink-muted mb-4 font-mono tracking-[0.08em] uppercase">
+              {company.name}
+            </p>
+          )}
+          <h3 className="font-display text-4xl leading-none font-black tracking-[-0.03em] md:text-6xl">
+            {project.title}
+          </h3>
+          <p className="text-lead text-ink-muted mt-6 max-w-[40rem] text-pretty">
+            {project.overview}
+          </p>
+        </header>
+        <div className="lg:col-span-5 lg:row-span-2">
+          <LayerDiagram layers={project.layers} />
+          <ul className="text-label mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono">
+            {project.stack.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:col-span-7">
+          <ProjectFacts
+            challenge={project.challenge}
+            approach={project.approach}
+            contributions={project.contributions}
+          />
+        </div>
+      </Container>
+    </article>
+  );
+}

@@ -1,0 +1,89 @@
+.headline {
+  font-family: var(--font-sans-face), sans-serif;
+  font-size: var(--text-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+}
+
+.line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  animation: rise var(--duration-reveal) var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--line-index) * var(--stagger));
+}
+
+.fade {
+  animation: fade 900ms ease-out backwards;
+  animation-delay: 500ms;
+}
+
+/*
+ * What sits under the headline comes in after it, one element at a time, so
+ * the entrance reads as a wave moving down the hero.
+ */
+.wave {
+  animation: wave 900ms var(--ease-out-expo) backwards;
+  animation-delay: calc(
+    var(--wave-start) + var(--wave-step, 0) * var(--stagger)
+  );
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes wave {
+  from {
+    opacity: var(--wave-from, 0);
+    transform: translateY(1.5rem);
+  }
+}
+
+/*
+ * The description is the largest text in the first screen. It starts dimmed
+ * instead of invisible, so it is painted with the first frame and the wave
+ * does not push the largest contentful paint back.
+ */
+.dimmedStart {
+  --wave-from: 0.4;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.cueLine {
+  transform-origin: top;
+  animation: drop 2.4s var(--ease-out-expo) infinite;
+}
+
+@keyframes drop {
+  0% {
+    transform: scaleY(0);
+  }
+  60%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner,
+  .fade,
+  .wave,
+  .cueLine {
+    animation: none;
+  }
+}

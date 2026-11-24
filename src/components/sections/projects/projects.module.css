@@ -1,0 +1,20 @@
+/*
+ * Sheets stack over each other while scrolling. Sticky is limited to roomy
+ * viewports: a sticky sheet taller than the screen would hide its own end.
+ * Each one stops under the fixed header, so its first line stays readable.
+ */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .sheet {
+    position: sticky;
+    top: var(--header-height);
+    min-height: calc(100svh - var(--header-height));
+  }
+}
+
+.blueprint {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: -1px -1px;
+}

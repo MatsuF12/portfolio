@@ -1,0 +1,75 @@
+/*
+ * The stage lies over the content instead of taking room of its own. Logos
+ * leave from under its bottom edge, which is also where they are cut off.
+ */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.logo {
+  position: absolute;
+  top: 100%;
+  left: var(--x);
+  width: 3.25rem;
+  margin-top: 1rem;
+  fill: var(--ink);
+  /* A soft edge in the page colour keeps a logo legible over the text. */
+  filter: drop-shadow(0 0 0.5rem var(--canvas));
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * Two nested movements: the outer span handles the sideways drift and the
+ * spin, the inner svg handles the throw, so the arc reads as one gesture.
+ * The flight has to fit in the interval between throws, delay included.
+ */
+.stage[data-playing] .logo[data-flying] {
+  animation: drift 3.2s linear var(--delay) both;
+}
+
+.stage[data-playing] .logo[data-flying] svg {
+  animation: toss 3.2s var(--delay) both;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(var(--drift)) rotate(var(--spin));
+  }
+}
+
+/* Fast off the ground and slowing to the peak, then gathering speed down. */
+@keyframes toss {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  48% {
+    transform: translateY(calc(-1 * (var(--peak) * 1cqh + 5rem)));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .logo {
+    width: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    display: none;
+  }
+}
