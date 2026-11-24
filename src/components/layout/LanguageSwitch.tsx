@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SET_LOCALE_PARAM } from '@/i18n/detectLocale';
 import { getContent } from '@/i18n/getContent';
 import { localeInfo, locales } from '@/i18n/locales';
 import { getRequestLocale } from '@/i18n/requestLocale';
@@ -22,7 +23,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
           return (
             <li key={locale}>
               <Link
-                href={path}
+                href={`${path}?${SET_LOCALE_PARAM}=${locale}`}
                 prefetch={false}
                 hrefLang={htmlLang}
                 lang={htmlLang}
