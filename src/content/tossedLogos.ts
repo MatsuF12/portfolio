@@ -1,8 +1,3 @@
-/**
- * Logos thrown across the Stack section, four at a time, in this order. The
- * first three open the loop. `slug` is the simple-icons name, or a key of the
- * local paths for marks that package does not ship.
- */
 export const tossedLogos = [
   { slug: 'nextdotjs', name: 'Next.js' },
   { slug: 'claude', name: 'Claude' },

@@ -6,19 +6,13 @@ import { useRotatingIndex } from '@/hooks/useRotatingIndex';
 import type { TossedLogo } from './TossedLogos';
 import styles from './tossed-logos.module.css';
 
-/** Logos thrown together. */
 const BATCH_SIZE = 4;
-/** Time between one throw and the next. The flight in the CSS fits in it. */
 const INTERVAL_MS = 3600;
 
 interface TossedStageProps {
   readonly logos: readonly TossedLogo[];
 }
 
-/**
- * Throws the logos over the content it covers, a batch at a time, on a loop.
- * It only runs while it is on screen.
- */
 export function TossedStage({ logos }: TossedStageProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useInView(ref, { once: false, threshold: 0.15 });
@@ -32,14 +26,14 @@ export function TossedStage({ logos }: TossedStageProps) {
       className={styles.stage}
       aria-hidden="true"
     >
-      {logos.map(({ name, path }, index) => (
+      {logos.map(({ name, path, color }, index) => (
         <span
           key={name}
           className={styles.logo}
           data-flying={
             Math.floor(index / BATCH_SIZE) === flyingBatch || undefined
           }
-          style={flight(index)}
+          style={{ ...flight(index), '--logo-color': color } as CSSProperties}
         >
           <svg viewBox="0 0 24 24">
             <path d={path} fillRule="evenodd" />
@@ -50,7 +44,6 @@ export function TossedStage({ logos }: TossedStageProps) {
   );
 }
 
-/** Where a logo leaves from, how high it goes and how it turns. */
 function flight(index: number): CSSProperties {
   const batch = Math.floor(index / BATCH_SIZE);
   const slot = index % BATCH_SIZE;
