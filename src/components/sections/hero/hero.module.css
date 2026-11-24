@@ -1,23 +1,58 @@
 .headline {
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-sans-face), sans-serif;
   font-size: var(--text-display);
   font-weight: var(--display-weight);
   letter-spacing: var(--display-tracking);
   line-height: var(--display-leading);
+  overflow-wrap: anywhere;
 }
 
 .line {
   display: block;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: visible;
   overflow-y: clip;
   overflow-clip-margin: 0.12em;
   padding-bottom: 0.08em;
 }
 
+@media (max-width: 24.9375rem) {
+  .headline {
+    font-size: clamp(1.875rem, 9.35vw + 0.4rem, 2.875rem);
+    letter-spacing: var(--display-tracking);
+  }
+}
+
+@media (min-width: 25rem) and (max-width: 47.99rem) {
+  .headline {
+    /*
+     * Approaches --text-display min (3.25rem) on phablets; each line may wrap
+     * below md without clipping the longest PT/ES copy.
+     */
+    font-size: clamp(2.125rem, 10.25vw + 0.2rem, 3.25rem);
+    letter-spacing: var(--display-tracking);
+  }
+}
+
 .lineInner {
   display: block;
   animation: rise var(--duration-reveal) var(--ease-out-expo) backwards;
   animation-delay: calc(var(--line-index) * var(--stagger));
+}
+
+.lineText {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .lineText {
+    white-space: nowrap;
+  }
 }
 
 .fade {

@@ -2,10 +2,6 @@ import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 
-function asHeadlineRow(text: string): string {
-  return text.replace(/\s+/g, '\u00A0');
-}
-
 export function HeroHeadline({ lines }: { lines: readonly string[] }) {
   return (
     <h1 data-component="HeroHeadline" className={styles.headline}>
@@ -21,7 +17,7 @@ export function HeroHeadline({ lines }: { lines: readonly string[] }) {
             className={styles.lineInner}
             style={{ '--line-index': index } as CSSProperties}
           >
-            {asHeadlineRow(line)}
+            <span className={styles.lineText}>{line}</span>
           </span>
         </span>
       ))}
