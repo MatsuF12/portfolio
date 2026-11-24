@@ -12,14 +12,14 @@ export function About() {
 
   return (
     <Section id="about" aria-labelledby="about-title">
-      <div className="grid gap-y-8 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-0">
-        <div className="md:col-span-7 md:col-start-6 md:row-start-1">
+      <div className="grid min-w-0 gap-y-8 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-0">
+        <div className="min-w-0 md:col-span-7 md:col-start-6 md:row-start-1">
           <SectionTitle id="about-title" plainOnNarrow>
             {about.heading}
           </SectionTitle>
         </div>
-        <AboutPortrait className="max-md:max-w-96 md:col-span-4 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-3" />
-        <div className="md:col-span-7 md:col-start-6 md:row-start-2">
+        <AboutPortrait className="min-w-0 max-md:w-full max-md:max-w-full md:col-span-4 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-3" />
+        <div className="min-w-0 md:col-span-7 md:col-start-6 md:row-start-2">
           <p
             className={cn(
               'text-lead max-w-[38rem] text-pretty max-md:mt-0',
