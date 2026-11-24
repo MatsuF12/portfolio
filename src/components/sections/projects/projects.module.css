@@ -4,7 +4,11 @@
  * Each one stops under the fixed header, so its first line stays readable.
  */
 @media (min-width: 64rem) and (min-height: 50rem) {
-  .sheet {
+  /*
+   * Beats `.scroll-sheet-edge { position: relative }` in the global bundle,
+   * which loads after this module in production and was canceling sticky.
+   */
+  .sheet:global(.scroll-sheet-edge) {
     position: sticky;
     top: var(--header-height);
     min-height: calc(100svh - var(--header-height));
