@@ -2,7 +2,11 @@
 
 import { useRef } from 'react';
 import { lighthouseReport } from '@/content/lighthouse';
-import { useCountAnimation } from '@/hooks/useCountAnimation';
+import {
+  gridStaggerDelayMs,
+  useCountAnimation,
+} from '@/hooks/useCountAnimation';
+import { useGridColumnCount } from '@/hooks/useGridColumnCount';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
 import { rate, ratingAlong, RATING_COLOR } from '@/lib/rating';
@@ -22,6 +26,7 @@ export function ScoreGrid({
 }: ScoreGridProps) {
   const ref = useRef<HTMLDListElement>(null);
   const isVisible = useInView(ref);
+  const columns = useGridColumnCount(2, 4);
 
   return (
     <div className="border-line border-y py-8">
@@ -32,13 +37,14 @@ export function ScoreGrid({
         ref={ref}
         className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4"
       >
-        {lighthouseReport.scores.map((score) => (
+        {lighthouseReport.scores.map((score, index) => (
           <ScoreItem
             key={score.id}
             score={score}
             label={scoreLabels[score.id] ?? score.label}
             ratingLabels={ratingLabels}
             active={isVisible}
+            delayMs={gridStaggerDelayMs(index, columns)}
           />
         ))}
       </dl>
@@ -51,10 +57,22 @@ interface ScoreItemProps {
   readonly label: string;
   readonly ratingLabels: Readonly<Record<Rating, string>>;
   readonly active: boolean;
+  readonly delayMs: number;
 }
 
-function ScoreItem({ score, label, ratingLabels, active }: ScoreItemProps) {
-  const { value, progress } = useCountAnimation(0, score.value, active);
+function ScoreItem({
+  score,
+  label,
+  ratingLabels,
+  active,
+  delayMs,
+}: ScoreItemProps) {
+  const { value, progress } = useCountAnimation(
+    0,
+    score.value,
+    active,
+    delayMs,
+  );
   const finalRating = rate(score.value, score.thresholds, score.higherIsBetter);
   const shown = ratingAlong(progress, finalRating);
 

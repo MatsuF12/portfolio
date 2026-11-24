@@ -1,8 +1,13 @@
 'use client';
 
 import { useRef } from 'react';
-import { useCountAnimation } from '@/hooks/useCountAnimation';
+import {
+  gridStaggerDelayMs,
+  useCountAnimation,
+} from '@/hooks/useCountAnimation';
+import { useGridColumnCount } from '@/hooks/useGridColumnCount';
 import { useInView } from '@/hooks/useInView';
+import { useStaggeredGate } from '@/hooks/useStaggeredGate';
 import { useWebVitals, type WebVitalName } from '@/hooks/useWebVitals';
 import { formatWebVital } from '@/lib/formatWebVital';
 import { cn } from '@/lib/cn';
@@ -67,6 +72,7 @@ export function WebVitals({
   const readings = useWebVitals();
   const ref = useRef<HTMLDListElement>(null);
   const isVisible = useInView(ref);
+  const columns = useGridColumnCount(2, 5);
 
   return (
     <div className="mt-10">
@@ -77,14 +83,15 @@ export function WebVitals({
         ref={ref}
         className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 font-mono md:grid-cols-5"
       >
-        {VITALS.map((vital) => (
+        {VITALS.map((vital, index) => (
           <VitalItem
             key={vital.name}
             vital={vital}
             reading={readings[vital.name]}
             pendingLabel={pendingLabels[vital.pending]}
             ratingLabels={ratingLabels}
-            active={isVisible}
+            inView={isVisible}
+            delayMs={gridStaggerDelayMs(index, columns)}
           />
         ))}
       </dl>
@@ -97,7 +104,8 @@ interface VitalItemProps {
   readonly reading: number | undefined;
   readonly pendingLabel: string;
   readonly ratingLabels: Readonly<Record<Rating, string>>;
-  readonly active: boolean;
+  readonly inView: boolean;
+  readonly delayMs: number;
 }
 
 function VitalItem({
@@ -105,13 +113,14 @@ function VitalItem({
   reading,
   pendingLabel,
   ratingLabels,
-  active,
+  inView,
+  delayMs,
 }: VitalItemProps) {
-  const ready = active && reading !== undefined;
+  const staggerOpen = useStaggeredGate(inView, delayMs);
   const { value, progress } = useCountAnimation(
     vital.origin,
     reading ?? vital.origin,
-    ready,
+    staggerOpen && reading !== undefined,
   );
   const finalRating =
     reading === undefined ? undefined : rate(reading, vital.thresholds, false);
