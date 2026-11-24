@@ -1,10 +1,11 @@
 import type { PageMeta } from '@/types/content';
 
 export const meta = {
-  title: 'Fabio Matsumoto, Engenheiro Full Stack Sênior',
+  title:
+    'Matsu · Portfólio Full Stack com foco em frontend | Fabio Matsumoto',
   description:
-    'Engenheiro com foco em frontend que constrói aplicações React e Next.js, com atenção a performance, design systems e e-commerce.',
+    'Engenheiro full stack sênior em São Paulo (BRT). React, Next.js, design systems, e-commerce e performance em produção. Aberto a remoto.',
   location: 'São Paulo, Brasil',
   ogImageAlt:
-    'Fabio Matsumoto, Engenheiro Full Stack Sênior em São Paulo, Brasil',
+    'Fabio Matsumoto (Matsu), prévia do portfólio de engenharia full stack',
 } as const satisfies PageMeta;

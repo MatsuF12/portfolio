@@ -7,7 +7,8 @@ import { localeInfo, locales, type Locale } from '@/i18n/locales';
 export function buildMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
   const { path, openGraph } = localeInfo[locale];
-  const ogImageUrl = site.ogImage.path;
+  const pageUrl = new URL(path, site.url).toString();
+  const ogImageUrl = new URL(site.ogImage.path, site.url).toString();
 
   return {
     metadataBase: new URL(site.url),
@@ -31,16 +32,18 @@ export function buildMetadata(locale: Locale): Metadata {
     },
     openGraph: {
       type: 'website',
-      url: path,
+      url: pageUrl,
       title: meta.title,
       description: meta.description,
       locale: openGraph,
-      siteName: profile.name,
+      siteName: `${profile.name} · ${profile.fullName}`,
       images: [
         {
           url: ogImageUrl,
+          secureUrl: ogImageUrl,
           width: site.ogImage.width,
           height: site.ogImage.height,
+          type: 'image/jpeg',
           alt: meta.ogImageAlt,
         },
       ],
@@ -49,7 +52,11 @@ export function buildMetadata(locale: Locale): Metadata {
       card: 'summary_large_image',
       title: meta.title,
       description: meta.description,
-      images: [ogImageUrl],
+      images: [{ url: ogImageUrl, alt: meta.ogImageAlt }],
+    },
+    other: {
+      'og:image:width': String(site.ogImage.width),
+      'og:image:height': String(site.ogImage.height),
     },
   };
 }

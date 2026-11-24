@@ -9,16 +9,18 @@ describe('buildMetadata', () => {
   it('exposes title, description, OG image, and Twitter card', () => {
     const metadata = buildMetadata('en');
 
-    expect(metadata.title).toBe('Fabio Matsumoto, Senior Full Stack Engineer');
-    expect(metadata.description).toContain('React and Next.js');
+    expect(metadata.title).toContain('Matsu');
+    expect(metadata.description).toContain('React');
     expect(metadata.openGraph?.images).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          url: '/og/social.jpg',
-          alt: expect.stringContaining('Fabio Matsumoto'),
+          url: 'https://matsuh.me/og/social.jpg',
+          type: 'image/jpeg',
+          alt: expect.stringContaining('Matsu'),
         }),
       ]),
     );
+    expect(metadata.openGraph?.url).toBe('https://matsuh.me/');
     expect(metadata.twitter).toMatchObject({
       card: 'summary_large_image',
     });
