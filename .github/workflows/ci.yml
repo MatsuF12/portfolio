@@ -30,3 +30,25 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm format:check
       - run: pnpm build
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_Ylciy9mvjyv2nnf0neiYAeZt
+      VERCEL_PROJECT_ID: prj_rUrFNzQAGLwFSqNxzj8eAY9yzUBe
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Production deploy
+        run: pnpm dlx vercel@latest deploy --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
