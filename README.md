@@ -1,69 +1,88 @@
 # Portfolio
 
-This is my personal portfolio. I am a frontend-heavy full stack engineer, and the site is a single static page with my work, experience and contact details.
+Personal site for [matsuh.me](https://matsuh.me). I am a frontend-heavy full stack engineer. The app is a single static page per locale with about, performance, experience, selected work, stack and contact.
 
 ## Stack
 
-- Next.js 16 (App Router) and React 19
+- Next.js 16 (App Router, Cache Components) and React 19
 - TypeScript in strict mode
 - Tailwind CSS v4, plus CSS Modules for keyframes and masks
 - pnpm 10 and Node 22
-- ESLint and Prettier
+- ESLint, Prettier, Vitest and Playwright
 
 ## Running locally
 
 ```bash
 pnpm install
-pnpm dev          # development server
-pnpm build        # production build
-pnpm lint         # ESLint
-pnpm typecheck    # tsc --noEmit
-pnpm format       # Prettier, write
-pnpm measure      # rewrite the Lighthouse scores in src/content
+pnpm dev              # development server (http://localhost:3000)
+pnpm build            # production build
+pnpm start            # serve the production build
+pnpm lint             # ESLint
+pnpm typecheck        # tsc --noEmit
+pnpm format           # Prettier, write
+pnpm format:check     # Prettier, check only (same as CI)
+pnpm test             # Vitest unit tests
+pnpm test:e2e         # Playwright (needs a running server)
+pnpm audit:deps       # pnpm audit for production dependencies only
 ```
 
-`pnpm measure` expects `pnpm start` running on port 3200.
+### Scripts
 
-`pnpm format:check` runs Prettier without writing, and CI uses it.
+| Command | Purpose |
+| --- | --- |
+| `pnpm measure` | Lighthouse desktop run; rewrites `src/content/lighthouse.ts`. Start the app on port **3200** first (`PORT=3200 pnpm start`). |
+| `pnpm images:optimize` | Compress images under `public/images/sources/` into WebP under `public/`. |
+| `pnpm audit:mobile-layout` | Playwright spacing audit; writes snapshots under `.playwright-mcp/`. |
+
+`pnpm test:e2e` uses `PLAYWRIGHT_BASE_URL` when set; otherwise it expects `http://localhost:3000`.
+
+## CI
+
+GitHub Actions on every push and pull request: `lint`, `typecheck`, `format:check`, `build`, `audit:deps`. Pushes to `main` deploy to Vercel after checks pass.
 
 ## Project structure
 
 ```text
 src/
-  app/                 one route tree per language, robots and sitemap
+  app/                 routes per locale, robots, sitemap, OG image under public/og/
   components/
     atmosphere/        seigaiha SVG background and page grain
-    layout/            html shell, header, footer, navigation, language switch
+    layout/            html shell, header, footer, local time, navigation
     logos/             company logos as SVG paths
     motion/            marquee (logo belt)
-    pages/             the page itself, shared by every language
+    pages/             HomePage shared by every locale
     sections/          one folder per page section
-    ui/                small shared primitives (Container, Section, Label)
-  content/             facts that are the same in every language
-    en/ pt-br/ es/     copy for each language, one module per section
-  hooks/               pointer, layout measurement and web vitals hooks
+    ui/                shared primitives (Container, Section, Label)
+  config/              image presets, security headers for next.config
+  content/             profile, companies, lighthouse; copy per locale in en/, pt-br/, es/
+  hooks/               pointer, layout measurement and web vitals
   i18n/                locale list, current locale and copy lookup
-  lib/                 small helpers (cn, SEO, vitals formatting)
+  lib/                 helpers (cn, SEO, vitals formatting, ratings)
   styles/              Tailwind entry, tokens, base and motion CSS, fonts
   types/               types for the content modules
+scripts/               lighthouse measure, image optimize, layout audits
 ```
 
 ## Conventions
 
 - One component per file, with named exports only.
-- No barrel files. I import from the file that defines the thing.
-- Portfolio copy and interface labels live in `src/content/<locale>`. Components hold no text of their own.
-- Components are Server Components by default. Client Components carry the `.client.tsx` suffix.
-- CSS Modules are only for keyframes and masks. Everything else is Tailwind.
-- Types for the content modules live in `src/types`.
+- No barrel files. Import from the file that defines the symbol.
+- Copy and UI strings live in `src/content/<locale>`. Components do not hardcode user-facing text.
+- Server Components by default. Client components use the `.client.tsx` suffix.
+- CSS Modules are for keyframes and masks. Layout and typography use Tailwind.
+- Types for content modules live in `src/types`.
 
 ## Editing content
 
-Text, experience and projects are in `src/content/<locale>/*.ts`, once per language. Links and company data are in `src/content/*.ts`. Items I still have to confirm are marked `TODO(fabio)`. Search for that string to find them.
+Text, experience and projects are in `src/content/<locale>/*.ts`. Shared facts (profile, companies, lighthouse) are in `src/content/*.ts`. Page meta, Open Graph text and `public/og/social.jpg` support SEO.
 
 ## Languages
 
-English is served at `/`, Brazilian Portuguese at `/pt-br` and Spanish at `/es`. Each one is a prerendered page, and the header links between them.
+English at `/`, Brazilian Portuguese at `/pt-br`, Spanish at `/es`. Each route is prerendered; the header switches locale with hreflang metadata.
+
+## Security and SEO
+
+Response security headers are defined in `src/config/securityHeaders.ts` and applied in `next.config.ts` (relaxed CSP in development for Turbopack). Metadata includes canonical URLs, hreflang, Twitter cards, Person JSON-LD and a shared OG image.
 
 ## Decisions
 
@@ -74,4 +93,4 @@ English is served at `/`, Brazilian Portuguese at `/pt-br` and Spanish at `/es`.
 
 ## Fonts
 
-The site uses Zen Kaku Gothic New and M PLUS 1 Code, both under the SIL Open Font License. Only the Latin subsets are self-hosted in `src/styles/fonts`, and the license texts sit next to the font files.
+Zen Kaku Gothic New and M PLUS 1 Code, both SIL Open Font License. Latin subsets are self-hosted in `src/styles/fonts`; license files sit next to the font files.
