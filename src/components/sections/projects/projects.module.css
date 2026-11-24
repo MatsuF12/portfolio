@@ -1,17 +1,24 @@
 /*
- * Sheets stack over each other while scrolling. Sticky is limited to roomy
- * viewports: a sticky sheet taller than the screen would hide its own end.
- * Each one stops under the fixed header, so its first line stays readable.
+ * Sheets stack over each other while scrolling. Each one pins under the fixed
+ * header until the next sheet covers it. `min-height` keeps the overlap legible
+ * on phones; on extremely short viewports sticky is disabled so content is not
+ * trapped.
  */
-@media (min-width: 64rem) and (min-height: 50rem) {
+.sheet:global(.scroll-sheet-edge) {
   /*
    * Beats `.scroll-sheet-edge { position: relative }` in the global bundle,
    * which loads after this module in production and was canceling sticky.
    */
+  position: sticky;
+  top: var(--header-height);
+  min-height: calc(100svh - var(--header-height));
+  z-index: 1;
+}
+
+@media (max-height: 31.25rem) {
   .sheet:global(.scroll-sheet-edge) {
-    position: sticky;
-    top: var(--header-height);
-    min-height: calc(100svh - var(--header-height));
+    position: relative;
+    min-height: auto;
   }
 }
 
