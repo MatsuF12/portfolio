@@ -5,7 +5,7 @@ import type { ScoreReading } from '@/types/rating';
  * Regenerate with `pnpm measure`.
  */
 export const lighthouseReport = {
-  measuredOn: '2026-11-23',
+  measuredOn: '',
   profile: 'Lighthouse desktop, local production build',
   scores: [
     {
