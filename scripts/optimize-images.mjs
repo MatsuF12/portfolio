@@ -49,6 +49,24 @@ const JOBS = [
     position: 'top',
     quality: 70,
   },
+  {
+    id: 'workana',
+    source: 'public/images/sources/experience/workana.jpg',
+    out: 'public/experience/workana.webp',
+    maxWidth: 1200,
+    aspect: 8 / 5,
+    position: 'top',
+    quality: 70,
+  },
+  {
+    id: 'james-tip',
+    source: 'public/images/sources/experience/james-tip.jpg',
+    out: 'public/experience/james-tip.webp',
+    maxWidth: 1200,
+    aspect: 8 / 5,
+    position: 'top',
+    quality: 70,
+  },
 ];
 
 async function encodeWebp(buffer, quality) {

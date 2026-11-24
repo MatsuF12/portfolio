@@ -2,7 +2,8 @@ import type { Company, CompanyId } from '@/types/company';
 
 /**
  * `image` is the top of the company's public home page, captured in
- * November 2026. Companies without one show a placeholder.
+ * November 2026 (or an AI hero mock when the site was unreachable).
+ * Companies without one show a placeholder.
  */
 export const companies = {
   stefanini: {
@@ -16,8 +17,16 @@ export const companies = {
     name: 'Serasa Experian',
     image: '/experience/serasa-experian.webp',
   },
-  'james-tip': { id: 'james-tip', name: 'James Tip' },
-  workana: { id: 'workana', name: 'Workana' },
+  'james-tip': {
+    id: 'james-tip',
+    name: 'James Tip',
+    image: '/experience/james-tip.webp',
+  },
+  workana: {
+    id: 'workana',
+    name: 'Workana',
+    image: '/experience/workana.webp',
+  },
 } as const satisfies Record<CompanyId, Company>;
 
 export const marqueeCompanyIds = [
