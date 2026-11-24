@@ -1,0 +1,12 @@
+// TODO(fabio): rewrite the headline and description in your own voice
+export const hero = {
+  eyebrow: 'Senior Full Stack Engineer · Frontend-heavy',
+  headlineLines: ['Fast interfaces,', 'and the systems', 'behind them.'],
+  description:
+    'I am a frontend-heavy full stack engineer in São Paulo. For the past five years I have built React and Next.js applications at Serasa Experian and Stefanini: design systems, e-commerce, and the rendering work that keeps both quick.',
+  meta: [
+    { label: 'Based in', value: 'São Paulo, Brazil' },
+    { label: 'Currently', value: 'Stefanini Group' },
+    { label: 'Focus', value: 'Frontend performance' },
+  ],
+} as const;

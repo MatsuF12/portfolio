@@ -1,0 +1,14 @@
+import type { HeroContent } from '@/types/content';
+
+// TODO(fabio): rewrite the headline and description in your own voice
+export const hero = {
+  eyebrow: 'Engenheiro Full Stack Sênior · Foco em frontend',
+  headlineLines: ['Interfaces rápidas,', 'e os sistemas', 'por trás delas.'],
+  description:
+    'Sou engenheiro full stack com foco em frontend, em São Paulo. Nos últimos cinco anos construí aplicações React e Next.js na Serasa Experian e na Stefanini: design systems, e-commerce e o trabalho de renderização que mantém os dois rápidos.',
+  meta: [
+    { label: 'Local', value: 'São Paulo, Brasil' },
+    { label: 'Atualmente', value: 'Stefanini Group' },
+    { label: 'Foco', value: 'Performance de frontend' },
+  ],
+} as const satisfies HeroContent;

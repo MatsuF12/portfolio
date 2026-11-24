@@ -1,0 +1,67 @@
+import type { UiStrings } from '@/types/ui';
+
+export const ui = {
+  skipToContent: 'Saltar al contenido',
+  primaryNav: 'Principal',
+  language: 'Idioma',
+  getInTouch: 'Hablemos',
+  menu: 'Menú',
+  close: 'Cerrar',
+  backToTop: 'Volver arriba',
+  nav: {
+    about: 'Sobre mí',
+    performance: 'Rendimiento',
+    experience: 'Experiencia',
+    work: 'Proyectos',
+    stack: 'Stack',
+    contact: 'Contacto',
+  },
+  hero: {
+    scroll: 'Scroll',
+    showStructure: 'Mostrar estructura',
+    hideStructure: 'Ocultar estructura',
+  },
+  companies: {
+    heading: 'Empresas con las que trabajé',
+    pauseLabel: 'Pausar la animación de los logos de empresas',
+    pause: 'Pausar',
+    play: 'Reproducir',
+  },
+  about: { portrait: 'Retrato próximamente' },
+  performance: {
+    pipelineHeading: 'Cómo llega esta página a tu pantalla',
+    labCaption: 'Lighthouse, escritorio, build de producción local',
+    liveCaption: 'Medido en tu navegador, en esta visita',
+    measuring: 'midiendo',
+    interact: 'haz clic o escribe',
+    scores: {
+      performance: 'Rendimiento',
+      accessibility: 'Accesibilidad',
+      'best-practices': 'Buenas prácticas',
+      seo: 'SEO',
+    },
+    ratings: {
+      good: 'Bueno',
+      'needs-improvement': 'Necesita mejorar',
+      poor: 'Deficiente',
+    },
+  },
+  experience: { title: 'Experiencia', previously: 'Anteriormente' },
+  work: {
+    title: 'Proyectos seleccionados',
+    intro:
+      'Tres problemas en los que trabajé para empleadores. Los nombres de clientes y los detalles internos quedaron fuera a propósito.',
+    challenge: 'Desafío',
+    approach: 'Enfoque',
+    contributions: 'Mis contribuciones',
+    diagramNote: 'Diagrama ilustrativo, no es una captura del producto.',
+  },
+  stack: { title: 'Stack' },
+  links: {
+    email: 'Correo',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    resume: 'Currículum',
+    resumeDisplay: 'Currículum (PDF, en inglés)',
+  },
+} as const satisfies UiStrings;
