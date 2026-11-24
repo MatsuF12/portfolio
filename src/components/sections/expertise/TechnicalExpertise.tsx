@@ -20,9 +20,7 @@ export function TechnicalExpertise() {
       contentClassName="pb-0 md:pb-0"
     >
       <div className="relative pb-20 md:pb-32">
-        <SectionTitle id="stack-title" accent>
-          {ui.stack.title}
-        </SectionTitle>
+        <SectionTitle id="stack-title">{ui.stack.title}</SectionTitle>
         <div className={blockStackClassName}>
           {primary.map((group) => (
             <PrimaryExpertise key={group.id} group={group} />

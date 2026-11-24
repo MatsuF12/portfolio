@@ -28,7 +28,7 @@ export function ProjectSheet({ project }: { project: Project }) {
               {company.name}
             </p>
           )}
-          <h3 className="text-accent font-display text-4xl leading-none font-black tracking-[-0.03em] md:text-6xl">
+          <h3 className="font-display text-4xl leading-none font-black tracking-[-0.03em] md:text-6xl">
             <Fit>{project.title}</Fit>
           </h3>
           <p className="text-lead text-ink-muted mt-6 max-w-[40rem] text-pretty">

@@ -17,11 +17,6 @@
     color: var(--canvas);
   }
 
-  .text-accent::selection {
-    background: var(--ink);
-    color: var(--canvas);
-  }
-
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;

@@ -9,7 +9,6 @@ import { cn } from '@/lib/cn';
 import { formatExperienceImageAlt } from '@/lib/seo';
 import type { Company } from '@/types/company';
 import type { ExperienceEntry } from '@/types/experience';
-import { ExperiencePeriod } from './ExperiencePeriod';
 import styles from './experience.module.css';
 
 export function ExperienceRow({
@@ -34,7 +33,7 @@ export function ExperienceRow({
     >
       <div>
         <p className="font-display text-5xl leading-none font-black tracking-[-0.04em] lg:text-6xl">
-          <ExperiencePeriod period={entry.period} />
+          <Fit>{entry.period}</Fit>
         </p>
         <h3 className="font-display mt-4 text-2xl font-bold tracking-tight lg:text-3xl">
           <Fit>{currentRole}</Fit>

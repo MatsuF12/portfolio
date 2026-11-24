@@ -9,9 +9,7 @@ export function Experience() {
 
   return (
     <Section id="experience" aria-labelledby="experience-title">
-      <SectionTitle id="experience-title" accent>
-        {ui.experience.title}
-      </SectionTitle>
+      <SectionTitle id="experience-title">{ui.experience.title}</SectionTitle>
       <p id="experience-preview-hint" className="sr-only">
         {ui.experience.previewSectionHint}
       </p>
