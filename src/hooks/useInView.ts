@@ -3,9 +3,8 @@
 import { useEffect, useState, type RefObject } from 'react';
 
 interface InViewOptions {
-  
   readonly once?: boolean;
-  
+
   readonly threshold?: number;
 }
 

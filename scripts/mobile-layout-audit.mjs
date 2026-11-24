@@ -3,7 +3,10 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 
 const BASE = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000';
-const OUT = path.join(process.cwd(), '.playwright-mcp/snapshots/mobile-layout-audit');
+const OUT = path.join(
+  process.cwd(),
+  '.playwright-mcp/snapshots/mobile-layout-audit',
+);
 const LOCALES = ['/', '/pt-br', '/es'];
 const WIDTHS = [360, 390, 414];
 
@@ -30,7 +33,9 @@ async function auditPage(page, locale, width) {
     );
     await page.screenshot({ path: file });
     const metrics = await page.evaluate((vw) => {
-      const headline = document.querySelector('[data-component="HeroHeadline"]');
+      const headline = document.querySelector(
+        '[data-component="HeroHeadline"]',
+      );
       const clips = headline
         ? [...headline.querySelectorAll('[class*="lineInner"]')].map((el) => ({
             clipped: el.scrollWidth > el.clientWidth + 1,
@@ -75,7 +80,9 @@ async function main() {
     '| locale | width | stop | doc SW | headline clip |',
     '|--------|------:|------|-------:|:-------------|',
     ...all.map((r) => {
-      const clip = r.metrics.headlineClips?.some((c) => c.clipped) ? 'yes' : 'no';
+      const clip = r.metrics.headlineClips?.some((c) => c.clipped)
+        ? 'yes'
+        : 'no';
       return `| ${r.locale} | ${r.width} | ${r.stop} | ${r.metrics.scrollWidth} | ${clip} |`;
     }),
   ];

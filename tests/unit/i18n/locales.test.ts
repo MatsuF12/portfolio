@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  defaultLocale,
-  isLocale,
-  localeInfo,
-  locales,
-} from '@/i18n/locales';
+import { defaultLocale, isLocale, localeInfo, locales } from '@/i18n/locales';
 
 describe('locales', () => {
   it('exposes English, Brazilian Portuguese, and Spanish in a fixed order', () => {

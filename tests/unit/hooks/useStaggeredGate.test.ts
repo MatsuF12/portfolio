@@ -41,9 +41,11 @@ describe('useStaggeredGate', () => {
   });
 
   function stubRafSync() {
-    return vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
-      cb(0);
-      return 1;
-    });
+    return vi
+      .spyOn(window, 'requestAnimationFrame')
+      .mockImplementation((cb) => {
+        cb(0);
+        return 1;
+      });
   }
 });

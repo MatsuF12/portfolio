@@ -2,7 +2,6 @@ import { cn } from '@/lib/cn';
 import styles from './marquee.module.css';
 
 interface MarqueePauseToggleProps {
-  
   readonly label: string;
   readonly pauseText: string;
   readonly playText: string;

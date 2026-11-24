@@ -4,8 +4,8 @@ export type CompanyId =
 export interface Company {
   readonly id: CompanyId;
   readonly name: string;
-  
+
   readonly image?: string;
-  
+
   readonly experienceImageObjectPosition?: string;
 }

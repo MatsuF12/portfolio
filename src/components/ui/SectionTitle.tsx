@@ -12,7 +12,7 @@ export function SectionTitle({
     <h2
       className={cn(
         'reveal-on-scroll font-display text-title leading-[0.98] font-black tracking-[-0.04em] text-balance',
-        plainOnNarrow && 'max-md:max-w-full min-w-0 max-md:text-pretty',
+        plainOnNarrow && 'min-w-0 max-md:max-w-full max-md:text-pretty',
         className,
       )}
       {...props}

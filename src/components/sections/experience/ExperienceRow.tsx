@@ -127,9 +127,10 @@ function previouslyVariants(
   label: string,
   roles: readonly string[],
 ) {
-  return otherLocaleVariants(locale, label).map((translatedLabel, index) =>
-    `${translatedLabel} ${roles
-      .map((role) => otherLocaleVariants(locale, role)[index])
-      .join(', ')}`,
+  return otherLocaleVariants(locale, label).map(
+    (translatedLabel, index) =>
+      `${translatedLabel} ${roles
+        .map((role) => otherLocaleVariants(locale, role)[index])
+        .join(', ')}`,
   );
 }

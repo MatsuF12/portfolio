@@ -5,7 +5,7 @@ import styles from './seigaiha.module.css';
 
 interface SeigaihaPatternProps {
   readonly className?: string;
-  
+
   readonly tileId?: string;
 }
 

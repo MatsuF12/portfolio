@@ -3,7 +3,7 @@ export type SocialLinkId = 'email' | 'linkedin' | 'github' | 'resume';
 export interface SocialLink {
   readonly id: SocialLinkId;
   readonly href: string;
-  
+
   readonly display?: string;
 }
 

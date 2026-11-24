@@ -43,7 +43,6 @@ export function SectionFrame({
 }
 
 interface SectionProps extends ComponentPropsWithoutRef<'section'> {
-  
   readonly plain?: boolean;
   readonly contentClassName?: string;
 }

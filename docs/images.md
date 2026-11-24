@@ -10,10 +10,10 @@
 
 ## Delivery stack
 
-| Layer | Role |
-| ----- | ---- |
-| **sharp** (`pnpm images:optimize`) | Crop, resize, WebP master in repo |
-| **next/image** | Per-viewport resize, AVIF/WebP, cache |
-| **OptimizedImage** | Shared `quality`, `sizes`, `objectPosition` |
+| Layer                              | Role                                        |
+| ---------------------------------- | ------------------------------------------- |
+| **sharp** (`pnpm images:optimize`) | Crop, resize, WebP master in repo           |
+| **next/image**                     | Per-viewport resize, AVIF/WebP, cache       |
+| **OptimizedImage**                 | Shared `quality`, `sizes`, `objectPosition` |
 
 Benchmark output: [`scripts/output/image-benchmark.md`](../scripts/output/image-benchmark.md).

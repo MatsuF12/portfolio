@@ -2,9 +2,7 @@ function contentSecurityPolicy(dev: boolean): string {
   const scriptSrc = dev
     ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
     : "script-src 'self' 'unsafe-inline'";
-  const connectSrc = dev
-    ? "connect-src 'self' ws: wss:"
-    : "connect-src 'self'";
+  const connectSrc = dev ? "connect-src 'self' ws: wss:" : "connect-src 'self'";
 
   const directives = [
     "default-src 'self'",

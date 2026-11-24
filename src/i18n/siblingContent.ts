@@ -3,7 +3,9 @@ import { locales, type Locale } from './locales';
 
 export function siblingItemLists(
   locale: Locale,
-  match: (content: ReturnType<typeof getContent>) => readonly string[] | undefined,
+  match: (
+    content: ReturnType<typeof getContent>,
+  ) => readonly string[] | undefined,
   current: readonly string[],
 ): readonly (readonly string[])[] {
   return locales

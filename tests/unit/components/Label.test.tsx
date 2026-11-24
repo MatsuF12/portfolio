@@ -12,7 +12,11 @@ describe('Label', () => {
   });
 
   it('passes non-string children through unchanged', () => {
-    render(<Label><span>Custom</span></Label>);
+    render(
+      <Label>
+        <span>Custom</span>
+      </Label>,
+    );
     expect(screen.getByText('Custom')).toBeInTheDocument();
   });
 

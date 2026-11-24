@@ -9,7 +9,7 @@ interface VectorLogoProps extends LogoProps {
   readonly paths: readonly string[];
   readonly transform?: string;
   readonly fillRule?: 'nonzero' | 'evenodd';
-  
+
   readonly opticalScale?: number;
 }
 

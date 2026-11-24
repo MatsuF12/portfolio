@@ -77,7 +77,9 @@ const JOBS = [
 ];
 
 async function encodeWebp(buffer, quality) {
-  return sharp(buffer).webp({ quality, effort: 6, smartSubsample: true }).toBuffer();
+  return sharp(buffer)
+    .webp({ quality, effort: 6, smartSubsample: true })
+    .toBuffer();
 }
 
 async function encodeAvif(buffer, quality) {
@@ -96,13 +98,7 @@ async function fitCover(buffer, maxWidth, aspect, position) {
 }
 
 /** Fit the full mock inside the frame with even padding (AI heroes with rounded UI). */
-async function fitLetterbox(
-  buffer,
-  maxWidth,
-  aspect,
-  padRatio,
-  background,
-) {
+async function fitLetterbox(buffer, maxWidth, aspect, padRatio, background) {
   const height = Math.round(maxWidth / aspect);
   const padX = Math.round(maxWidth * padRatio);
   const padY = Math.round(height * padRatio);

@@ -28,7 +28,6 @@
 
 @media (min-width: 25rem) and (max-width: 47.99rem) {
   .headline {
-    
     font-size: clamp(2.125rem, 10.25vw + 0.2rem, 3.25rem);
     letter-spacing: var(--display-tracking);
   }

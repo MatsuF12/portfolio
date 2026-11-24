@@ -11,22 +11,19 @@ describe('siblingItemLists', () => {
 
     const siblings = siblingItemLists(
       'en',
-      (content) => content.expertise.find(({ id }) => id === 'practices')?.items,
+      (content) =>
+        content.expertise.find(({ id }) => id === 'practices')?.items,
       enGroup!.items,
     );
 
     expect(siblings.length).toBeGreaterThan(0);
-    expect(siblings.every((list) => list.join() !== enGroup!.items.join())).toBe(
-      true,
-    );
+    expect(
+      siblings.every((list) => list.join() !== enGroup!.items.join()),
+    ).toBe(true);
   });
 
   it('returns an empty list when every locale already matches', () => {
-    const lists = siblingItemLists(
-      'en',
-      () => ['A', 'B'],
-      ['A', 'B'],
-    );
+    const lists = siblingItemLists('en', () => ['A', 'B'], ['A', 'B']);
     expect(lists).toEqual([]);
   });
 });

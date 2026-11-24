@@ -9,12 +9,12 @@
   --fair: #e2b657;
   --poor: #e5484d;
   --pattern-opacity: 0.12;
-  
+
   --pattern-intensity: 0.7;
-  
+
   --pattern-veil-opacity: 0.3;
   --grain-opacity: 0.28;
-  
+
   --grain-fixed-opacity: 0.04;
   --grain-size: 160px;
 
@@ -29,10 +29,7 @@
     transparent 100%
   );
 
-  
   --header-height: 4.75rem;
-
-  
 
   --display-weight: 900;
   --display-tracking: -0.045em;

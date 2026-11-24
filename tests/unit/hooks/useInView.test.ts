@@ -50,7 +50,10 @@ describe('useInView', () => {
       emitIntersection(target: Element) {
         callback(
           [
-            { isIntersecting: true, target } as unknown as IntersectionObserverEntry,
+            {
+              isIntersecting: true,
+              target,
+            } as unknown as IntersectionObserverEntry,
           ],
           observer as unknown as IntersectionObserver,
         );

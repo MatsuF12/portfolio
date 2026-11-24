@@ -44,7 +44,9 @@ for (const [label, viewport] of [
     }) => {
       await page.goto('/#work');
       await scrollToFirstSheetPin(page);
-      await page.evaluate(() => window.scrollBy({ top: 420, behavior: 'instant' }));
+      await page.evaluate(() =>
+        window.scrollBy({ top: 420, behavior: 'instant' }),
+      );
       await page.waitForTimeout(300);
 
       const patternOpacity = await page
@@ -90,18 +92,19 @@ async function scrollToFirstSheetPin(page: import('@playwright/test').Page) {
 }
 
 async function readFirstSheetTop(page: import('@playwright/test').Page) {
-  return page.evaluate(
-    () =>
-      Math.round(
-        document.querySelector('#work article')!.getBoundingClientRect().top,
-      ),
+  return page.evaluate(() =>
+    Math.round(
+      document.querySelector('#work article')!.getBoundingClientRect().top,
+    ),
   );
 }
 
 async function readSheetTops(page: import('@playwright/test').Page) {
-  return page.locator('#work article').evaluateAll((nodes) =>
-    nodes.map((node) => Math.round(node.getBoundingClientRect().top)),
-  );
+  return page
+    .locator('#work article')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => Math.round(node.getBoundingClientRect().top)),
+    );
 }
 
 const STICKY_TOP_MIN = 74;

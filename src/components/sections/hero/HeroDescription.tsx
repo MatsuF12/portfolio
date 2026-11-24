@@ -5,7 +5,7 @@ import { waveStep } from './waveStep';
 
 interface HeroDescriptionProps {
   readonly children: string;
-  
+
   readonly step: number;
   readonly className?: string;
 }

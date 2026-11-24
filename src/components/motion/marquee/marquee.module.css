@@ -1,4 +1,3 @@
-
 .root {
   --marquee-gap: clamp(3rem, 7vw, 7rem);
   --marquee-duration: 15s;

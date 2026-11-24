@@ -36,7 +36,7 @@ export interface PerformanceContent {
 export interface ContactContent {
   readonly headingLines: readonly string[];
   readonly body: string;
-  
+
   readonly prompts: {
     readonly afterPerformance: string;
     readonly afterWork: string;

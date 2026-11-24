@@ -4,9 +4,9 @@ import { cn } from '@/lib/cn';
 
 interface FitProps {
   readonly children: string;
-  
+
   readonly variants?: readonly string[];
-  
+
   readonly inline?: boolean;
 }
 

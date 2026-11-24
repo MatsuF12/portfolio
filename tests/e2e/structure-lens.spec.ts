@@ -20,13 +20,13 @@ test.describe('hero structure lens', () => {
     const targetY = box.y + box.height * 0.45;
 
     await page.mouse.move(0, 0);
-    await hero.hover({ position: { x: box.width * 0.55, y: box.height * 0.45 } });
+    await hero.hover({
+      position: { x: box.width * 0.55, y: box.height * 0.45 },
+    });
     await page.waitForTimeout(450);
 
     await expect
-      .poll(() =>
-        overlay.evaluate((el) => el.dataset.tracking === 'true'),
-      )
+      .poll(() => overlay.evaluate((el) => el.dataset.tracking === 'true'))
       .toBe(true);
 
     const pointerAfterMove = await overlay.evaluate((el) => ({
@@ -42,15 +42,18 @@ test.describe('hero structure lens', () => {
       .evaluate((el) => getComputedStyle(el).transform);
     expect(trackTransform).not.toBe('none');
 
-    const ring = await overlay.locator(':scope > div > div').first().evaluate((el) => {
-      const style = getComputedStyle(el);
-      const rect = el.getBoundingClientRect();
-      return {
-        opacity: style.opacity,
-        width: rect.width,
-        height: rect.height,
-      };
-    });
+    const ring = await overlay
+      .locator(':scope > div > div')
+      .first()
+      .evaluate((el) => {
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return {
+          opacity: style.opacity,
+          width: rect.width,
+          height: rect.height,
+        };
+      });
     expect(Number(ring.opacity)).toBeGreaterThan(0.7);
     expect(ring.width).toBeGreaterThan(40);
     expect(ring.height).toBeGreaterThan(40);
