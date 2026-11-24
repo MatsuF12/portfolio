@@ -1,0 +1,43 @@
+/*
+ * Dark frosted bar: blur + a faint canvas tint. Light pixels behind the bar
+ * (hero type, white grain) smear into a milky band if blur is heavy or filters
+ * boost saturation/brightness — keep the layer inside the header box only.
+ */
+.backdrop {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(11 18 32 / 0.38) 0%,
+    rgb(11 18 32 / 0.14) 48%,
+    transparent 78%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    transparent 100%
+  );
+}
+
+.backdropSolid {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--canvas) 90%, transparent) 0%,
+    color-mix(in srgb, var(--canvas) 62%, transparent) 48%,
+    color-mix(in srgb, var(--canvas) 18%, transparent) 82%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}

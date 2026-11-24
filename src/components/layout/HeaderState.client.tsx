@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import styles from './header.module.css';
 import { useHeaderSolid } from './useHeaderSolid';
 
 interface HeaderStateProps {
@@ -9,8 +10,8 @@ interface HeaderStateProps {
 }
 
 /**
- * The header stays fixed. It is transparent while the hero is on screen and
- * picks up a solid background once the hero scrolls away.
+ * The header stays fixed. Over the hero it stays transparent with a vertical
+ * backdrop blur; once the hero scrolls away, a solid canvas tint fades in.
  */
 export function HeaderState({ children }: HeaderStateProps) {
   const isSolid = useHeaderSolid();
@@ -20,11 +21,15 @@ export function HeaderState({ children }: HeaderStateProps) {
       data-component="SiteHeader"
       data-solid={isSolid || undefined}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        isSolid && 'bg-canvas border-line border-b',
+        'fixed inset-x-0 top-0 z-50 overflow-visible transition-[border-color] duration-300',
+        isSolid && 'border-line border-b',
       )}
     >
-      {children}
+      <div
+        aria-hidden
+        className={cn(styles.backdrop, isSolid && styles.backdropSolid)}
+      />
+      <div className="relative z-1">{children}</div>
     </header>
   );
 }
