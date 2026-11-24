@@ -1,11 +1,11 @@
 @property --lens-radius {
   syntax: '<length>';
   inherits: true;
-  initial-value: 5.5rem;
+  initial-value: 16.5rem;
 }
 
 .overlay {
-  --lens-radius: 5.5rem;
+  --lens-radius: 16.5rem;
   --lens-duration: 420ms;
 
   position: absolute;
@@ -25,7 +25,7 @@
  * radius can animate between states without the box resizing.
  */
 .lens {
-  --lens-size: 28rem;
+  --lens-size: 84rem;
 
   position: absolute;
   top: 0;
@@ -73,20 +73,19 @@
 
 /*
  * Empty space keeps the medium radius. Text and tagged components open it
- * up. Anything clickable shrinks it away, and does so faster than the other
- * transitions so the pointer is free to click.
+ * up. Anything clickable shrinks the lens away.
  */
 .overlay[data-tracking] .lens {
   opacity: 1;
 }
 
 .overlay[data-lens='large'] {
-  --lens-radius: 10rem;
+  --lens-radius: 30rem;
 }
 
 .overlay[data-lens='hidden'] {
   --lens-radius: 0px;
-  --lens-duration: 140ms;
+  --lens-duration: 420ms;
 }
 
 /*

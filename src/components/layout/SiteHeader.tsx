@@ -13,7 +13,12 @@ export function SiteHeader() {
   return (
     <HeaderState>
       <Container className="flex items-center justify-between py-4">
-        <a href="#main" aria-label={profile.name} className="text-ink">
+        <a
+          href="#main"
+          aria-label={profile.name}
+          data-component="MatsuMark"
+          className="text-ink"
+        >
           <MatsuMark name={profile.name} />
         </a>
         <div className="flex items-center gap-4 lg:gap-6">
@@ -26,6 +31,7 @@ export function SiteHeader() {
           </nav>
           <a
             href="#contact"
+            data-component="GetInTouch"
             className="text-label hidden px-1 py-3 font-mono tracking-[0.08em] uppercase underline-offset-4 hover:underline lg:inline"
           >
             {ui.getInTouch}

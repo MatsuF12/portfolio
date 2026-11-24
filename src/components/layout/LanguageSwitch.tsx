@@ -10,7 +10,11 @@ export function LanguageSwitch({ className }: { className?: string }) {
   const { ui } = getContent();
 
   return (
-    <nav aria-label={ui.language} className={className}>
+    <nav
+      aria-label={ui.language}
+      data-component="LanguageSwitch"
+      className={className}
+    >
       <ul className="text-label flex font-mono tracking-[0.08em]">
         {locales.map((locale) => {
           const { path, htmlLang, code, name } = localeInfo[locale];

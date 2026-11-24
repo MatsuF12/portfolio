@@ -9,7 +9,8 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * Tracks the pointer over `areaRef` and writes its position, relative to the
  * area, into `--pointer-x` / `--pointer-y` on `targetRef`. It also records
  * what the pointer is over in `data-lens`: `medium` over empty space, `large`
- * over text or a tagged component, `hidden` over something clickable. CSS
+ * over text or a tagged component (including tagged links), `hidden` over
+ * other clickables. CSS
  * variables and attributes mean moving the mouse never re-renders.
  */
 export function usePointerPosition(
@@ -67,7 +68,7 @@ const CLICKABLE = 'a, button, summary, input, label';
 
 function lensState(target: EventTarget | null): string {
   if (!(target instanceof Element)) return 'medium';
-  if (target.closest(CLICKABLE)) return 'hidden';
   if (target.closest('[data-component]')) return 'large';
+  if (target.closest(CLICKABLE)) return 'hidden';
   return 'medium';
 }
