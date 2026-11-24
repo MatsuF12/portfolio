@@ -1,0 +1,47 @@
+/*
+ * Viewport-locked atmosphere: grain, plus the Seigaiha waves in full-page
+ * mode. Every copy starts at the viewport origin, so the copies painted by
+ * different surfaces line up into one still background while the surfaces
+ * scroll and stack over each other.
+ */
+.fill {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-tile);
+  background-size: var(--grain-size);
+  opacity: var(--grain-fixed-opacity);
+}
+
+.fill .waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: calc(
+    var(--pattern-opacity) * var(--pattern-intensity) *
+      (1 - var(--pattern-veil-opacity))
+  );
+}
+
+/*
+ * Inside the fixed header, absolute already pins the copy to the viewport,
+ * and the header needs no clip-path, which would cut off its menus. The copy
+ * only shows once the header turns solid, like its background.
+ */
+.fill.inFixedHost {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+:global([data-solid]) > .fill.inFixedHost {
+  opacity: 1;
+}

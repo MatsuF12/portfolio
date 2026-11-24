@@ -1,5 +1,7 @@
+import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { CompanyLogo } from '@/components/logos/CompanyLogo';
 import { Marquee } from '@/components/motion/marquee/Marquee';
+import { Fit } from '@/components/ui/Fit';
 import { marqueeCompanyIds } from '@/content/companies';
 import { getContent } from '@/i18n/getContent';
 
@@ -18,8 +20,9 @@ export function CompanyLogoMarquee() {
     <section
       id="companies"
       aria-labelledby={HEADING_ID}
-      className="page-grain page-grain--viewport section-sheet-end text-ink-muted border-line border-t py-10 [--logo-height:1.75rem] md:py-4 md:[--logo-height:2.25rem]"
+      className="atmosphere-surface section-sheet-end text-ink-muted border-line border-t py-10 [--logo-height:1.75rem] md:py-4 md:[--logo-height:2.25rem]"
     >
+      <AtmosphereFill />
       <Marquee
         items={logos}
         cloneItems={logoReferences}
@@ -31,7 +34,7 @@ export function CompanyLogoMarquee() {
             id={HEADING_ID}
             className="text-label font-mono tracking-[0.08em] uppercase"
           >
-            {companies.heading}
+            <Fit>{companies.heading}</Fit>
           </h2>
         }
       />

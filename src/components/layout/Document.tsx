@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { SeigaihaBackdrop } from '@/components/atmosphere/seigaiha/SeigaihaBackdrop';
+import { AtmosphereBackdrop } from '@/components/atmosphere/AtmosphereFill';
 import { FULL_PAGE_SEIGAIHA } from '@/config/atmosphere';
 import { localeInfo, type Locale } from '@/i18n/locales';
 import { buildPersonJsonLd } from '@/lib/seo';
@@ -20,7 +20,7 @@ export function Document({ locale, children }: DocumentProps) {
       data-full-seigaiha={FULL_PAGE_SEIGAIHA || undefined}
     >
       <body className="text-ink font-body antialiased">
-        <SeigaihaBackdrop />
+        <AtmosphereBackdrop />
         <div className="relative z-[1]">{children}</div>
         <script
           type="application/ld+json"

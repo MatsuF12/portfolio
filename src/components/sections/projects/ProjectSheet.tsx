@@ -1,4 +1,6 @@
+import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { Container } from '@/components/ui/Container';
+import { Fit } from '@/components/ui/Fit';
 import { companies } from '@/content/companies';
 import { cn } from '@/lib/cn';
 import type { Project } from '@/types/project';
@@ -11,8 +13,9 @@ export function ProjectSheet({ project }: { project: Project }) {
 
   return (
     <article
-      className={cn(styles.sheet, 'scroll-sheet-edge page-grain py-14')}
+      className={cn(styles.sheet, 'scroll-sheet-edge atmosphere-surface py-14')}
     >
+      <AtmosphereFill />
       <Container className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
         <header className="lg:col-span-7">
           {company && (
@@ -21,10 +24,10 @@ export function ProjectSheet({ project }: { project: Project }) {
             </p>
           )}
           <h3 className="font-display text-4xl leading-none font-black tracking-[-0.03em] md:text-6xl">
-            {project.title}
+            <Fit>{project.title}</Fit>
           </h3>
           <p className="text-lead text-ink-muted mt-6 max-w-[40rem] text-pretty">
-            {project.overview}
+            <Fit>{project.overview}</Fit>
           </p>
         </header>
         <div className="lg:col-span-5 lg:row-span-2">

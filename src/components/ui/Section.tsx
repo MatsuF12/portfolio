@@ -1,8 +1,11 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { SectionSeigaihaWash } from '@/components/atmosphere/seigaiha/SectionSeigaihaWash';
+import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { cn } from '@/lib/cn';
 import { Container } from './Container';
 import styles from './section.module.css';
+
+/** Classes for an opaque section that shows the fixed atmosphere. */
+export const sectionSurfaceClassName = cn(styles.section, 'atmosphere-surface');
 
 interface SectionProps extends ComponentPropsWithoutRef<'section'> {
   /**
@@ -22,8 +25,8 @@ export function Section({
   ...props
 }: SectionProps) {
   return (
-    <section className={cn(styles.section, className)} {...props}>
-      <SectionSeigaihaWash />
+    <section className={cn(sectionSurfaceClassName, className)} {...props}>
+      <AtmosphereFill />
       <SectionFrame enabled={!plain} className={contentClassName}>
         {children}
       </SectionFrame>

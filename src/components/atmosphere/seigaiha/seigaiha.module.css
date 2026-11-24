@@ -16,31 +16,3 @@
     transparent 78%
   );
 }
-
-/* Site-wide test: fixed behind content, even wash. */
-.patternFullPage {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: calc(var(--pattern-opacity) * var(--pattern-intensity));
-}
-
-.patternSection {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.patternVeil {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: color-mix(
-    in srgb,
-    var(--canvas) calc(var(--pattern-veil-opacity) * 100%),
-    transparent
-  );
-}

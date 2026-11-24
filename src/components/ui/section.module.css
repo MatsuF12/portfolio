@@ -1,17 +1,10 @@
+/* Paired with the global `atmosphere-surface` class for its background. */
 .section {
   position: relative;
   z-index: 1;
-  background-color: var(--canvas);
-  background-image: var(--grain-tile);
-  background-size: var(--grain-size);
-  background-blend-mode: overlay;
-  /* scroll keeps sticky project sheets working in Selected Work */
-  background-attachment: scroll;
 }
 
 .clip {
-  position: relative;
-  z-index: 1;
   overflow: clip;
 }
 
@@ -43,8 +36,22 @@
   }
 }
 
+/*
+ * On small screens a section is several screens tall, so a percentage shift
+ * and an entry range over its whole height would keep the title hidden under
+ * the previous section for far too long. Use a fixed shift that settles in
+ * under half a screen of scrolling.
+ */
 @media (max-width: 47.99rem) {
   .sheet {
-    --uncover: -10%;
+    --uncover: -3rem;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet {
+        animation-range: entry 0% entry 40svh;
+      }
+    }
   }
 }

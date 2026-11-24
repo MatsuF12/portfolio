@@ -1,0 +1,10 @@
+/*
+ * An opaque surface that still shows the fixed atmosphere (`AtmosphereFill`).
+ * clip-path keeps the viewport-fixed copy inside this box and makes the
+ * stacking context that its z-index -1 sits in. No position here: project
+ * sheets set their own sticky position.
+ */
+.atmosphere-surface {
+  background-color: var(--canvas);
+  clip-path: inset(0);
+}

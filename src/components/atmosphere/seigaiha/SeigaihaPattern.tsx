@@ -3,14 +3,21 @@ import { WAVE_CENTERS, WAVE_RADIUS } from './seigaiha.constants';
 import { SeigaihaWave } from './SeigaihaWave';
 import styles from './seigaiha.module.css';
 
-const TILE_ID = 'seigaiha-tile';
+interface SeigaihaPatternProps {
+  readonly className?: string;
+  /** Pattern id, unique per document. Other svgs can paint with `url(#id)`. */
+  readonly tileId?: string;
+}
 
-export function SeigaihaPattern({ className }: { className?: string }) {
+export function SeigaihaPattern({
+  className,
+  tileId = 'seigaiha-tile',
+}: SeigaihaPatternProps) {
   return (
     <svg aria-hidden="true" className={cn(styles.pattern, className)}>
       <defs>
         <pattern
-          id={TILE_ID}
+          id={tileId}
           width={WAVE_RADIUS * 2}
           height={WAVE_RADIUS}
           patternUnits="userSpaceOnUse"
@@ -20,7 +27,7 @@ export function SeigaihaPattern({ className }: { className?: string }) {
           ))}
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${TILE_ID})`} />
+      <rect width="100%" height="100%" fill={`url(#${tileId})`} />
     </svg>
   );
 }

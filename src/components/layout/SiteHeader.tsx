@@ -1,3 +1,4 @@
+import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { MatsuMark } from '@/components/logos/MatsuMark';
 import { Container } from '@/components/ui/Container';
 import { profile } from '@/content/profile';
@@ -12,6 +13,7 @@ export function SiteHeader() {
 
   return (
     <HeaderState>
+      <AtmosphereFill inFixedHost />
       <Container className="flex items-center justify-between py-4">
         <a
           href="#main"

@@ -1,10 +1,10 @@
-import { SectionSeigaihaWash } from '@/components/atmosphere/seigaiha/SectionSeigaihaWash';
+import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
 import { profile } from '@/content/profile';
 import { getContent } from '@/i18n/getContent';
 import { cn } from '@/lib/cn';
 import { actionControlClassName } from './actionControl';
-import { SectionFrame } from './Section';
-import styles from './section.module.css';
+import { Fit } from './Fit';
+import { SectionFrame, sectionSurfaceClassName } from './Section';
 
 interface ContactCtaProps {
   readonly text: string;
@@ -17,12 +17,12 @@ export function ContactCta({ text }: ContactCtaProps) {
   const resume = profile.links.find(({ id }) => id === 'resume');
 
   return (
-    <aside className={styles.section}>
-      <SectionSeigaihaWash />
+    <aside className={sectionSurfaceClassName}>
+      <AtmosphereFill />
       <SectionFrame>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <p className="font-display max-w-[28rem] text-3xl leading-tight font-bold tracking-tight md:text-4xl">
-            {text}
+            <Fit>{text}</Fit>
           </p>
           <p className="flex flex-wrap gap-x-6 gap-y-2">
             {email && (
@@ -33,7 +33,7 @@ export function ContactCta({ text }: ContactCtaProps) {
                   'text-ink hover:text-accent underline-offset-4 hover:underline',
                 )}
               >
-                {links.email}
+                <Fit>{links.email}</Fit>
               </a>
             )}
             {resume && (
@@ -44,7 +44,7 @@ export function ContactCta({ text }: ContactCtaProps) {
                   'text-ink hover:text-accent underline-offset-4 hover:underline',
                 )}
               >
-                {links.resume}
+                <Fit>{links.resume}</Fit>
               </a>
             )}
           </p>
