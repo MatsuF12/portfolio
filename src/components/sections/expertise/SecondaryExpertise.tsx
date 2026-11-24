@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import type { ExpertiseGroup } from '@/types/expertise';
 
 export function SecondaryExpertise({
@@ -10,11 +11,13 @@ export function SecondaryExpertise({
       {groups.map(({ id, title, items }) => (
         <div key={id}>
           <h3 className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
-            {title}
+            <Fit>{title}</Fit>
           </h3>
           <ul className="text-ink-muted mt-4 space-y-1.5">
             {items.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <Fit>{item}</Fit>
+              </li>
             ))}
           </ul>
         </div>

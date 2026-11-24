@@ -1,8 +1,10 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/cn';
+import { Fit } from './Fit';
 
 export function SectionTitle({
   className,
+  children,
   ...props
 }: ComponentPropsWithoutRef<'h2'>) {
   return (
@@ -12,6 +14,8 @@ export function SectionTitle({
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <Fit>{children}</Fit> : children}
+    </h2>
   );
 }

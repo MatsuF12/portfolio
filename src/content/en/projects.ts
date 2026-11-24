@@ -21,6 +21,7 @@ export const projects = [
       'Next.js',
       'React',
       'TypeScript',
+      'Node.js',
       'Material UI',
       'Storybook',
       'TailwindCSS',

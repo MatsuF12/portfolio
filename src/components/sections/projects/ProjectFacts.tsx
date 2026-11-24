@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import { getContent } from '@/i18n/getContent';
 import type { Project } from '@/types/project';
 
@@ -19,20 +20,30 @@ export function ProjectFacts({
   return (
     <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
       <div>
-        <dt className={TERM_CLASS}>{work.challenge}</dt>
-        <dd className="mt-2 text-pretty">{challenge}</dd>
+        <dt className={TERM_CLASS}>
+          <Fit>{work.challenge}</Fit>
+        </dt>
+        <dd className="mt-2 text-pretty">
+          <Fit>{challenge}</Fit>
+        </dd>
       </div>
       <div>
-        <dt className={TERM_CLASS}>{work.approach}</dt>
-        <dd className="mt-2 text-pretty">{approach}</dd>
+        <dt className={TERM_CLASS}>
+          <Fit>{work.approach}</Fit>
+        </dt>
+        <dd className="mt-2 text-pretty">
+          <Fit>{approach}</Fit>
+        </dd>
       </div>
       <div className="sm:col-span-2">
-        <dt className={TERM_CLASS}>{work.contributions}</dt>
+        <dt className={TERM_CLASS}>
+          <Fit>{work.contributions}</Fit>
+        </dt>
         <dd className="mt-2">
           <ul className="grid gap-x-10 sm:grid-cols-2">
             {contributions.map((contribution) => (
               <li key={contribution} className="border-line border-t py-2.5">
-                {contribution}
+                <Fit>{contribution}</Fit>
               </li>
             ))}
           </ul>

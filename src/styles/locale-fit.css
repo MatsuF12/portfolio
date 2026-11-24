@@ -1,0 +1,31 @@
+/*
+ * See `Fit`: the visible copy and the hidden translations share one grid
+ * cell, so the box is as tall (and, when shrink-wrapped, as wide) as the
+ * longest of them.
+ */
+.locale-fit {
+  display: grid;
+}
+
+/* For copy that shares a line with other inline content. */
+.locale-fit-inline {
+  display: inline-grid;
+  vertical-align: top;
+}
+
+.locale-fit > *,
+.locale-fit::before,
+.locale-fit::after {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.locale-fit::before {
+  content: attr(data-fit-a);
+  visibility: hidden;
+}
+
+.locale-fit::after {
+  content: attr(data-fit-b);
+  visibility: hidden;
+}

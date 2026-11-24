@@ -1,7 +1,12 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/cn';
+import { Fit } from './Fit';
 
-export function Label({ className, ...props }: ComponentPropsWithoutRef<'p'>) {
+export function Label({
+  className,
+  children,
+  ...props
+}: ComponentPropsWithoutRef<'p'>) {
   return (
     <p
       className={cn(
@@ -9,6 +14,8 @@ export function Label({ className, ...props }: ComponentPropsWithoutRef<'p'>) {
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <Fit>{children}</Fit> : children}
+    </p>
   );
 }

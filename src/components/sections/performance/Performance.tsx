@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { lighthouseReport } from '@/content/lighthouse';
@@ -18,12 +19,12 @@ export function Performance() {
           {performance.intro.heading}
         </SectionTitle>
         <p className="text-lead text-ink-muted self-end text-pretty md:col-span-4">
-          {performance.intro.body}
+          <Fit>{performance.intro.body}</Fit>
         </p>
       </div>
       <div className="mt-16 md:mt-24">
         <p className="text-label mb-5 font-mono tracking-[0.08em] uppercase">
-          {labels.pipelineHeading}
+          <Fit>{labels.pipelineHeading}</Fit>
         </p>
         <RenderPipeline />
         <div className="mt-10">

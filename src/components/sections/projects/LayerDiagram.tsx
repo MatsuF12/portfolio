@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import { getContent } from '@/i18n/getContent';
 import { cn } from '@/lib/cn';
 import type { ProjectLayer } from '@/types/project';
@@ -12,15 +13,15 @@ export function LayerDiagram({ layers }: { layers: readonly ProjectLayer[] }) {
         {layers.map(({ label, nodes }) => (
           <div key={label} className="mb-5 last:mb-0">
             <p className="text-label text-ink-muted mb-2 font-mono tracking-[0.08em] uppercase">
-              {label}
+              <Fit>{label}</Fit>
             </p>
             <ul className="flex flex-wrap gap-2">
               {nodes.map((node) => (
                 <li
                   key={node}
-                  className="bg-canvas border-ink-muted text-label border border-dashed px-3 py-2.5 font-mono"
+                  className="bg-canvas border-ink-muted text-label border border-dashed px-3 py-2.5 text-center font-mono"
                 >
-                  {node}
+                  <Fit>{node}</Fit>
                 </li>
               ))}
             </ul>
@@ -28,7 +29,7 @@ export function LayerDiagram({ layers }: { layers: readonly ProjectLayer[] }) {
         ))}
       </div>
       <figcaption className="text-label text-ink-muted mt-3 font-mono">
-        {work.diagramNote}
+        <Fit>{work.diagramNote}</Fit>
       </figcaption>
     </figure>
   );

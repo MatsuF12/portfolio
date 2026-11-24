@@ -1,6 +1,6 @@
-import { SectionSeigaihaWash } from '@/components/atmosphere/seigaiha/SectionSeigaihaWash';
-import { SectionFrame } from '@/components/ui/Section';
-import styles from '@/components/ui/section.module.css';
+import { AtmosphereFill } from '@/components/atmosphere/AtmosphereFill';
+import { Fit } from '@/components/ui/Fit';
+import { SectionFrame, sectionSurfaceClassName } from '@/components/ui/Section';
 import { profile } from '@/content/profile';
 import { getContent } from '@/i18n/getContent';
 
@@ -8,15 +8,18 @@ export function SiteFooter() {
   const { ui, meta } = getContent();
 
   return (
-    <footer className={styles.section}>
-      <SectionSeigaihaWash />
+    <footer className={sectionSurfaceClassName}>
+      <AtmosphereFill />
       <SectionFrame className="py-8 md:py-8">
         <div className="text-label text-ink-muted flex flex-wrap items-center justify-between gap-4 font-mono tracking-[0.08em] uppercase">
           <p>
-            {profile.name}, {meta.location}
+            {profile.name}, <Fit inline>{meta.location}</Fit>
           </p>
-          <a href="#main" className="hover:text-ink py-3 transition-colors">
-            {ui.backToTop}
+          <a
+            href="#main"
+            className="hover:text-ink py-3 text-right transition-colors"
+          >
+            <Fit inline>{ui.backToTop}</Fit>
           </a>
         </div>
       </SectionFrame>

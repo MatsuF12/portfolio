@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 import { waveStep } from './waveStep';
@@ -25,7 +26,7 @@ export function HeroDescription({
         className,
       )}
     >
-      {children}
+      <Fit>{children}</Fit>
     </p>
   );
 }

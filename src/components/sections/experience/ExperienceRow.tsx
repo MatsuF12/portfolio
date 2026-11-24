@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import { CompanyLogo } from '@/components/logos/CompanyLogo';
+import { Fit } from '@/components/ui/Fit';
 import { companies } from '@/content/companies';
+import { otherLocaleVariants } from '@/i18n/localeVariants';
+import { getRequestLocale } from '@/i18n/requestLocale';
 import { cn } from '@/lib/cn';
 import type { Company } from '@/types/company';
 import type { ExperienceEntry } from '@/types/experience';
@@ -15,6 +18,14 @@ interface ExperienceRowProps {
 export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
   const [currentRole, ...previousRoles] = entry.roles;
   const company: Company = companies[entry.companyId];
+  const locale = getRequestLocale();
+  const previously = `${previouslyLabel} ${previousRoles.join(', ')}`;
+  const previouslyVariants = otherLocaleVariants(locale, previouslyLabel).map(
+    (label, index) =>
+      `${label} ${previousRoles
+        .map((role) => otherLocaleVariants(locale, role)[index])
+        .join(', ')}`,
+  );
 
   return (
     <li
@@ -26,14 +37,14 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
     >
       <div>
         <p className="font-display text-5xl leading-none font-black tracking-[-0.04em] lg:text-6xl">
-          {entry.period}
+          <Fit>{entry.period}</Fit>
         </p>
         <h3 className="font-display mt-4 text-2xl font-bold tracking-tight lg:text-3xl">
-          {currentRole}
+          <Fit>{currentRole}</Fit>
         </h3>
         {previousRoles.length > 0 && (
           <p className="text-ink-muted mt-2 text-sm">
-            {previouslyLabel} {previousRoles.join(', ')}
+            <Fit variants={previouslyVariants}>{previously}</Fit>
           </p>
         )}
         <div className="text-ink-muted mt-5 flex items-center [--logo-height:2.4rem]">
@@ -44,7 +55,7 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
         </div>
         {entry.location && (
           <p className="text-label text-ink-muted mt-3 font-mono tracking-[0.08em] uppercase">
-            {entry.location}
+            <Fit>{entry.location}</Fit>
           </p>
         )}
       </div>
@@ -72,7 +83,7 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
             key={item}
             className="border-line border-b py-2.5 first:pt-0 last:border-b-0"
           >
-            {item}
+            <Fit>{item}</Fit>
           </li>
         ))}
       </ul>

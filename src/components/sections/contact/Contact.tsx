@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import { Section } from '@/components/ui/Section';
 import { getContent } from '@/i18n/getContent';
 import { ContactLinks } from './ContactLinks';
@@ -17,13 +18,13 @@ export function Contact() {
       >
         {contact.headingLines.map((line) => (
           <span key={line} className="block">
-            {line}
+            <Fit>{line}</Fit>
           </span>
         ))}
       </h2>
       <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12">
         <p className="text-lead text-ink-muted text-pretty md:col-span-4">
-          {contact.body}
+          <Fit>{contact.body}</Fit>
         </p>
         <div className="md:col-span-8 md:col-start-5">
           <ContactLinks />

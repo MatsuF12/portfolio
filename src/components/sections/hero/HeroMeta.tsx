@@ -1,3 +1,4 @@
+import { Fit } from '@/components/ui/Fit';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 import { waveStep } from './waveStep';
@@ -25,9 +26,11 @@ export function HeroMeta({ items, className }: HeroMetaProps) {
           className={cn(styles.wave, 'grid grid-cols-[7rem_1fr] gap-4')}
         >
           <dt className="text-ink-muted tracking-[0.08em] uppercase">
-            {label}
+            <Fit>{label}</Fit>
           </dt>
-          <dd>{value}</dd>
+          <dd>
+            <Fit>{value}</Fit>
+          </dd>
         </div>
       ))}
     </dl>
