@@ -12,6 +12,9 @@ import sharp from 'sharp';
 const ROOT = process.cwd();
 const REPORT = path.join(ROOT, 'scripts/output/image-benchmark.md');
 
+/** Matches `--surface` so letterbox bands disappear inside the Experience frame. */
+const EXPERIENCE_SURFACE = { r: 17, g: 26, b: 44 };
+
 const JOBS = [
   {
     id: 'fabio-portrait',
@@ -55,7 +58,9 @@ const JOBS = [
     out: 'public/experience/workana.webp',
     maxWidth: 1200,
     aspect: 8 / 5,
-    position: 'top',
+    fit: 'letterbox',
+    padRatio: 0.12,
+    letterboxBackground: EXPERIENCE_SURFACE,
     quality: 70,
   },
   {
@@ -64,7 +69,9 @@ const JOBS = [
     out: 'public/experience/james-tip.webp',
     maxWidth: 1200,
     aspect: 8 / 5,
-    position: 'top',
+    fit: 'letterbox',
+    padRatio: 0.12,
+    letterboxBackground: EXPERIENCE_SURFACE,
     quality: 70,
   },
 ];
@@ -85,6 +92,40 @@ async function fitCover(buffer, maxWidth, aspect, position) {
       position,
       withoutEnlargement: true,
     })
+    .toBuffer();
+}
+
+/** Fit the full mock inside the frame with even padding (AI heroes with rounded UI). */
+async function fitLetterbox(
+  buffer,
+  maxWidth,
+  aspect,
+  padRatio,
+  background,
+) {
+  const height = Math.round(maxWidth / aspect);
+  const padX = Math.round(maxWidth * padRatio);
+  const padY = Math.round(height * padRatio);
+  const innerW = maxWidth - padX * 2;
+  const innerH = height - padY * 2;
+  const embedded = await sharp(buffer)
+    .resize(innerW, innerH, {
+      fit: 'inside',
+      withoutEnlargement: false,
+    })
+    .toBuffer();
+  const { width: w, height: h } = await sharp(embedded).metadata();
+  const left = Math.round((maxWidth - w) / 2);
+  const top = Math.round((height - h) / 2);
+  return sharp({
+    create: {
+      width: maxWidth,
+      height,
+      channels: 3,
+      background,
+    },
+  })
+    .composite([{ input: embedded, left, top }])
     .toBuffer();
 }
 
@@ -121,7 +162,16 @@ async function processJob(job) {
   const sourceRel = job.source ?? job.inPlace;
   const sourcePath = path.join(ROOT, sourceRel);
   const input = await readFile(sourcePath);
-  const fitted = await fitCover(input, job.maxWidth, job.aspect, job.position);
+  const fitted =
+    job.fit === 'letterbox'
+      ? await fitLetterbox(
+          input,
+          job.maxWidth,
+          job.aspect,
+          job.padRatio ?? 0.08,
+          job.letterboxBackground ?? { r: 17, g: 26, b: 44 },
+        )
+      : await fitCover(input, job.maxWidth, job.aspect, job.position);
   const out = await encodeWebp(fitted, job.quality);
   const outPath = path.join(ROOT, job.out ?? job.inPlace);
   await mkdir(path.dirname(outPath), { recursive: true });
