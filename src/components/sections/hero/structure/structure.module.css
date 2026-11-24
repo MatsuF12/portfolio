@@ -107,7 +107,15 @@
 
 .overlay[data-lens='hidden'] {
   --lens-radius: 0px;
+}
+
+.overlay[data-retracting]:not([data-pinned]) {
+  --lens-radius: 0px;
   --lens-duration: 420ms;
+}
+
+.overlay[data-retracting]:not([data-pinned]) .lens {
+  clip-path: circle(var(--lens-radius) at 50% 50%);
 }
 
 .overlay[data-pinned] .track {

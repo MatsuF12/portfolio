@@ -13,6 +13,7 @@ import { useEffect, type RefObject } from 'react';
 export function usePointerPosition(
   areaRef: RefObject<HTMLElement | null>,
   targetRef: RefObject<HTMLElement | null>,
+  retractingRef?: RefObject<boolean>,
 ): void {
   useEffect(() => {
     const area = areaRef.current;
@@ -40,7 +41,9 @@ export function usePointerPosition(
           `${event.clientY - bounds.top}px`,
         );
         target.dataset.tracking = 'true';
-        target.dataset.lens = lensState(document.elementFromPoint(x, y));
+        target.dataset.lens = retractingRef?.current
+          ? 'hidden'
+          : lensState(document.elementFromPoint(x, y));
       });
     };
 
@@ -58,7 +61,7 @@ export function usePointerPosition(
       area.removeEventListener('pointermove', handleMove);
       area.removeEventListener('pointerleave', handleLeave);
     };
-  }, [areaRef, targetRef]);
+  }, [areaRef, targetRef, retractingRef]);
 }
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
