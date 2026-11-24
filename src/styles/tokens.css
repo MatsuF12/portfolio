@@ -9,12 +9,12 @@
   --fair: #e2b657;
   --poor: #e5484d;
   --pattern-opacity: 0.12;
-  /* Seigaiha wash; lower if text contrast suffers (full-page mode). */
+  
   --pattern-intensity: 0.7;
-  /* Full-page only: canvas veil over waves (0 = off, 0.5 = half dim). */
+  
   --pattern-veil-opacity: 0.3;
   --grain-opacity: 0.28;
-  /* Grain in the fixed atmosphere layer (0 turns it off). */
+  
   --grain-fixed-opacity: 0.04;
   --grain-size: 160px;
 
@@ -29,14 +29,10 @@
     transparent 100%
   );
 
-  /* Height of the fixed header, for anything that has to clear it. */
+  
   --header-height: 4.75rem;
 
-  /*
-   * Vertical rhythm (Tailwind mirrors in sectionSpacing.ts):
-   * main sections py-20 md:py-32; compact strips py-12 md:py-16;
-   * title→body mt-10 md:mt-12; inner blocks mt-12 md:mt-20.
-   */
+  
 
   --display-weight: 900;
   --display-tracking: -0.045em;

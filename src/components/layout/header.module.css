@@ -1,8 +1,4 @@
-/*
- * Dark frosted bar: blur + a faint canvas tint. Light pixels behind the bar
- * (hero type, white grain) smear into a milky band if blur is heavy or filters
- * boost saturation/brightness — keep the layer inside the header box only.
- */
+
 .backdrop {
   position: absolute;
   z-index: 0;

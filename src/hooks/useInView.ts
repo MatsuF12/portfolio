@@ -3,13 +3,12 @@
 import { useEffect, useState, type RefObject } from 'react';
 
 interface InViewOptions {
-  /** Stay true after the first entry. Turn off to follow the element. */
+  
   readonly once?: boolean;
-  /** Share of the element that has to be visible. */
+  
   readonly threshold?: number;
 }
 
-/** Whether `ref` is in the viewport, or has been when `once` is on. */
 export function useInView(
   ref: RefObject<Element | null>,
   { once = true, threshold = 0.4 }: InViewOptions = {},

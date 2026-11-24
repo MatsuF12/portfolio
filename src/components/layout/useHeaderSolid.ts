@@ -4,10 +4,6 @@ import { useEffect, useState } from 'react';
 
 const HERO_SELECTOR = '#main > section:first-of-type';
 
-/**
- * Reports whether the hero has scrolled out of view, so the header can trade
- * its transparent look for a solid background.
- */
 export function useHeaderSolid(): boolean {
   const [isSolid, setIsSolid] = useState(false);
 

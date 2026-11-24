@@ -6,7 +6,7 @@ import { MarqueePauseToggle } from './MarqueePauseToggle';
 
 interface MarqueeProps {
   readonly items: readonly ReactNode[];
-  /** Lighter stand-ins for the hidden copy. Defaults to `items`. */
+  
   readonly cloneItems?: readonly ReactNode[];
   readonly pauseLabel: string;
   readonly pauseText: string;

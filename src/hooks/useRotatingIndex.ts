@@ -2,10 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/**
- * Steps through 0 to `count - 1` and wraps around, one step per interval.
- * It holds its place while `active` is false.
- */
 export function useRotatingIndex(
   count: number,
   intervalMs: number,

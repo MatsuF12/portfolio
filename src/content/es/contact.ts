@@ -1,6 +1,4 @@
 import type { ContactContent } from '@/types/content';
-
-// TODO(fabio): rewrite in your own voice
 export const contact = {
   headingLines: ['¿Tu frontend', 'puede ser más rápido?'],
   body: 'Estoy abierto a puestos senior de frontend y full stack. El correo es la forma más rápida de contactarme.',

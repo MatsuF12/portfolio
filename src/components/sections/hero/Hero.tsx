@@ -14,7 +14,6 @@ import { StructureLens } from './structure/StructureLens.client';
 
 export function Hero() {
   const { hero, ui } = getContent();
-  // The wave below the headline: the meta rows first, then these two.
   const descriptionStep = hero.meta.length;
 
   return (

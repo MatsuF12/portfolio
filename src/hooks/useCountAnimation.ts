@@ -2,13 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-/** Delay between sibling counters in the performance section grids. */
 export const SCORE_GRID_STAGGER_MS = 350;
 
-/**
- * Stagger delay for grid items read row by row, left to right. Each row
- * finishes its horizontal sequence before the next row starts.
- */
 export function gridStaggerDelayMs(
   index: number,
   columns: number,
@@ -19,11 +14,6 @@ export function gridStaggerDelayMs(
   return (itemOffset + row * columns + col) * SCORE_GRID_STAGGER_MS;
 }
 
-/**
- * Animates from `origin` to `target` once `active` becomes true, optionally
- * after `delayMs`. Returns the current value and the progress from 0 to 1.
- * Reduced motion jumps straight to the target.
- */
 export function useCountAnimation(
   origin: number,
   target: number,

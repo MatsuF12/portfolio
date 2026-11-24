@@ -16,11 +16,6 @@
   border-bottom: none;
 }
 
-/*
- * Every company picture sits in the same frame: rounded like the portrait,
- * tinted toward the canvas and faded at the bottom, so screenshots of very
- * different brands read as part of the page instead of pasted on top of it.
- */
 .visual {
   --visual-radius: 1rem;
 
@@ -36,10 +31,6 @@
   transition: border-color 500ms ease-out;
 }
 
-/*
- * Duotone in the page palette: the grayscale picture takes the hue of the
- * surface, so whites land near the ink colour and darks near the canvas.
- */
 .visual::before,
 .visual::after {
   content: '';
@@ -55,7 +46,6 @@
   mix-blend-mode: color;
 }
 
-/* Blueprint grid over every picture, the same one the placeholder shows. */
 .visual::after {
   background:
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -81,7 +71,6 @@
   color: var(--ink-muted);
 }
 
-/* Toned down at rest so five different brands do not fight the page. */
 .image {
   position: absolute;
   inset: 0;
@@ -107,10 +96,6 @@
   filter: grayscale(1) contrast(0.95) brightness(0.9);
 }
 
-/*
- * Desktop pointer: invite hover before the clip-path reveal. Hidden on touch and
- * when reduced motion forces the image to stay open (no surprise motion).
- */
 .revealCue {
   display: none;
 }
@@ -157,11 +142,6 @@
   color: var(--ink-muted);
 }
 
-/*
- * On a pointer the picture stays collapsed until the row is hovered or
- * focused, then opens with a clip. Touch screens show it all the time, and so
- * do narrow windows, where a collapsed picture would leave a hole in the row.
- */
 @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
   .revealCue {
     position: absolute;

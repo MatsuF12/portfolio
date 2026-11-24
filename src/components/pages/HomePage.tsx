@@ -14,7 +14,6 @@ import { getContent } from '@/i18n/getContent';
 import type { Locale } from '@/i18n/locales';
 import { setRequestLocale } from '@/i18n/requestLocale';
 
-/** The whole page. Every language renders this with its own locale. */
 export function HomePage({ locale }: { readonly locale: Locale }) {
   setRequestLocale(locale);
   const { contact } = getContent(locale);

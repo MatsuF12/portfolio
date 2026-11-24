@@ -1,9 +1,5 @@
 import type { ScoreReading } from '@/types/rating';
 
-/**
- * Lighthouse scores for the production build, measured locally.
- * Regenerate with `pnpm measure`.
- */
 export const lighthouseReport = {
   measuredOn: '',
   profile: 'Lighthouse desktop, local production build',

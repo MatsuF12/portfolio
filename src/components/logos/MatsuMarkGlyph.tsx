@@ -1,6 +1,5 @@
 import { cn } from '@/lib/cn';
 
-/** Three seigaiha arcs; shared by the header wordmark and the site icon. */
 export function MatsuMarkGlyph({ className }: { readonly className?: string }) {
   return (
     <svg

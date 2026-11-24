@@ -1,6 +1,4 @@
 import type { HeroContent } from '@/types/content';
-
-// TODO(fabio): rewrite the headline and description in your own voice
 export const hero = {
   eyebrow: 'Engenheiro Full Stack Sênior · Foco em frontend',
   headlineLines: ['Interfaces rápidas,', 'e os sistemas', 'por trás delas.'],

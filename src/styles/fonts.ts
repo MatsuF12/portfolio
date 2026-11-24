@@ -1,9 +1,5 @@
 import localFont from 'next/font/local';
 
-/*
- * Both families are Japanese typefaces. Loaded from Google Fonts they ship
- * hundreds of CJK slices, so only their Latin subsets are self-hosted here.
- */
 const sans = localFont({
   src: [
     { path: './fonts/zen-kaku-gothic-new-400-latin.woff2', weight: '400' },

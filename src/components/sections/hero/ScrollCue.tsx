@@ -5,7 +5,7 @@ import { waveStep } from './waveStep';
 
 interface ScrollCueProps {
   readonly label: string;
-  /** Position in the wave that follows the headline. */
+  
   readonly step: number;
   readonly className?: string;
 }

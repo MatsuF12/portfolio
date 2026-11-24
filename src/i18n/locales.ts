@@ -5,13 +5,13 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
 interface LocaleInfo {
-  /** Where the page for this locale lives. The default sits at the root. */
+  
   readonly path: string;
   readonly htmlLang: string;
   readonly openGraph: string;
-  /** Short code shown in the language switch. */
+  
   readonly code: string;
-  /** Name of the language, written in that language. */
+  
   readonly name: string;
 }
 

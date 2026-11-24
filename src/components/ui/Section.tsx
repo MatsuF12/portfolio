@@ -5,7 +5,6 @@ import { Container } from './Container';
 import styles from './section.module.css';
 import { sectionPaddingClassName } from './sectionSpacing';
 
-/** Classes for an opaque section that shows the fixed atmosphere. */
 export const sectionSurfaceClassName = cn(styles.section, 'atmosphere-surface');
 
 export function Section({
@@ -44,10 +43,7 @@ export function SectionFrame({
 }
 
 interface SectionProps extends ComponentPropsWithoutRef<'section'> {
-  /**
-   * Skip the scroll transition. Used by sections whose own layout already
-   * moves with the scroll, so the two effects do not fight.
-   */
+  
   readonly plain?: boolean;
   readonly contentClassName?: string;
 }

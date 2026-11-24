@@ -15,10 +15,6 @@ type OptimizedImageProps = Omit<
   readonly quality?: number;
 };
 
-/**
- * Thin wrapper around `next/image` with preset sizes, quality, and crop hints.
- * Runtime AVIF/WebP negotiation is configured in `next.config.ts`.
- */
 export function OptimizedImage({
   preset,
   className,

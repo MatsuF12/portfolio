@@ -9,10 +9,6 @@ interface HeaderStateProps {
   readonly children: ReactNode;
 }
 
-/**
- * The header stays fixed. Over the hero it stays transparent with a vertical
- * backdrop blur; once the hero scrolls away, a solid canvas tint fades in.
- */
 export function HeaderState({ children }: HeaderStateProps) {
   const isSolid = useHeaderSolid();
 

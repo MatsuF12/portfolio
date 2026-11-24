@@ -11,7 +11,6 @@ interface ContactCtaProps {
   readonly text: string;
 }
 
-/** A short invitation to get in touch, placed between the longer sections. */
 export function ContactCta({ text }: ContactCtaProps) {
   const { links } = getContent().ui;
   const email = profile.links.find(({ id }) => id === 'email');

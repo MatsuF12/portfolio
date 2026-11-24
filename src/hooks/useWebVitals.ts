@@ -7,10 +7,6 @@ export type WebVitalName = 'TTFB' | 'FCP' | 'LCP' | 'CLS' | 'INP';
 
 export type WebVitalReadings = Partial<Record<WebVitalName, number>>;
 
-/**
- * Collects the Core Web Vitals of the current visit. The `web-vitals` library
- * is loaded on demand so it never competes with the first paint.
- */
 export function useWebVitals(): WebVitalReadings {
   const [readings, setReadings] = useState<WebVitalReadings>({});
 

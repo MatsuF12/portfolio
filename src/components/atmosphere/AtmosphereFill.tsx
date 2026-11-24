@@ -3,10 +3,6 @@ import { cn } from '@/lib/cn';
 import styles from './atmosphere.module.css';
 import { SeigaihaPattern } from './seigaiha/SeigaihaPattern';
 
-/**
- * A copy of the fixed atmosphere for one opaque surface. The host needs the
- * `atmosphere-surface` class: its clip-path keeps the copy inside the box.
- */
 export function AtmosphereFill({ inFixedHost = false }: AtmosphereFillProps) {
   return (
     <div
@@ -22,10 +18,6 @@ export function AtmosphereFill({ inFixedHost = false }: AtmosphereFillProps) {
   );
 }
 
-/**
- * The page-wide layer behind everything, shown wherever no surface covers it
- * (the hero in full-page mode). It also defines the tile the fills reference.
- */
 export function AtmosphereBackdrop() {
   if (!FULL_PAGE_SEIGAIHA) return null;
 
@@ -40,5 +32,4 @@ interface AtmosphereFillProps {
   readonly inFixedHost?: boolean;
 }
 
-/** Defined once by `AtmosphereBackdrop`; every fill paints with it. */
 const FIXED_TILE_ID = 'seigaiha-tile-fixed';

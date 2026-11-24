@@ -1,6 +1,5 @@
 import type { Profile } from '@/types/profile';
 
-/** Facts that read the same in every language. */
 export const profile: Profile = {
   name: 'Matsu',
   fullName: 'Fabio Matsumoto',

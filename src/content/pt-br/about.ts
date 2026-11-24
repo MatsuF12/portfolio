@@ -1,6 +1,4 @@
 import type { AboutContent } from '@/types/content';
-
-// TODO(fabio): rewrite in your own voice
 export const about = {
   heading: 'Oi, eu sou o Fabio Matsumoto 👋',
   paragraphs: [

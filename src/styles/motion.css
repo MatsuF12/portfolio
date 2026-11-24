@@ -2,14 +2,10 @@
   --duration-reveal: 1100ms;
   --duration-quick: 240ms;
   --stagger: 90ms;
-  /* When the wave under the hero headline starts, once the lines have risen. */
+  
   --wave-start: 520ms;
 }
 
-/*
- * Scroll-linked reveal for section titles, driven by a native view timeline.
- * Browsers without support, and reduced-motion users, get the static title.
- */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal-on-scroll {

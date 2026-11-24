@@ -3,11 +3,6 @@ import { locales, type Locale } from './locales';
 
 type Variants = Readonly<Record<Locale, string>>;
 
-/**
- * The same string in each of the other locales, always in locale order, so
- * pieces of a composed sentence can be translated and joined position by
- * position. Text that is not in the content stands for itself.
- */
 export function otherLocaleVariants(locale: Locale, text: string): string[] {
   index ??= buildIndex();
   const variants = index.get(keyOf(locale, text));

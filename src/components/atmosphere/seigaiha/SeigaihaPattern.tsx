@@ -5,7 +5,7 @@ import styles from './seigaiha.module.css';
 
 interface SeigaihaPatternProps {
   readonly className?: string;
-  /** Pattern id, unique per document. Other svgs can paint with `url(#id)`. */
+  
   readonly tileId?: string;
 }
 

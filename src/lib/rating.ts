@@ -1,6 +1,5 @@
 import type { Rating, RatingThresholds } from '@/types/rating';
 
-/** Text colour for each rating. The label beside it carries the meaning. */
 export const RATING_COLOR = {
   good: 'text-good',
   'needs-improvement': 'text-fair',
@@ -19,10 +18,6 @@ export function rate(
   return 'poor';
 }
 
-/**
- * The colour the count passes through on its way to the result: poor at the
- * start, then needs improvement, then the real rating at the end.
- */
 export function ratingAlong(progress: number, finalRating: Rating): Rating {
   if (progress < 0.34) return 'poor';
   if (progress < 0.67) return 'needs-improvement';

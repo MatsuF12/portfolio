@@ -4,7 +4,6 @@ import { localeInfo, locales } from '@/i18n/locales';
 import { getRequestLocale } from '@/i18n/requestLocale';
 import { cn } from '@/lib/cn';
 
-/** Links to the same page in each language, with the current one marked. */
 export function LanguageSwitch({ className }: { className?: string }) {
   const current = getRequestLocale();
   const { ui } = getContent();
@@ -24,8 +23,6 @@ export function LanguageSwitch({ className }: { className?: string }) {
             <li key={locale}>
               <Link
                 href={path}
-                // Each language is a full page load, so there is nothing
-                // worth fetching ahead of the click.
                 prefetch={false}
                 hrefLang={htmlLang}
                 lang={htmlLang}

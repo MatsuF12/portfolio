@@ -11,7 +11,6 @@ const contentByLocale: Record<Locale, Content> = {
   es,
 };
 
-/** Copy for a locale. Without an argument, the locale of the current render. */
 export function getContent(locale: Locale = getRequestLocale()): Content {
   return contentByLocale[locale];
 }

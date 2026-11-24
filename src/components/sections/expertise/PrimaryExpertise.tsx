@@ -55,6 +55,6 @@ function ItemList({ items, sizerOnly = false }: ItemListProps) {
 
 interface ItemListProps {
   readonly items: readonly string[];
-  /** Takes up space without being seen, read, or focused. */
+  
   readonly sizerOnly?: boolean;
 }

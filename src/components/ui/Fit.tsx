@@ -4,21 +4,12 @@ import { cn } from '@/lib/cn';
 
 interface FitProps {
   readonly children: string;
-  /**
-   * The text in the other locales. Defaults to a lookup in the content;
-   * pass it for copy composed from several strings.
-   */
+  
   readonly variants?: readonly string[];
-  /** Keep the copy on the line with the inline content around it. */
+  
   readonly inline?: boolean;
 }
 
-/**
- * Sizes a piece of copy to its longest translation, so switching languages
- * swaps the words without moving the layout. The other translations sit in
- * the same grid cell as invisible pseudo-elements: they take up space but
- * are not in the DOM text, the accessibility tree, or find-in-page.
- */
 export function Fit({ children, variants, inline = false }: FitProps) {
   const others = (
     variants ?? otherLocaleVariants(getRequestLocale(), children)

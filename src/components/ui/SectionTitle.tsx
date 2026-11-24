@@ -6,12 +6,14 @@ export function SectionTitle({
   className,
   children,
   plainOnNarrow = false,
+  accent = false,
   ...props
 }: SectionTitleProps) {
   return (
     <h2
       className={cn(
         'reveal-on-scroll font-display text-title leading-[0.98] font-black tracking-[-0.04em] text-balance',
+        accent && 'text-accent',
         plainOnNarrow && 'max-md:max-w-full min-w-0 max-md:text-pretty',
         className,
       )}
@@ -31,8 +33,8 @@ export function SectionTitle({
 }
 
 interface SectionTitleProps extends ComponentPropsWithoutRef<'h2'> {
-  /** Skip locale-fit sizing on narrow viewports so the line can stay on one row. */
   readonly plainOnNarrow?: boolean;
+  readonly accent?: boolean;
 }
 
 function PlainOnNarrowTitle({ text }: { readonly text: string }) {

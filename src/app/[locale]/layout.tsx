@@ -10,7 +10,6 @@ interface LocaleLayoutProps {
   readonly params: Promise<{ locale: string }>;
 }
 
-/** The default language lives at the root, so it gets no prefixed route. */
 export function generateStaticParams() {
   return locales
     .filter((locale) => locale !== defaultLocale)

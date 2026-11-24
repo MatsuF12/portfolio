@@ -1,7 +1,4 @@
-/*
- * Top edge for scroll-driven sheets (SectionFrame and sticky project blocks).
- * Import once in globals; apply with class scroll-sheet-edge.
- */
+
 .scroll-sheet-edge {
   position: relative;
 }
@@ -21,7 +18,6 @@
   position: relative;
 }
 
-/* Bottom edge: marks where a scroll sheet ends during the overlap transition. */
 .scroll-sheet-edge::after,
 .section-sheet-end::after {
   content: '';

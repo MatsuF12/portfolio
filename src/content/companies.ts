@@ -1,10 +1,5 @@
 import type { Company, CompanyId } from '@/types/company';
 
-/**
- * `image` is the top of the company's public home page, captured in
- * November 2026 (or an AI hero mock when the site was unreachable).
- * Companies without one show a placeholder.
- */
 export const companies = {
   stefanini: {
     id: 'stefanini',

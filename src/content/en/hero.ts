@@ -1,4 +1,3 @@
-// TODO(fabio): rewrite the headline and description in your own voice
 export const hero = {
   eyebrow: 'Full Stack Engineer · Frontend-heavy',
   headlineLines: ['Fast interfaces,', 'and the systems', 'behind them.'],

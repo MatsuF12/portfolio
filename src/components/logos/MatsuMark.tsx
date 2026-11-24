@@ -6,10 +6,6 @@ interface MatsuMarkProps {
   readonly name: string;
 }
 
-/**
- * The personal mark: three arcs of the seigaiha wave next to the wordmark.
- * The arcs reuse the same geometry as the hero background, drawn smaller.
- */
 export function MatsuMark({ className, name }: MatsuMarkProps) {
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>

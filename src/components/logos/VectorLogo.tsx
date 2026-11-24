@@ -9,10 +9,7 @@ interface VectorLogoProps extends LogoProps {
   readonly paths: readonly string[];
   readonly transform?: string;
   readonly fillRule?: 'nonzero' | 'evenodd';
-  /**
-   * Multiplier over `--logo-height`. Logos have very different proportions,
-   * so equal heights look unequal; this evens out their visual weight.
-   */
+  
   readonly opticalScale?: number;
 }
 

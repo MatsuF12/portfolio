@@ -1,4 +1,3 @@
-// TODO(fabio): rewrite in your own voice
 export const about = {
   heading: "Hey, 👋\nI'm Fabio Matsumoto!",
   paragraphs: [

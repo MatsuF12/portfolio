@@ -2,12 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-/** Matches Tailwind `md` for the performance metric grids. */
 const MD_MIN_WIDTH = 768;
 
-/**
- * Column count for a responsive grid (`grid-cols-{narrow}` / `md:grid-cols-{wide}`).
- */
 export function useGridColumnCount(narrow: number, wide: number): number {
   const [columns, setColumns] = useState(narrow);
 

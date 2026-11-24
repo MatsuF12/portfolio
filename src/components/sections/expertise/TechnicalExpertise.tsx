@@ -19,9 +19,10 @@ export function TechnicalExpertise() {
       aria-labelledby="stack-title"
       contentClassName="pb-0 md:pb-0"
     >
-      {/* Bottom padding sits inside the stage so overflow clips on the sheet edge. */}
       <div className="relative pb-20 md:pb-32">
-        <SectionTitle id="stack-title">{ui.stack.title}</SectionTitle>
+        <SectionTitle id="stack-title" accent>
+          {ui.stack.title}
+        </SectionTitle>
         <div className={blockStackClassName}>
           {primary.map((group) => (
             <PrimaryExpertise key={group.id} group={group} />

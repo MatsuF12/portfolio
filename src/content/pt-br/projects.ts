@@ -78,7 +78,6 @@ export const projects = [
   {
     slug: 'content-editor',
     title: 'Editor de conteúdo no estilo CMS headless',
-    // TODO(fabio): confirm company and scope of this project; the CV only documents Builder.io work at Serasa Experian
     overview:
       'Um editor visual de conteúdo em que os editores montam páginas a partir de módulos reutilizáveis, com consistência rígida de interface.',
     challenge:

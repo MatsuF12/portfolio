@@ -2,11 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/**
- * True once `active` has been true for at least `delayMs`. Resets when `active`
- * becomes false, so vitals can count stagger from scroll-in even when a metric
- * (for example INP) reports later.
- */
 export function useStaggeredGate(active: boolean, delayMs: number): boolean {
   const [open, setOpen] = useState(false);
 

@@ -19,11 +19,6 @@ export interface ComponentBoxes {
 const EMPTY: ComponentBoxes = { width: 0, height: 0, boxes: [] };
 const SELECTOR = '[data-component]';
 
-/**
- * Measures every element tagged with `data-component` that overlaps the
- * region, in coordinates relative to it. Re-measures when the region resizes
- * and when an animation inside it ends.
- */
 export function useComponentBoxes(
   regionRef: RefObject<HTMLElement | null>,
 ): ComponentBoxes {
@@ -55,7 +50,6 @@ export function useComponentBoxes(
     const observer = new ResizeObserver(measure);
     observer.observe(region);
     void document.fonts.ready.then(measure);
-    // Entrance animations move elements, so measure again once each settles.
     region.addEventListener('animationend', measure);
 
     return () => {
