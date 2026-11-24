@@ -2,7 +2,6 @@ import { Fit } from '@/components/ui/Fit';
 import { Section } from '@/components/ui/Section';
 import { blockStackClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import { lighthouseReport } from '@/content/lighthouse';
 import { getContent } from '@/i18n/getContent';
 import { PerformanceAreas } from './PerformanceAreas';
 import { RenderPipeline } from './RenderPipeline';
@@ -43,10 +42,10 @@ export function Performance() {
             }}
             ratingLabels={labels.ratings}
           />
-          <p className="mt-8 max-w-md text-right text-sm text-pretty text-ink-muted/80 md:ml-auto">
+          <p className="text-ink-muted/80 mt-8 max-w-md text-right text-sm text-pretty md:ml-auto">
             <a
               href="#contact"
-              className="transition-colors duration-300 hover:text-ink"
+              className="hover:text-ink transition-colors duration-300"
             >
               <Fit>{labels.metricsInvite}</Fit>
             </a>

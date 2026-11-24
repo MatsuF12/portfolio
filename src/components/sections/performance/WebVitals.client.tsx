@@ -91,7 +91,6 @@ function VitalItem({
           <PendingMeasureLabel
             label={pendingLabel}
             staleLabel={measureAgainLabel}
-            waiting={reading === undefined}
           />
         ) : (
           <span className="text-ink-muted text-sm">{pendingLabel}</span>
@@ -103,24 +102,18 @@ function VitalItem({
 
 const MEASURE_STALE_MS = 5000;
 
-function PendingMeasureLabel({
-  label,
-  staleLabel,
-  waiting,
-}: PendingMeasureLabelProps) {
-  const [stale, setStale] = useState(false);
+function PendingMeasureLabel({ label, staleLabel }: PendingMeasureLabelProps) {
+  const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
-    if (!waiting) {
-      setStale(false);
-      return;
-    }
-
-    const timeout = window.setTimeout(() => setStale(true), MEASURE_STALE_MS);
+    const timeout = window.setTimeout(
+      () => setTimedOut(true),
+      MEASURE_STALE_MS,
+    );
     return () => window.clearTimeout(timeout);
-  }, [waiting]);
+  }, []);
 
-  if (stale) {
+  if (timedOut) {
     return <span className="text-ink-muted text-sm">{staleLabel}</span>;
   }
 
@@ -135,7 +128,6 @@ function PendingMeasureLabel({
 interface PendingMeasureLabelProps {
   readonly label: string;
   readonly staleLabel: string;
-  readonly waiting: boolean;
 }
 
 type PendingKind = 'measuring' | 'interact';

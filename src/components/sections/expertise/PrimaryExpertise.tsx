@@ -1,5 +1,4 @@
 import { Fit } from '@/components/ui/Fit';
-import { getContent } from '@/i18n/getContent';
 import { getRequestLocale } from '@/i18n/requestLocale';
 import { siblingItemLists } from '@/i18n/siblingContent';
 import { cn } from '@/lib/cn';
@@ -9,8 +8,7 @@ export function PrimaryExpertise({ group }: { group: ExpertiseGroup }) {
   const locale = getRequestLocale();
   const otherItems = siblingItemLists(
     locale,
-    (content) =>
-      content.expertise.find(({ id }) => id === group.id)?.items,
+    (content) => content.expertise.find(({ id }) => id === group.id)?.items,
     group.items,
   );
 
@@ -21,9 +19,9 @@ export function PrimaryExpertise({ group }: { group: ExpertiseGroup }) {
       </h3>
       <div className="grid md:col-span-9">
         <ItemList items={group.items} />
-        {otherItems.map(
-          (items) => <ItemList key={items.join()} items={items} sizerOnly />,
-        )}
+        {otherItems.map((items) => (
+          <ItemList key={items.join()} items={items} sizerOnly />
+        ))}
       </div>
     </div>
   );
@@ -55,6 +53,6 @@ function ItemList({ items, sizerOnly = false }: ItemListProps) {
 
 interface ItemListProps {
   readonly items: readonly string[];
-  
+
   readonly sizerOnly?: boolean;
 }

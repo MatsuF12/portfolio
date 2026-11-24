@@ -3,7 +3,10 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 
 const BASE = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000';
-const OUT = path.join(process.cwd(), '.playwright-mcp/snapshots/portfolio-spacing-audit');
+const OUT = path.join(
+  process.cwd(),
+  '.playwright-mcp/snapshots/portfolio-spacing-audit',
+);
 
 const LOCALES = [
   { id: 'en', path: '/' },
@@ -73,7 +76,7 @@ async function measureSectionGaps(page) {
         gapPx: Math.round(b.top - a.bottom),
       });
     }
-  const footer = document.querySelector('footer');
+    const footer = document.querySelector('footer');
     const contact = byId('contact');
     const footerR = rect(footer);
     if (contact && footerR) {
@@ -144,7 +147,6 @@ async function main() {
         shotCount += 1;
       }
 
-      const ctas = page.locator('aside .scroll-sheet-edge, main + aside');
       const ctaCount = await page.locator('body aside').count();
       for (let i = 0; i < ctaCount; i += 1) {
         const aside = page.locator('body aside').nth(i);
@@ -164,7 +166,11 @@ async function main() {
       );
       await page.waitForTimeout(120);
       await page.screenshot({
-        path: path.join(OUT, 'screenshots', `${locale.id}-${viewport.id}-scroll-bottom.png`),
+        path: path.join(
+          OUT,
+          'screenshots',
+          `${locale.id}-${viewport.id}-scroll-bottom.png`,
+        ),
         fullPage: false,
       });
       shotCount += 1;
@@ -186,7 +192,8 @@ async function main() {
     '| locale | viewport | from | to | gapPx |',
     '|--------|----------|------|-----|-------|',
     ...rows.map(
-      (r) => `| ${r.locale} | ${r.viewport} | ${r.from} | ${r.to} | ${r.gapPx} |`,
+      (r) =>
+        `| ${r.locale} | ${r.viewport} | ${r.from} | ${r.to} | ${r.gapPx} |`,
     ),
     '',
     '## Flagged (|gapPx| > 8 across locales at same viewport for same pair)',
@@ -203,12 +210,16 @@ async function main() {
     const gaps = group.map((g) => g.gapPx);
     const spread = Math.max(...gaps) - Math.min(...gaps);
     if (spread > 8) {
-      report.push(`- **${key}**: spread ${spread}px — ${JSON.stringify(group)}`);
+      report.push(
+        `- **${key}**: spread ${spread}px — ${JSON.stringify(group)}`,
+      );
     }
   }
 
   await writeFile(path.join(OUT, 'report.md'), report.join('\n'), 'utf8');
-  console.log(`Wrote ${shotCount} screenshots and ${path.join(OUT, 'report.md')}`);
+  console.log(
+    `Wrote ${shotCount} screenshots and ${path.join(OUT, 'report.md')}`,
+  );
 }
 
 main().catch((err) => {
