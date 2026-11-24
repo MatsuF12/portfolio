@@ -1,14 +1,16 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+      '*.css': {
+        // CSS Modules use plain CSS only; running them through the Tailwind
+        // loader would turn them into global stylesheets.
+        condition: { not: { path: /\.module\.css$/ } },
+        loaders: ['@tailwindcss/turbopack'],
+        as: '*.css',
       },
     },
   },
