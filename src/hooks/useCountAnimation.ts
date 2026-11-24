@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-const DURATION_MS = 1400;
-
 /** Delay between sibling counters in the performance section grids. */
 export const SCORE_GRID_STAGGER_MS = 350;
 
@@ -19,10 +17,6 @@ export function gridStaggerDelayMs(
   const row = Math.floor(index / columns);
   const col = index % columns;
   return (itemOffset + row * columns + col) * SCORE_GRID_STAGGER_MS;
-}
-
-function easeOut(progress: number): number {
-  return 1 - (1 - progress) ** 3;
 }
 
 /**
@@ -79,4 +73,10 @@ export function useCountAnimation(
   }, [active, delayMs, origin, target]);
 
   return state;
+}
+
+const DURATION_MS = 1400;
+
+function easeOut(progress: number) {
+  return 1 - (1 - progress) ** 3;
 }

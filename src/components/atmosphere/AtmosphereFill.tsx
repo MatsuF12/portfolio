@@ -3,14 +3,6 @@ import { cn } from '@/lib/cn';
 import styles from './atmosphere.module.css';
 import { SeigaihaPattern } from './seigaiha/SeigaihaPattern';
 
-/** Defined once by `AtmosphereBackdrop`; every fill paints with it. */
-const FIXED_TILE_ID = 'seigaiha-tile-fixed';
-
-interface AtmosphereFillProps {
-  /** The host is itself fixed (the header), so no clip-path is needed. */
-  readonly inFixedHost?: boolean;
-}
-
 /**
  * A copy of the fixed atmosphere for one opaque surface. The host needs the
  * `atmosphere-surface` class: its clip-path keeps the copy inside the box.
@@ -43,3 +35,10 @@ export function AtmosphereBackdrop() {
     </div>
   );
 }
+
+interface AtmosphereFillProps {
+  readonly inFixedHost?: boolean;
+}
+
+/** Defined once by `AtmosphereBackdrop`; every fill paints with it. */
+const FIXED_TILE_ID = 'seigaiha-tile-fixed';

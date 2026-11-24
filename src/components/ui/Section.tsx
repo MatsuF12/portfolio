@@ -7,16 +7,6 @@ import styles from './section.module.css';
 /** Classes for an opaque section that shows the fixed atmosphere. */
 export const sectionSurfaceClassName = cn(styles.section, 'atmosphere-surface');
 
-interface SectionProps extends ComponentPropsWithoutRef<'section'> {
-  /**
-   * Skip the scroll transition. Used by sections whose own layout already
-   * moves with the scroll, so the two effects do not fight.
-   */
-  readonly plain?: boolean;
-  /** Overrides for the inner spacing, such as a shorter bottom padding. */
-  readonly contentClassName?: string;
-}
-
 export function Section({
   className,
   contentClassName,
@@ -32,12 +22,6 @@ export function Section({
       </SectionFrame>
     </section>
   );
-}
-
-interface SectionFrameProps {
-  readonly children: ReactNode;
-  readonly enabled?: boolean;
-  readonly className?: string;
 }
 
 export function SectionFrame({
@@ -56,4 +40,19 @@ export function SectionFrame({
       </div>
     </div>
   );
+}
+
+interface SectionProps extends ComponentPropsWithoutRef<'section'> {
+  /**
+   * Skip the scroll transition. Used by sections whose own layout already
+   * moves with the scroll, so the two effects do not fight.
+   */
+  readonly plain?: boolean;
+  readonly contentClassName?: string;
+}
+
+interface SectionFrameProps {
+  readonly children: ReactNode;
+  readonly enabled?: boolean;
+  readonly className?: string;
 }

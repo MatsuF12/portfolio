@@ -1,21 +1,18 @@
 import { Fit } from '@/components/ui/Fit';
 import { getContent } from '@/i18n/getContent';
-import { locales } from '@/i18n/locales';
 import { getRequestLocale } from '@/i18n/requestLocale';
+import { siblingItemLists } from '@/i18n/siblingContent';
 import { cn } from '@/lib/cn';
 import type { ExpertiseGroup } from '@/types/expertise';
 
 export function PrimaryExpertise({ group }: { group: ExpertiseGroup }) {
   const locale = getRequestLocale();
-  // The same list in the other languages, laid out invisibly in the same
-  // cell, so the block is as tall as its longest wrap in any language.
-  const otherItems = locales
-    .filter((other) => other !== locale)
-    .map(
-      (other) =>
-        getContent(other).expertise.find(({ id }) => id === group.id)?.items,
-    )
-    .filter((items) => items && items.join() !== group.items.join());
+  const otherItems = siblingItemLists(
+    locale,
+    (content) =>
+      content.expertise.find(({ id }) => id === group.id)?.items,
+    group.items,
+  );
 
   return (
     <div className="border-line grid gap-4 border-t py-8 md:grid-cols-12 md:py-10">
@@ -25,18 +22,11 @@ export function PrimaryExpertise({ group }: { group: ExpertiseGroup }) {
       <div className="grid md:col-span-9">
         <ItemList items={group.items} />
         {otherItems.map(
-          (items) =>
-            items && <ItemList key={items.join()} items={items} sizerOnly />,
+          (items) => <ItemList key={items.join()} items={items} sizerOnly />,
         )}
       </div>
     </div>
   );
-}
-
-interface ItemListProps {
-  readonly items: readonly string[];
-  /** Takes up space without being seen, read, or focused. */
-  readonly sizerOnly?: boolean;
 }
 
 function ItemList({ items, sizerOnly = false }: ItemListProps) {
@@ -61,4 +51,10 @@ function ItemList({ items, sizerOnly = false }: ItemListProps) {
       ))}
     </ul>
   );
+}
+
+interface ItemListProps {
+  readonly items: readonly string[];
+  /** Takes up space without being seen, read, or focused. */
+  readonly sizerOnly?: boolean;
 }

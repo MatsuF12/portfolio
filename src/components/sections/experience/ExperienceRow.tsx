@@ -3,29 +3,18 @@ import { CompanyLogo } from '@/components/logos/CompanyLogo';
 import { Fit } from '@/components/ui/Fit';
 import { companies } from '@/content/companies';
 import { otherLocaleVariants } from '@/i18n/localeVariants';
+import type { Locale } from '@/i18n/locales';
 import { getRequestLocale } from '@/i18n/requestLocale';
 import { cn } from '@/lib/cn';
 import type { Company } from '@/types/company';
 import type { ExperienceEntry } from '@/types/experience';
 import styles from './experience.module.css';
 
-interface ExperienceRowProps {
-  readonly entry: ExperienceEntry;
-  /** Word placed before the list of earlier roles at the same company. */
-  readonly previouslyLabel: string;
-}
-
 export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
   const [currentRole, ...previousRoles] = entry.roles;
   const company: Company = companies[entry.companyId];
   const locale = getRequestLocale();
   const previously = `${previouslyLabel} ${previousRoles.join(', ')}`;
-  const previouslyVariants = otherLocaleVariants(locale, previouslyLabel).map(
-    (label, index) =>
-      `${label} ${previousRoles
-        .map((role) => otherLocaleVariants(locale, role)[index])
-        .join(', ')}`,
-  );
 
   return (
     <li
@@ -44,7 +33,15 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
         </h3>
         {previousRoles.length > 0 && (
           <p className="text-ink-muted mt-2 text-sm">
-            <Fit variants={previouslyVariants}>{previously}</Fit>
+            <Fit
+              variants={previouslyVariants(
+                locale,
+                previouslyLabel,
+                previousRoles,
+              )}
+            >
+              {previously}
+            </Fit>
           </p>
         )}
         <div className="text-ink-muted mt-5 flex items-center [--logo-height:2.4rem]">
@@ -88,5 +85,22 @@ export function ExperienceRow({ entry, previouslyLabel }: ExperienceRowProps) {
         ))}
       </ul>
     </li>
+  );
+}
+
+interface ExperienceRowProps {
+  readonly entry: ExperienceEntry;
+  readonly previouslyLabel: string;
+}
+
+function previouslyVariants(
+  locale: Locale,
+  label: string,
+  roles: readonly string[],
+) {
+  return otherLocaleVariants(locale, label).map((translatedLabel, index) =>
+    `${translatedLabel} ${roles
+      .map((role) => otherLocaleVariants(locale, role)[index])
+      .join(', ')}`,
   );
 }

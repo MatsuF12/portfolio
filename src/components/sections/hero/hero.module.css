@@ -35,6 +35,29 @@
   );
 }
 
+/*
+ * The description is the largest text in the first screen. It starts dimmed
+ * instead of invisible, so it is painted with the first frame and the wave
+ * does not push the largest contentful paint back.
+ */
+.dimmedStart {
+  --wave-from: 0.4;
+}
+
+.cueLine {
+  transform-origin: top;
+  animation: drop 2.4s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner,
+  .fade,
+  .wave,
+  .cueLine {
+    animation: none;
+  }
+}
+
 @keyframes rise {
   from {
     transform: translateY(105%);
@@ -48,24 +71,10 @@
   }
 }
 
-/*
- * The description is the largest text in the first screen. It starts dimmed
- * instead of invisible, so it is painted with the first frame and the wave
- * does not push the largest contentful paint back.
- */
-.dimmedStart {
-  --wave-from: 0.4;
-}
-
 @keyframes fade {
   from {
     opacity: 0;
   }
-}
-
-.cueLine {
-  transform-origin: top;
-  animation: drop 2.4s var(--ease-out-expo) infinite;
 }
 
 @keyframes drop {
@@ -76,14 +85,5 @@
   100% {
     transform: scaleY(1);
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lineInner,
-  .fade,
-  .wave,
-  .cueLine {
-    animation: none;
   }
 }

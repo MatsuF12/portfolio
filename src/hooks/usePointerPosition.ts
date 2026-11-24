@@ -2,9 +2,6 @@
 
 import { useEffect, type RefObject } from 'react';
 
-const FINE_POINTER = '(hover: hover) and (pointer: fine)';
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-
 /**
  * Tracks the pointer over `areaRef` and writes its position, relative to the
  * area, into `--pointer-x` / `--pointer-y` on `targetRef`. It also records
@@ -64,9 +61,11 @@ export function usePointerPosition(
   }, [areaRef, targetRef]);
 }
 
+const FINE_POINTER = '(hover: hover) and (pointer: fine)';
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 const CLICKABLE = 'a, button, summary, input, label';
 
-function lensState(target: EventTarget | null): string {
+function lensState(target: EventTarget | null) {
   if (!(target instanceof Element)) return 'medium';
   if (target.closest('[data-lens-retract]')) return 'hidden';
   if (target.closest('[data-component]')) return 'large';

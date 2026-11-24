@@ -12,13 +12,6 @@ import { cn } from '@/lib/cn';
 import { rate, ratingAlong, RATING_COLOR } from '@/lib/rating';
 import type { Rating, ScoreReading } from '@/types/rating';
 
-interface ScoreGridProps {
-  readonly caption: string;
-  /** Translated score names, by score id. */
-  readonly scoreLabels: Readonly<Record<string, string>>;
-  readonly ratingLabels: Readonly<Record<Rating, string>>;
-}
-
 export function ScoreGrid({
   caption,
   scoreLabels,
@@ -50,14 +43,6 @@ export function ScoreGrid({
       </dl>
     </div>
   );
-}
-
-interface ScoreItemProps {
-  readonly score: ScoreReading;
-  readonly label: string;
-  readonly ratingLabels: Readonly<Record<Rating, string>>;
-  readonly active: boolean;
-  readonly delayMs: number;
 }
 
 function ScoreItem({
@@ -96,4 +81,18 @@ function ScoreItem({
       </dd>
     </div>
   );
+}
+
+interface ScoreGridProps {
+  readonly caption: string;
+  readonly scoreLabels: Readonly<Record<string, string>>;
+  readonly ratingLabels: Readonly<Record<Rating, string>>;
+}
+
+interface ScoreItemProps {
+  readonly score: ScoreReading;
+  readonly label: string;
+  readonly ratingLabels: Readonly<Record<Rating, string>>;
+  readonly active: boolean;
+  readonly delayMs: number;
 }

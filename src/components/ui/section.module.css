@@ -27,15 +27,6 @@
   }
 }
 
-@keyframes uncover {
-  from {
-    transform: translateY(var(--uncover, -20%));
-  }
-  to {
-    transform: none;
-  }
-}
-
 /*
  * On small screens a section is several screens tall, so a percentage shift
  * and an entry range over its whole height would keep the title hidden under
@@ -53,5 +44,14 @@
         animation-range: entry 0% entry 40svh;
       }
     }
+  }
+}
+
+@keyframes uncover {
+  from {
+    transform: translateY(var(--uncover, -20%));
+  }
+  to {
+    transform: none;
   }
 }

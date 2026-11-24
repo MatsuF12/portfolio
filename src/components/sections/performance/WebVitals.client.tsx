@@ -14,13 +14,104 @@ import { cn } from '@/lib/cn';
 import { rate, ratingAlong, RATING_COLOR } from '@/lib/rating';
 import type { Rating, RatingThresholds } from '@/types/rating';
 
+export function WebVitals({
+  caption,
+  pendingLabels,
+  ratingLabels,
+}: WebVitalsProps) {
+  const readings = useWebVitals();
+  const ref = useRef<HTMLDListElement>(null);
+  const isVisible = useInView(ref);
+  const columns = useGridColumnCount(2, 5);
+
+  return (
+    <div className="mt-10">
+      <p className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
+        {caption}
+      </p>
+      <dl
+        ref={ref}
+        className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 font-mono md:grid-cols-5"
+      >
+        {VITALS.map((vital, index) => (
+          <VitalItem
+            key={vital.name}
+            vital={vital}
+            reading={readings[vital.name]}
+            pendingLabel={pendingLabels[vital.pending]}
+            ratingLabels={ratingLabels}
+            inView={isVisible}
+            delayMs={gridStaggerDelayMs(index, columns)}
+          />
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function VitalItem({
+  vital,
+  reading,
+  pendingLabel,
+  ratingLabels,
+  inView,
+  delayMs,
+}: VitalItemProps) {
+  const staggerOpen = useStaggeredGate(inView, delayMs);
+  const { value, progress } = useCountAnimation(
+    vital.origin,
+    reading ?? vital.origin,
+    staggerOpen && reading !== undefined,
+  );
+  const finalRating =
+    reading === undefined ? undefined : rate(reading, vital.thresholds, false);
+  const shown = finalRating && ratingAlong(progress, finalRating);
+
+  return (
+    <div className={cn(vital.pending === 'interact' && 'cursor-pointer')}>
+      <dt className="text-label text-ink-muted tracking-[0.08em]">
+        {vital.name}
+      </dt>
+      <dd className="mt-1 min-h-16" aria-live="off">
+        {shown ? (
+          <>
+            <span
+              className={cn('block text-4xl tabular-nums', RATING_COLOR[shown])}
+            >
+              {formatWebVital(vital.name, value)}
+            </span>
+            <span className={cn('mt-1 block text-xs', RATING_COLOR[shown])}>
+              {ratingLabels[shown]}
+            </span>
+          </>
+        ) : (
+          <span className="text-ink-muted text-sm">{pendingLabel}</span>
+        )}
+      </dd>
+    </div>
+  );
+}
+
 type PendingKind = 'measuring' | 'interact';
+
+interface WebVitalsProps {
+  readonly caption: string;
+  readonly pendingLabels: Readonly<Record<PendingKind, string>>;
+  readonly ratingLabels: Readonly<Record<Rating, string>>;
+}
+
+interface VitalItemProps {
+  readonly vital: VitalSpec;
+  readonly reading: number | undefined;
+  readonly pendingLabel: string;
+  readonly ratingLabels: Readonly<Record<Rating, string>>;
+  readonly inView: boolean;
+  readonly delayMs: number;
+}
 
 interface VitalSpec {
   readonly name: WebVitalName;
-  /** What the visitor sees until the browser reports the metric. */
   readonly pending: PendingKind;
-  /** Where the countdown starts, well inside the poor range. */
   readonly origin: number;
   readonly thresholds: RatingThresholds;
 }
@@ -57,97 +148,3 @@ const VITALS: readonly VitalSpec[] = [
     thresholds: { good: 200, needsImprovement: 500 },
   },
 ];
-
-interface WebVitalsProps {
-  readonly caption: string;
-  readonly pendingLabels: Readonly<Record<PendingKind, string>>;
-  readonly ratingLabels: Readonly<Record<Rating, string>>;
-}
-
-export function WebVitals({
-  caption,
-  pendingLabels,
-  ratingLabels,
-}: WebVitalsProps) {
-  const readings = useWebVitals();
-  const ref = useRef<HTMLDListElement>(null);
-  const isVisible = useInView(ref);
-  const columns = useGridColumnCount(2, 5);
-
-  return (
-    <div className="mt-10">
-      <p className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
-        {caption}
-      </p>
-      <dl
-        ref={ref}
-        className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 font-mono md:grid-cols-5"
-      >
-        {VITALS.map((vital, index) => (
-          <VitalItem
-            key={vital.name}
-            vital={vital}
-            reading={readings[vital.name]}
-            pendingLabel={pendingLabels[vital.pending]}
-            ratingLabels={ratingLabels}
-            inView={isVisible}
-            delayMs={gridStaggerDelayMs(index, columns)}
-          />
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-interface VitalItemProps {
-  readonly vital: VitalSpec;
-  readonly reading: number | undefined;
-  readonly pendingLabel: string;
-  readonly ratingLabels: Readonly<Record<Rating, string>>;
-  readonly inView: boolean;
-  readonly delayMs: number;
-}
-
-function VitalItem({
-  vital,
-  reading,
-  pendingLabel,
-  ratingLabels,
-  inView,
-  delayMs,
-}: VitalItemProps) {
-  const staggerOpen = useStaggeredGate(inView, delayMs);
-  const { value, progress } = useCountAnimation(
-    vital.origin,
-    reading ?? vital.origin,
-    staggerOpen && reading !== undefined,
-  );
-  const finalRating =
-    reading === undefined ? undefined : rate(reading, vital.thresholds, false);
-  const shown = finalRating && ratingAlong(progress, finalRating);
-
-  return (
-    // INP only exists after an interaction, so its cell invites a click.
-    <div className={cn(vital.pending === 'interact' && 'cursor-pointer')}>
-      <dt className="text-label text-ink-muted tracking-[0.08em]">
-        {vital.name}
-      </dt>
-      <dd className="mt-1 min-h-16" aria-live="off">
-        {shown ? (
-          <>
-            <span
-              className={cn('block text-4xl tabular-nums', RATING_COLOR[shown])}
-            >
-              {formatWebVital(vital.name, value)}
-            </span>
-            <span className={cn('mt-1 block text-xs', RATING_COLOR[shown])}>
-              {ratingLabels[shown]}
-            </span>
-          </>
-        ) : (
-          <span className="text-ink-muted text-sm">{pendingLabel}</span>
-        )}
-      </dd>
-    </div>
-  );
-}
