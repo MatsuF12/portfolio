@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { securityHeaders } from '@/config/securityHeaders';
+import { buildSecurityHeaders } from '@/config/securityHeaders';
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -21,10 +21,11 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
+    const dev = process.env.NODE_ENV === 'development';
     return [
       {
         source: '/:path*',
-        headers: [...securityHeaders],
+        headers: [...buildSecurityHeaders(dev)],
       },
     ];
   },
