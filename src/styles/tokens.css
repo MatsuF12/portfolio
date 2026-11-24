@@ -1,0 +1,51 @@
+:root {
+  --canvas: #0b1220;
+  --surface: #111a2c;
+  --ink: #ece7da;
+  --ink-muted: #8a93a6;
+  --line: rgb(236 231 218 / 0.12);
+  --accent: #ea6a45;
+  --good: #3fad6a;
+  --fair: #e2b657;
+  --poor: #e5484d;
+  --pattern-opacity: 0.12;
+
+  --section-edge-gradient: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(236 231 218 / 0.16) 16%,
+    rgb(236 231 218 / 0.48) 50%,
+    rgb(236 231 218 / 0.16) 84%,
+    transparent 100%
+  );
+
+  /* Height of the fixed header, for anything that has to clear it. */
+  --header-height: 4.75rem;
+
+  --display-weight: 900;
+  --display-tracking: -0.045em;
+  --display-leading: 0.94;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-fair: var(--fair);
+  --color-poor: var(--poor);
+
+  --font-display: var(--font-sans-face), sans-serif;
+  --font-body: var(--font-sans-face), sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  --text-display: clamp(3.25rem, min(10.5vw, 17svh), 12rem);
+  --text-title: clamp(2.25rem, 6vw, 5.5rem);
+  --text-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-label: 0.75rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

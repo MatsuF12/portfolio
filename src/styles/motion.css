@@ -1,0 +1,32 @@
+:root {
+  --duration-reveal: 1100ms;
+  --duration-quick: 240ms;
+  --stagger: 90ms;
+  /* When the wave under the hero headline starts, once the lines have risen. */
+  --wave-start: 520ms;
+}
+
+/*
+ * Scroll-linked reveal for section titles, driven by a native view timeline.
+ * Browsers without support, and reduced-motion users, get the static title.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-on-scroll {
+      animation: reveal-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal-on-scroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.35em);
+  }
+  to {
+    clip-path: inset(-0.2em 0 -0.2em 0);
+    transform: none;
+  }
+}

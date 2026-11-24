@@ -1,0 +1,18 @@
+/*
+ * Top edge for scroll-driven sheets (SectionFrame and sticky project blocks).
+ * Import once in globals; apply with class scroll-sheet-edge.
+ */
+.scroll-sheet-edge {
+  position: relative;
+}
+
+.scroll-sheet-edge::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 2;
+  height: 1px;
+  background: var(--section-edge-gradient);
+  pointer-events: none;
+}
