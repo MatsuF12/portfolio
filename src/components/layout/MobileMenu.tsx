@@ -1,0 +1,28 @@
+import { profile } from '@/content/profile';
+import { getContent } from '@/i18n/getContent';
+import { NavLinks } from './NavLinks';
+
+export function MobileMenu() {
+  const { ui } = getContent();
+
+  return (
+    <details className="group lg:hidden">
+      <summary className="text-label flex min-h-11 cursor-pointer list-none items-center px-1 font-mono tracking-[0.08em] uppercase [&::-webkit-details-marker]:hidden">
+        <span className="group-open:hidden">{ui.menu}</span>
+        <span className="hidden group-open:inline">{ui.close}</span>
+      </summary>
+      <div className="bg-canvas border-line fixed inset-0 top-[var(--header-height)] z-40 flex flex-col border-t px-6 py-8">
+        <NavLinks className="text-2xl normal-case" />
+        <a
+          href="#contact"
+          className="font-display mt-auto text-3xl font-bold tracking-tight"
+        >
+          {ui.getInTouch}
+        </a>
+        <p className="text-label text-ink-muted mt-3 font-mono">
+          {profile.links.find(({ id }) => id === 'email')?.display}
+        </p>
+      </div>
+    </details>
+  );
+}

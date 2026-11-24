@@ -1,0 +1,122 @@
+/*
+ * The duration grows with the viewport so the belt keeps a near-constant
+ * speed of about 40px per second instead of crawling on phones.
+ */
+.root {
+  --marquee-gap: clamp(3rem, 7vw, 7rem);
+  --marquee-duration: 15s;
+}
+
+@media (min-width: 48rem) {
+  .root {
+    --marquee-duration: 20s;
+  }
+}
+
+@media (min-width: 64rem) {
+  .root {
+    --marquee-duration: 26s;
+  }
+}
+
+@media (min-width: 80rem) {
+  .root {
+    --marquee-duration: 34s;
+  }
+}
+
+@media (min-width: 120rem) {
+  .root {
+    --marquee-duration: 48s;
+  }
+}
+
+.viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--marquee-duration) linear infinite;
+}
+
+/*
+ * Both groups are identical and at least one viewport wide, so shifting the
+ * track by exactly half its width lands the copy where the original started.
+ * Spacing lives on the items as symmetric padding: the distance across the
+ * seam between the two groups then equals the distance between neighbours.
+ */
+.group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 95vw;
+}
+
+.item {
+  flex-shrink: 0;
+  padding-inline: calc(var(--marquee-gap) / 2);
+}
+
+.root:has(.toggle:checked) .track {
+  animation-play-state: paused;
+}
+
+.whenPaused,
+.root:has(.toggle:checked) .whenRunning {
+  display: none;
+}
+
+.root:has(.toggle:checked) .whenPaused {
+  display: inline;
+}
+
+@keyframes scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/*
+ * Reduced motion: no movement and no clone. The logos shrink until the four
+ * of them fit side by side, so the row stays a single line on any screen.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --logo-height: clamp(0.9rem, 4.2vw, 2.25rem);
+  }
+
+  .viewport {
+    mask-image: none;
+  }
+
+  .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .group {
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .item {
+    padding-inline: 0;
+  }
+
+  .group[aria-hidden='true'],
+  .control {
+    display: none;
+  }
+}

@@ -1,0 +1,43 @@
+.section {
+  position: relative;
+  z-index: 1;
+  background: var(--canvas);
+}
+
+.clip {
+  overflow: clip;
+}
+
+/*
+ * While a section enters, its content sits about a fifth of the way up, so
+ * the section before it covers the top. Scrolling brings it down to rest.
+ * Browsers without scroll timelines, and reduced motion, get it at rest.
+ */
+.sheet {
+  transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes uncover {
+  from {
+    transform: translateY(var(--uncover, -20%));
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .sheet {
+    --uncover: -10%;
+  }
+}
