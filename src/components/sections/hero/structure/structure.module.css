@@ -13,18 +13,10 @@
   z-index: 30;
   overflow: hidden;
   pointer-events: none;
+  transition: --lens-radius var(--lens-duration) var(--ease-out-expo);
 }
 
-/*
- * The lens is a fixed-size circle moved with a transform. The sheet inside
- * it is shifted by the opposite amount, so the drawing stays aligned with
- * the page while only the circle travels. Both moves stay on the compositor.
- */
-/*
- * The circle is a clip on a box large enough for the biggest state, so the
- * radius can animate between states without the box resizing.
- */
-.lens {
+.track {
   --lens-size: 84rem;
 
   position: absolute;
@@ -32,27 +24,60 @@
   left: 0;
   width: var(--lens-size);
   height: var(--lens-size);
-  overflow: hidden;
-  border-radius: 50%;
-  opacity: 0;
-  clip-path: circle(var(--lens-radius) at 50% 50%);
   transform: translate3d(
     calc(var(--pointer-x, 0px) - 50%),
     calc(var(--pointer-y, 0px) - 50%),
     0
   );
+}
+
+.lens {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  opacity: 0;
+  clip-path: circle(var(--lens-radius) at 50% 50%);
   transition:
     opacity var(--duration-quick) ease-out,
     clip-path var(--lens-duration) var(--ease-out-expo);
 }
 
-.lens::after {
-  content: '';
+.ring {
+  --lens-stroke: 1.5px;
+
   position: absolute;
-  inset: 0;
-  border: 1px solid var(--accent);
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: calc(var(--lens-radius) * 2);
+  height: calc(var(--lens-radius) * 2);
   border-radius: 50%;
-  clip-path: circle(var(--lens-radius) at 50% 50%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  padding: var(--lens-stroke);
+  background: linear-gradient(
+    145deg,
+    rgb(236 231 218 / 0.88) 0%,
+    rgb(236 231 218 / 0.14) 38%,
+    rgb(236 231 218 / 0.52) 62%,
+    rgb(236 231 218 / 0.85) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  box-shadow: 0 0 20px -6px rgb(236 231 218 / 0.16);
+  transition:
+    opacity var(--duration-quick) ease-out,
+    width var(--lens-duration) var(--ease-out-expo),
+    height var(--lens-duration) var(--ease-out-expo),
+    box-shadow var(--lens-duration) var(--ease-out-expo);
 }
 
 .sheet {
@@ -71,11 +96,8 @@
   );
 }
 
-/*
- * Empty space keeps the medium radius. Text and tagged components open it
- * up. Anything clickable shrinks the lens away.
- */
-.overlay[data-tracking] .lens {
+.overlay[data-tracking] .lens,
+.overlay[data-tracking] .ring {
   opacity: 1;
 }
 
@@ -88,26 +110,34 @@
   --lens-duration: 420ms;
 }
 
-/*
- * Pinned mode shows the whole sheet at once, so the circle and its outline
- * step aside and the box covers the section.
- */
+.overlay[data-pinned] .track {
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
 .overlay[data-pinned] .lens {
   width: 100%;
   height: 100%;
   border-radius: 0;
   opacity: 1;
   clip-path: none;
-  transform: none;
   transition: none;
 }
 
-.overlay[data-pinned] .lens::after {
+.overlay[data-pinned] .ring {
   display: none;
 }
 
 .overlay[data-pinned] .sheet {
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    box-shadow: none;
+    transition: none;
+  }
 }
 
 .box {

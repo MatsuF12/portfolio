@@ -13,11 +13,6 @@ interface StructureLensProps {
   readonly hideLabel: string;
 }
 
-/**
- * Reveals how the hero is built: the real component boundaries and names,
- * measured from the page. The button shows everything at once and works with
- * keyboard and touch; with a mouse, a lens follows the pointer instead.
- */
 export function StructureLens({ showLabel, hideLabel }: StructureLensProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const regionRef = useRef<HTMLElement | null>(null);
@@ -25,7 +20,6 @@ export function StructureLens({ showLabel, hideLabel }: StructureLensProps) {
 
   const attachOverlay = (overlay: HTMLDivElement | null) => {
     overlayRef.current = overlay;
-    // The overlay fills its positioned ancestor, which is the hero section.
     regionRef.current = (overlay?.offsetParent as HTMLElement | null) ?? null;
   };
 
@@ -52,8 +46,11 @@ export function StructureLens({ showLabel, hideLabel }: StructureLensProps) {
         className={styles.overlay}
         data-pinned={isPinned || undefined}
       >
-        <div className={styles.lens}>
-          <StructureSheet {...measured} />
+        <div className={styles.track}>
+          <div className={styles.ring} />
+          <div className={styles.lens}>
+            <StructureSheet {...measured} />
+          </div>
         </div>
       </div>
     </>
