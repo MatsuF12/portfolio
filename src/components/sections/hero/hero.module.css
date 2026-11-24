@@ -8,7 +8,8 @@
 
 .line {
   display: block;
-  overflow: clip;
+  overflow-x: visible;
+  overflow-y: clip;
   overflow-clip-margin: 0.12em;
   padding-bottom: 0.08em;
 }

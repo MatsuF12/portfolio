@@ -13,8 +13,14 @@ function registerHeroHeadlineTests() {
       const heading = page.getByRole('heading', { level: 1 });
       await expect(heading).toBeVisible();
 
-      for (const line of lines) {
-        await expect(heading.getByText(line, { exact: true })).toBeVisible();
+      const viewportWidth = page.viewportSize()?.width ?? 1440;
+      for (let index = 0; index < lines.length; index += 1) {
+        const row = heading.locator('[class*="lineInner"]').nth(index);
+        await expect(row).toBeVisible();
+        const box = await row.boundingBox();
+        expect(box).not.toBeNull();
+        if (!box) return;
+        expect(box.x + box.width).toBeLessThanOrEqual(viewportWidth + 1);
       }
 
       await expect(heading.locator('.locale-fit')).toHaveCount(0);

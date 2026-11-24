@@ -9,8 +9,11 @@ describe('HeroHeadline', () => {
 
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading).toBeInTheDocument();
+    const normalized =
+      heading.textContent?.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim() ??
+      '';
     for (const line of lines) {
-      expect(screen.getByText(line, { exact: true })).toBeInTheDocument();
+      expect(normalized).toContain(line);
     }
     expect(heading.querySelector('.locale-fit')).toBeNull();
   });

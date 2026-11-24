@@ -2,7 +2,9 @@ import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 
-const INDENTED_LINE = 1;
+function asHeadlineRow(text: string): string {
+  return text.replace(/\s+/g, '\u00A0');
+}
 
 export function HeroHeadline({ lines }: { lines: readonly string[] }) {
   return (
@@ -10,16 +12,21 @@ export function HeroHeadline({ lines }: { lines: readonly string[] }) {
       {lines.map((line, index) => (
         <span
           key={line}
-          className={cn(styles.line, index === INDENTED_LINE && 'md:pl-[14vw]')}
+          className={cn(
+            styles.line,
+            index === INDENTED_LINE && 'md:pl-[min(14vw,11rem)]',
+          )}
         >
           <span
             className={styles.lineInner}
             style={{ '--line-index': index } as CSSProperties}
           >
-            {line}
-          </span>{' '}
+            {asHeadlineRow(line)}
+          </span>
         </span>
       ))}
     </h1>
   );
 }
+
+const INDENTED_LINE = 1;
