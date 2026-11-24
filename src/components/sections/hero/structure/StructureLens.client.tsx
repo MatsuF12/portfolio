@@ -36,6 +36,7 @@ export function StructureLens({ showLabel, hideLabel }: StructureLensProps) {
     <>
       <button
         type="button"
+        data-lens-retract
         aria-pressed={isPinned}
         onClick={() => setIsPinned((current) => !current)}
         className={cn(

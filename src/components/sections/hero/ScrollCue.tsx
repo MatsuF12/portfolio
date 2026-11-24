@@ -15,6 +15,7 @@ export function ScrollCue({ label, step, className }: ScrollCueProps) {
     <a
       href="#companies"
       data-component="ScrollCue"
+      data-lens-retract
       style={waveStep(step)}
       className={cn(
         styles.wave,
