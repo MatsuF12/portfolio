@@ -41,7 +41,7 @@ export const ui = {
       seo: 'SEO',
     },
     ratings: {
-      good: 'Good',
+      good: 'Excellent',
       'needs-improvement': 'Needs improvement',
       poor: 'Poor',
     },
