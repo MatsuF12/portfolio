@@ -4,11 +4,14 @@
   background-color: var(--canvas);
   background-image: var(--grain-tile);
   background-size: var(--grain-size);
-  background-attachment: fixed;
   background-blend-mode: overlay;
+  /* scroll keeps sticky project sheets working in Selected Work */
+  background-attachment: scroll;
 }
 
 .clip {
+  position: relative;
+  z-index: 1;
   overflow: clip;
 }
 

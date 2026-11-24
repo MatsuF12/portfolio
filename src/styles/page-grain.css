@@ -1,8 +1,12 @@
-/* Fixed viewport grain behind section content (not an overlay on top of text). */
+/* Grain on scroll surfaces; fixed only on `page-grain--viewport` (no sticky). */
 .page-grain {
   background-color: var(--canvas);
   background-image: var(--grain-tile);
   background-size: var(--grain-size);
-  background-attachment: fixed;
   background-blend-mode: overlay;
+  background-attachment: scroll;
+}
+
+.page-grain--viewport {
+  background-attachment: fixed;
 }
