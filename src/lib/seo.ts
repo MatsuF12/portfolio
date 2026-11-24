@@ -4,15 +4,19 @@ import { site } from '@/content/site';
 import { getContent } from '@/i18n/getContent';
 import { localeInfo, locales, type Locale } from '@/i18n/locales';
 
-/** Page metadata for a locale, with links to the other languages. */
 export function buildMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
   const { path, openGraph } = localeInfo[locale];
+  const ogImageUrl = site.ogImage.path;
 
   return {
     metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
+    applicationName: profile.name,
+    authors: [{ name: profile.fullName, url: site.url }],
+    creator: profile.fullName,
+    robots: { index: true, follow: true },
     alternates: {
       canonical: path,
       languages: {
@@ -31,13 +35,27 @@ export function buildMetadata(locale: Locale): Metadata {
       title: meta.title,
       description: meta.description,
       locale: openGraph,
+      siteName: profile.name,
+      images: [
+        {
+          url: ogImageUrl,
+          width: site.ogImage.width,
+          height: site.ogImage.height,
+          alt: meta.ogImageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+      images: [ogImageUrl],
     },
   };
 }
 
-/** schema.org description of the site owner, rendered as JSON-LD. */
 export function buildPersonJsonLd(): string {
-  return JSON.stringify({
+  const payload = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.fullName,
@@ -48,5 +66,14 @@ export function buildPersonJsonLd(): string {
     sameAs: profile.links
       .filter(({ id }) => id === 'linkedin' || id === 'github')
       .map(({ href }) => href),
-  });
+  };
+
+  return JSON.stringify(payload).replace(/</g, '\\u003c');
+}
+
+export function formatExperienceImageAlt(
+  template: string,
+  companyName: string,
+): string {
+  return template.replaceAll('{company}', companyName);
 }

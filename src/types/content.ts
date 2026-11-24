@@ -8,6 +8,7 @@ export interface PageMeta {
   readonly title: string;
   readonly description: string;
   readonly location: string;
+  readonly ogImageAlt: string;
 }
 
 export interface HeroContent {
@@ -35,14 +36,13 @@ export interface PerformanceContent {
 export interface ContactContent {
   readonly headingLines: readonly string[];
   readonly body: string;
-  /** Short invitations shown between the longer sections. */
+  
   readonly prompts: {
     readonly afterPerformance: string;
     readonly afterWork: string;
   };
 }
 
-/** Everything a locale has to provide. */
 export interface Content {
   readonly meta: PageMeta;
   readonly ui: UiStrings;

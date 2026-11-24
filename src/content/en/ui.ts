@@ -54,6 +54,7 @@ export const ui = {
     previewSite: 'Homepage capture',
     previewSectionHint:
       'Each row can show a homepage preview. Hover the row or focus it with the keyboard to reveal the image.',
+    previewImageAlt: '{company} homepage preview',
   },
   work: {
     title: 'Selected work',

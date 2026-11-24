@@ -16,7 +16,7 @@ export function AboutPortrait({ className }: { readonly className?: string }) {
       <OptimizedImage
         preset="portrait"
         src={path}
-        alt={profile.fullName}
+        alt={`Portrait of ${profile.fullName}, ${profile.role}`}
         fill
         priority={priority}
         className="object-cover"

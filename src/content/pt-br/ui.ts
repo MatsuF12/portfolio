@@ -54,6 +54,7 @@ export const ui = {
     previewSite: 'Captura do site',
     previewSectionHint:
       'Cada linha pode mostrar uma prévia do site da empresa. Passe o mouse na linha ou foque com o teclado para revelar a imagem.',
+    previewImageAlt: 'Prévia da homepage da {company}',
   },
   work: {
     title: 'Projetos selecionados',

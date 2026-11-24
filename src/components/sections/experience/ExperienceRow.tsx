@@ -6,8 +6,10 @@ import { otherLocaleVariants } from '@/i18n/localeVariants';
 import type { Locale } from '@/i18n/locales';
 import { getRequestLocale } from '@/i18n/requestLocale';
 import { cn } from '@/lib/cn';
+import { formatExperienceImageAlt } from '@/lib/seo';
 import type { Company } from '@/types/company';
 import type { ExperienceEntry } from '@/types/experience';
+import { ExperiencePeriod } from './ExperiencePeriod';
 import styles from './experience.module.css';
 
 export function ExperienceRow({
@@ -15,6 +17,7 @@ export function ExperienceRow({
   previouslyLabel,
   previewHint,
   previewSite,
+  previewImageAltTemplate,
 }: ExperienceRowProps) {
   const [currentRole, ...previousRoles] = entry.roles;
   const company: Company = companies[entry.companyId];
@@ -31,7 +34,7 @@ export function ExperienceRow({
     >
       <div>
         <p className="font-display text-5xl leading-none font-black tracking-[-0.04em] lg:text-6xl">
-          <Fit>{entry.period}</Fit>
+          <ExperiencePeriod period={entry.period} />
         </p>
         <h3 className="font-display mt-4 text-2xl font-bold tracking-tight lg:text-3xl">
           <Fit>{currentRole}</Fit>
@@ -67,7 +70,10 @@ export function ExperienceRow({
             <OptimizedImage
               preset="experience"
               src={company.image}
-              alt=""
+              alt={formatExperienceImageAlt(
+                previewImageAltTemplate,
+                company.name,
+              )}
               width={800}
               height={500}
               className={styles.image}
@@ -114,6 +120,7 @@ interface ExperienceRowProps {
   readonly previouslyLabel: string;
   readonly previewHint: string;
   readonly previewSite: string;
+  readonly previewImageAltTemplate: string;
 }
 
 function previouslyVariants(

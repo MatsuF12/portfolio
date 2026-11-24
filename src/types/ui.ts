@@ -2,7 +2,6 @@ import type { NavId } from '@/types/navigation';
 import type { SocialLinkId } from '@/types/profile';
 import type { Rating } from '@/types/rating';
 
-/** Short interface labels, as opposed to the portfolio copy. */
 export interface UiStrings {
   readonly skipToContent: string;
   readonly primaryNav: string;
@@ -39,6 +38,7 @@ export interface UiStrings {
     readonly previewHint: string;
     readonly previewSite: string;
     readonly previewSectionHint: string;
+    readonly previewImageAlt: string;
   };
   readonly work: {
     readonly title: string;
