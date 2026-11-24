@@ -1,5 +1,7 @@
 import { profile } from '@/content/profile';
 import { getContent } from '@/i18n/getContent';
+import { cn } from '@/lib/cn';
+import { actionControlClassName } from './actionControl';
 import { SectionFrame } from './Section';
 import styles from './section.module.css';
 
@@ -20,11 +22,14 @@ export function ContactCta({ text }: ContactCtaProps) {
           <p className="font-display max-w-[28rem] text-3xl leading-tight font-bold tracking-tight md:text-4xl">
             {text}
           </p>
-          <p className="text-label flex gap-6 font-mono tracking-[0.08em] uppercase">
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
             {email && (
               <a
                 href={email.href}
-                className="hover:text-accent py-3 underline-offset-4 hover:underline"
+                className={cn(
+                  actionControlClassName,
+                  'text-ink hover:text-accent underline-offset-4 hover:underline',
+                )}
               >
                 {links.email}
               </a>
@@ -32,7 +37,10 @@ export function ContactCta({ text }: ContactCtaProps) {
             {resume && (
               <a
                 href={resume.href}
-                className="hover:text-accent py-3 underline-offset-4 hover:underline"
+                className={cn(
+                  actionControlClassName,
+                  'text-ink hover:text-accent underline-offset-4 hover:underline',
+                )}
               >
                 {links.resume}
               </a>

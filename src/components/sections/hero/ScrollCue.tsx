@@ -1,3 +1,4 @@
+import { actionControlClassName } from '@/components/ui/actionControl';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 import { waveStep } from './waveStep';
@@ -17,7 +18,8 @@ export function ScrollCue({ label, step, className }: ScrollCueProps) {
       style={waveStep(step)}
       className={cn(
         styles.wave,
-        'text-label text-ink-muted hover:text-ink flex items-center gap-3 font-mono tracking-[0.08em] uppercase transition-colors',
+        actionControlClassName,
+        'text-ink-muted hover:text-ink gap-3',
         className,
       )}
     >

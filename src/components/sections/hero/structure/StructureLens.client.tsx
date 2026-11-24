@@ -1,5 +1,7 @@
 'use client';
 
+import { actionControlClassName } from '@/components/ui/actionControl';
+import { cn } from '@/lib/cn';
 import { useRef, useState } from 'react';
 import { useComponentBoxes } from '@/hooks/useComponentBoxes';
 import { usePointerPosition } from '@/hooks/usePointerPosition';
@@ -36,7 +38,10 @@ export function StructureLens({ showLabel, hideLabel }: StructureLensProps) {
         type="button"
         aria-pressed={isPinned}
         onClick={() => setIsPinned((current) => !current)}
-        className="text-label text-ink-muted hover:text-ink aria-pressed:text-accent relative z-40 cursor-pointer font-mono tracking-[0.08em] uppercase transition-colors"
+        className={cn(
+          actionControlClassName,
+          'text-ink-muted hover:text-ink aria-pressed:text-accent relative z-40 cursor-pointer',
+        )}
       >
         {isPinned ? hideLabel : showLabel}
       </button>
