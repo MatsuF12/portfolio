@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { securityHeaders } from '@/config/securityHeaders';
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -13,13 +14,19 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       '*.css': {
-        // CSS Modules use plain CSS only; running them through the Tailwind
-        // loader would turn them into global stylesheets.
         condition: { not: { path: /\.module\.css$/ } },
         loaders: ['@tailwindcss/turbopack'],
         as: '*.css',
       },
     },
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [...securityHeaders],
+      },
+    ];
   },
 };
 

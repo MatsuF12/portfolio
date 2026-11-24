@@ -12,7 +12,6 @@ interface DocumentProps {
   readonly children: ReactNode;
 }
 
-/** The html shell shared by the root layout of every language. */
 export function Document({ locale, children }: DocumentProps) {
   return (
     <html
