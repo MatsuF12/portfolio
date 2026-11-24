@@ -13,19 +13,22 @@ export function TechnicalExpertise() {
   );
 
   return (
-    <Section id="stack" aria-labelledby="stack-title">
-      {/* The logos fly over the title and the main lists, and are cut off at
-          the divider that opens the secondary lists. */}
-      <div className="relative">
+    <Section
+      id="stack"
+      aria-labelledby="stack-title"
+      contentClassName="pb-0 md:pb-0"
+    >
+      {/* Bottom padding sits inside the stage so overflow clips on the sheet edge. */}
+      <div className="relative pb-20 md:pb-32">
         <SectionTitle id="stack-title">{ui.stack.title}</SectionTitle>
         <div className="mt-12 md:mt-20">
           {primary.map((group) => (
             <PrimaryExpertise key={group.id} group={group} />
           ))}
         </div>
+        <SecondaryExpertise groups={secondary} />
         <TossedLogos />
       </div>
-      <SecondaryExpertise groups={secondary} />
     </Section>
   );
 }

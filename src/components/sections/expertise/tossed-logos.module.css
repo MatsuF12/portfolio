@@ -29,36 +29,36 @@
 }
 
 /*
- * Two nested movements: the outer span handles the sideways drift and the
- * spin, the inner svg handles the throw, so the arc reads as one gesture.
- * The flight has to fit in the interval between throws, delay included.
+ * Horizontal drift lives on the span so the fall stays screen-vertical. Spin
+ * applies only on the svg during the ascent, then levels out for the drop.
  */
 .stage[data-playing] .logo[data-flying] {
-  animation: drift 3.2s linear var(--delay) both;
+  animation: drift-x 3.2s linear var(--delay) both;
 }
 
 .stage[data-playing] .logo[data-flying] svg {
   animation: toss 3.2s var(--delay) both;
 }
 
-@keyframes drift {
+@keyframes drift-x {
   to {
-    transform: translateX(var(--drift)) rotate(var(--spin));
+    transform: translateX(var(--drift));
   }
 }
 
 /* Fast off the ground and slowing to the peak, then gathering speed down. */
 @keyframes toss {
   0% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
   }
   48% {
-    transform: translateY(calc(-1 * (var(--peak) * 1cqh + 5rem)));
+    transform: translateY(calc(-1 * (var(--peak) * 1cqh + 5rem)))
+      rotate(var(--spin));
     animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
   }
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
   }
 }
 
