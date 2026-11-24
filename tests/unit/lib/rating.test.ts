@@ -2,23 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { rate, ratingAlong, RATING_COLOR } from '@/lib/rating';
 
 describe('rate', () => {
-  const thresholds = { good: 100, needsImprovement: 300 };
-
   it('returns good when lower values are better and the value is within the good band', () => {
-    expect(rate(80, thresholds, false)).toBe('good');
+    expect(rate(80, RATE_THRESHOLDS, false)).toBe('good');
   });
 
   it('returns needs-improvement in the middle band for lower-is-better metrics', () => {
-    expect(rate(200, thresholds, false)).toBe('needs-improvement');
+    expect(rate(200, RATE_THRESHOLDS, false)).toBe('needs-improvement');
   });
 
   it('returns poor above the needs-improvement band when lower is better', () => {
-    expect(rate(400, thresholds, false)).toBe('poor');
+    expect(rate(400, RATE_THRESHOLDS, false)).toBe('poor');
   });
 
   it('inverts the scale when higher values are better', () => {
-    expect(rate(95, thresholds, true)).toBe('good');
-    expect(rate(-250, thresholds, true)).toBe('poor');
+    expect(rate(95, RATE_THRESHOLDS, true)).toBe('good');
+    expect(rate(-250, RATE_THRESHOLDS, true)).toBe('poor');
   });
 });
 
@@ -37,3 +35,5 @@ describe('RATING_COLOR', () => {
     expect(RATING_COLOR.poor).toBe('text-poor');
   });
 });
+
+const RATE_THRESHOLDS = { good: 100, needsImprovement: 300 };

@@ -22,26 +22,8 @@ describe('gridStaggerDelayMs', () => {
 });
 
 describe('useCountAnimation', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-  });
-
   it('animates toward the target when motion is allowed', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({
-      matches: false,
-      media: '(prefers-reduced-motion: reduce)',
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    });
+    stubReducedMotion(false);
 
     let frame: FrameRequestCallback | undefined;
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
@@ -61,16 +43,7 @@ describe('useCountAnimation', () => {
   });
 
   it('jumps straight to the target when reduced motion is preferred', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({
-      matches: true,
-      media: '(prefers-reduced-motion: reduce)',
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    });
+    stubReducedMotion(true);
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
       cb(performance.now());
       return 1;
@@ -87,4 +60,26 @@ describe('useCountAnimation', () => {
     const { result } = renderHook(() => useCountAnimation(100, 42, false));
     expect(result.current).toEqual({ value: 100, progress: 0 });
   });
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  function stubReducedMotion(matches: boolean) {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({
+      matches,
+      media: '(prefers-reduced-motion: reduce)',
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    });
+  }
 });

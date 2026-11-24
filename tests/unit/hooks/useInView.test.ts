@@ -4,11 +4,28 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useInView } from '@/hooks/useInView';
 
 describe('useInView', () => {
+  it('becomes true once the observed element intersects the viewport', () => {
+    const element = document.createElement('div');
+    const ref = createRef<HTMLDivElement>();
+    ref.current = element;
+
+    const harness = stubIntersectionObserver();
+
+    const { result } = renderHook(() => useInView(ref, { threshold: 0.4 }));
+
+    expect(result.current).toBe(false);
+    act(() => {
+      harness.emitIntersection(element);
+    });
+    expect(result.current).toBe(true);
+    expect(harness.observer.disconnect).toHaveBeenCalled();
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it('becomes true once the observed element intersects the viewport', () => {
+  function stubIntersectionObserver() {
     let callback: IntersectionObserverCallback = () => {};
     const observer = {
       observe: vi.fn(),
@@ -28,22 +45,16 @@ describe('useInView', () => {
       }),
     );
 
-    const ref = createRef<HTMLDivElement>();
-    const element = document.createElement('div');
-    ref.current = element;
-
-    const { result } = renderHook(() => useInView(ref, { threshold: 0.4 }));
-
-    expect(result.current).toBe(false);
-    act(() => {
-      callback(
-        [
-          { isIntersecting: true, target: element } as unknown as IntersectionObserverEntry,
-        ],
-        observer as unknown as IntersectionObserver,
-      );
-    });
-    expect(result.current).toBe(true);
-    expect(observer.disconnect).toHaveBeenCalled();
-  });
+    return {
+      observer,
+      emitIntersection(target: Element) {
+        callback(
+          [
+            { isIntersecting: true, target } as unknown as IntersectionObserverEntry,
+          ],
+          observer as unknown as IntersectionObserver,
+        );
+      },
+    };
+  }
 });

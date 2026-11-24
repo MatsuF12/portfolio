@@ -20,6 +20,7 @@ export default defineConfig({
         'src/lib/rating.ts',
         'src/i18n/locales.ts',
         'src/i18n/localeVariants.ts',
+        'src/i18n/siblingContent.ts',
         'src/hooks/useGridColumnCount.ts',
         'src/hooks/useInView.ts',
         'src/hooks/useRotatingIndex.ts',

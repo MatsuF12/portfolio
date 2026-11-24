@@ -4,24 +4,22 @@ import { useGridColumnCount } from '@/hooks/useGridColumnCount';
 
 describe('useGridColumnCount', () => {
   it('reads the wide column count when the md breakpoint already matches', () => {
-    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
-      matches: true,
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    }));
+    stubMatchMedia(true);
 
     const { result } = renderHook(() => useGridColumnCount(2, 5));
     expect(result.current).toBe(5);
   });
 
   it('reads the narrow column count below the md breakpoint', () => {
+    stubMatchMedia(false);
+
+    const { result } = renderHook(() => useGridColumnCount(2, 5));
+    expect(result.current).toBe(2);
+  });
+
+  function stubMatchMedia(matches: boolean) {
     vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
-      matches: false,
+      matches,
       media: query,
       onchange: null,
       addListener: vi.fn(),
@@ -30,8 +28,5 @@ describe('useGridColumnCount', () => {
       removeEventListener: vi.fn(),
       dispatchEvent: vi.fn(),
     }));
-
-    const { result } = renderHook(() => useGridColumnCount(2, 5));
-    expect(result.current).toBe(2);
-  });
+  }
 });

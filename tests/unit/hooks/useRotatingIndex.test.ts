@@ -3,14 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRotatingIndex } from '@/hooks/useRotatingIndex';
 
 describe('useRotatingIndex', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('holds at zero while inactive', () => {
     const { result } = renderHook(() => useRotatingIndex(4, 500, false));
     act(() => {
@@ -30,5 +22,13 @@ describe('useRotatingIndex', () => {
       vi.advanceTimersByTime(800);
     });
     expect(result.current).toBe(0);
+  });
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 });
