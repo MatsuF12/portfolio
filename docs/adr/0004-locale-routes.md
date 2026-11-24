@@ -14,7 +14,8 @@ Each language is its own prerendered route.
 - The two route trees (`app/(default)` and `app/[locale]`) each have a root layout, so `<html lang>` is right in the HTML. Both render the same `HomePage` with a different locale.
 - Copy lives in `src/content/<locale>/`, one small module per section, checked against the `Content` type. Facts that do not change with the language (links, company names, measured scores) stay in `src/content/`.
 - The route sets the locale once with `setRequestLocale`. Server Components read their copy with `getContent()`. Client Components receive the few strings they need as props.
-- The header has plain links to the three routes. There is no detection from the browser language and no cookie.
+- The header links to the three routes with `?set-locale=` so an explicit choice is stored in the `portfolio-locale` cookie.
+- On the first visit to `/`, middleware reads `Accept-Language` (or `x-portfolio-simulate-accept-language` / dev `simulate-accept-language` for tests) and redirects when needed. Unsupported or invalid values fall back to English (`/`).
 
 ## Consequences
 
