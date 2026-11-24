@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   gridStaggerDelayMs,
   useCountAnimation,
@@ -13,6 +13,7 @@ import { formatWebVital } from '@/lib/formatWebVital';
 import { cn } from '@/lib/cn';
 import { rate, ratingAlong, RATING_COLOR } from '@/lib/rating';
 import type { Rating, RatingThresholds } from '@/types/rating';
+import styles from './web-vitals.module.css';
 
 export function WebVitals({
   caption,
@@ -39,6 +40,7 @@ export function WebVitals({
             vital={vital}
             reading={readings[vital.name]}
             pendingLabel={pendingLabels[vital.pending]}
+            measureAgainLabel={pendingLabels.measureAgain}
             ratingLabels={ratingLabels}
             inView={isVisible}
             delayMs={gridStaggerDelayMs(index, columns)}
@@ -53,6 +55,7 @@ function VitalItem({
   vital,
   reading,
   pendingLabel,
+  measureAgainLabel,
   ratingLabels,
   inView,
   delayMs,
@@ -84,6 +87,12 @@ function VitalItem({
               {ratingLabels[shown]}
             </span>
           </>
+        ) : vital.pending === 'measuring' ? (
+          <PendingMeasureLabel
+            label={pendingLabel}
+            staleLabel={measureAgainLabel}
+            waiting={reading === undefined}
+          />
         ) : (
           <span className="text-ink-muted text-sm">{pendingLabel}</span>
         )}
@@ -92,11 +101,50 @@ function VitalItem({
   );
 }
 
+const MEASURE_STALE_MS = 5000;
+
+function PendingMeasureLabel({
+  label,
+  staleLabel,
+  waiting,
+}: PendingMeasureLabelProps) {
+  const [stale, setStale] = useState(false);
+
+  useEffect(() => {
+    if (!waiting) {
+      setStale(false);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => setStale(true), MEASURE_STALE_MS);
+    return () => window.clearTimeout(timeout);
+  }, [waiting]);
+
+  if (stale) {
+    return <span className="text-ink-muted text-sm">{staleLabel}</span>;
+  }
+
+  return (
+    <span className={cn('text-sm', styles.pendingMeasure)}>
+      {label}
+      <span className={styles.ellipsisDots} aria-hidden="true" />
+    </span>
+  );
+}
+
+interface PendingMeasureLabelProps {
+  readonly label: string;
+  readonly staleLabel: string;
+  readonly waiting: boolean;
+}
+
 type PendingKind = 'measuring' | 'interact';
 
 interface WebVitalsProps {
   readonly caption: string;
-  readonly pendingLabels: Readonly<Record<PendingKind, string>>;
+  readonly pendingLabels: Readonly<
+    Record<PendingKind, string> & { readonly measureAgain: string }
+  >;
   readonly ratingLabels: Readonly<Record<Rating, string>>;
 }
 
@@ -104,6 +152,7 @@ interface VitalItemProps {
   readonly vital: VitalSpec;
   readonly reading: number | undefined;
   readonly pendingLabel: string;
+  readonly measureAgainLabel: string;
   readonly ratingLabels: Readonly<Record<Rating, string>>;
   readonly inView: boolean;
   readonly delayMs: number;

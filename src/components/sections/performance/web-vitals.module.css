@@ -1,0 +1,69 @@
+.pendingMeasure {
+  display: inline-block;
+  font-size: inherit;
+  line-height: inherit;
+  background-image: linear-gradient(
+    100deg,
+    var(--ink-muted) 0%,
+    var(--ink-muted) 32%,
+    var(--ink) 42%,
+    var(--ink-muted) 52%,
+    var(--ink) 62%,
+    var(--ink-muted) 72%,
+    var(--ink-muted) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pendingMeasureWave 2.6s ease-in-out infinite;
+}
+
+.ellipsisDots::after {
+  display: inline-block;
+  width: 1.35em;
+  text-align: left;
+  animation: pendingMeasureEllipsis 1.35s steps(4, end) infinite;
+}
+
+@keyframes pendingMeasureWave {
+  0% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pendingMeasureEllipsis {
+  0% {
+    content: '';
+  }
+  25% {
+    content: '.';
+  }
+  50% {
+    content: '..';
+  }
+  75%,
+  100% {
+    content: '...';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pendingMeasure {
+    animation: none;
+    background: none;
+    color: var(--ink-muted);
+  }
+
+  .ellipsisDots::after {
+    animation: none;
+    content: '...';
+  }
+}

@@ -16,11 +16,7 @@ export function Performance() {
   return (
     <Section id="performance" aria-labelledby="performance-title">
       <div className="grid gap-8 md:grid-cols-12">
-        <SectionTitle
-          id="performance-title"
-          className="md:col-span-8"
-          accent
-        >
+        <SectionTitle id="performance-title" className="md:col-span-8">
           {performance.intro.heading}
         </SectionTitle>
         <p className="text-lead text-ink-muted self-end text-pretty md:col-span-4">
@@ -42,6 +38,7 @@ export function Performance() {
             caption={labels.liveCaption}
             pendingLabels={{
               measuring: labels.measuring,
+              measureAgain: labels.measureAgain,
               interact: labels.interact,
             }}
             ratingLabels={labels.ratings}

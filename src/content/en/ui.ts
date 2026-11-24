@@ -32,6 +32,7 @@ export const ui = {
     labCaption: 'Lighthouse, desktop, production build',
     liveCaption: 'Measured in your browser, this visit in realtime',
     measuring: 'measuring',
+    measureAgain: 'Press F5 to measure again',
     interact: 'click or type',
     metricsInvite:
       'See yellow or red scores? Get in touch and see how fast I can fix them.',

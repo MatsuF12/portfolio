@@ -27,6 +27,7 @@ export interface UiStrings {
     readonly labCaption: string;
     readonly liveCaption: string;
     readonly measuring: string;
+    readonly measureAgain: string;
     readonly interact: string;
     readonly metricsInvite: string;
     readonly scores: Record<string, string>;
