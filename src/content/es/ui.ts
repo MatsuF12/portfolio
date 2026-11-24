@@ -29,8 +29,8 @@ export const ui = {
   },
   performance: {
     pipelineHeading: 'Cómo llega esta página a tu pantalla',
-    labCaption: 'Lighthouse, escritorio, build de producción local',
-    liveCaption: 'Medido en tu navegador, en esta visita',
+    labCaption: 'Lighthouse, escritorio, build de producción',
+    liveCaption: 'Medido en tu navegador, en esta visita en tiempo real',
     measuring: 'midiendo',
     interact: 'haz clic o escribe',
     scores: {
