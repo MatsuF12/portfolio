@@ -26,6 +26,13 @@
   opacity: calc(var(--pattern-opacity) * var(--pattern-intensity));
 }
 
+.patternSection {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .patternVeil {
   position: fixed;
   inset: 0;

@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { SectionSeigaihaWash } from '@/components/atmosphere/seigaiha/SectionSeigaihaWash';
 import { cn } from '@/lib/cn';
 import { Container } from './Container';
 import styles from './section.module.css';
@@ -22,6 +23,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section className={cn(styles.section, className)} {...props}>
+      <SectionSeigaihaWash />
       <SectionFrame enabled={!plain} className={contentClassName}>
         {children}
       </SectionFrame>

@@ -1,3 +1,4 @@
+import { SectionSeigaihaWash } from '@/components/atmosphere/seigaiha/SectionSeigaihaWash';
 import { SectionFrame } from '@/components/ui/Section';
 import styles from '@/components/ui/section.module.css';
 import { profile } from '@/content/profile';
@@ -8,6 +9,7 @@ export function SiteFooter() {
 
   return (
     <footer className={styles.section}>
+      <SectionSeigaihaWash />
       <SectionFrame className="py-8 md:py-8">
         <div className="text-label text-ink-muted flex flex-wrap items-center justify-between gap-4 font-mono tracking-[0.08em] uppercase">
           <p>

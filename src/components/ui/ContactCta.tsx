@@ -1,3 +1,4 @@
+import { SectionSeigaihaWash } from '@/components/atmosphere/seigaiha/SectionSeigaihaWash';
 import { profile } from '@/content/profile';
 import { getContent } from '@/i18n/getContent';
 import { cn } from '@/lib/cn';
@@ -17,6 +18,7 @@ export function ContactCta({ text }: ContactCtaProps) {
 
   return (
     <aside className={styles.section}>
+      <SectionSeigaihaWash />
       <SectionFrame>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <p className="font-display max-w-[28rem] text-3xl leading-tight font-bold tracking-tight md:text-4xl">
