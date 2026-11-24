@@ -8,11 +8,6 @@
   background-blend-mode: overlay;
 }
 
-:global(html[data-full-seigaiha]) .section {
-  background-color: transparent;
-  background-image: none;
-}
-
 .clip {
   overflow: clip;
 }

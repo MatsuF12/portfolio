@@ -6,9 +6,3 @@
   background-attachment: fixed;
   background-blend-mode: overlay;
 }
-
-/* Seigaiha full-page test: let the fixed backdrop show through. */
-html[data-full-seigaiha] .page-grain {
-  background-color: transparent;
-  background-image: none;
-}
