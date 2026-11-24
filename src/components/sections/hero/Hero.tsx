@@ -16,7 +16,7 @@ export function Hero() {
   const descriptionStep = hero.meta.length;
 
   return (
-    <section className="relative isolate flex min-h-svh flex-col overflow-clip">
+    <section className="section-sheet-end relative isolate flex min-h-svh flex-col overflow-clip">
       <SeigaihaPattern className="absolute inset-0 -z-10" />
       <Container className="flex flex-1 flex-col justify-end pt-28 pb-8 md:pb-10">
         <div

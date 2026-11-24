@@ -16,3 +16,20 @@
   background: var(--section-edge-gradient);
   pointer-events: none;
 }
+
+.section-sheet-end {
+  position: relative;
+}
+
+/* Bottom edge: marks where a scroll sheet ends during the overlap transition. */
+.scroll-sheet-edge::after,
+.section-sheet-end::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 1px;
+  background: var(--section-edge-gradient);
+  pointer-events: none;
+}
