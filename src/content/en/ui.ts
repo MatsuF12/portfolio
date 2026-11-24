@@ -33,6 +33,8 @@ export const ui = {
     liveCaption: 'Measured in your browser, this visit in realtime',
     measuring: 'measuring',
     interact: 'click or type',
+    metricsInvite:
+      'See yellow or red scores? Get in touch and see how fast I can fix them.',
     scores: {
       performance: 'Performance',
       accessibility: 'Accessibility',
@@ -45,7 +47,14 @@ export const ui = {
       poor: 'Poor',
     },
   },
-  experience: { title: 'Experience', previously: 'Previously' },
+  experience: {
+    title: 'Experience',
+    previously: 'Previously',
+    previewHint: 'Hover to reveal',
+    previewSite: 'Homepage capture',
+    previewSectionHint:
+      'Each row can show a homepage preview. Hover the row or focus it with the keyboard to reveal the image.',
+  },
   work: {
     title: 'Selected work',
     intro:

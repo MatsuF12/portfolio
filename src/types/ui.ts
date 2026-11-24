@@ -29,12 +29,16 @@ export interface UiStrings {
     readonly liveCaption: string;
     readonly measuring: string;
     readonly interact: string;
+    readonly metricsInvite: string;
     readonly scores: Record<string, string>;
     readonly ratings: Record<Rating, string>;
   };
   readonly experience: {
     readonly title: string;
     readonly previously: string;
+    readonly previewHint: string;
+    readonly previewSite: string;
+    readonly previewSectionHint: string;
   };
   readonly work: {
     readonly title: string;

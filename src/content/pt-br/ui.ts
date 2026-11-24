@@ -33,6 +33,8 @@ export const ui = {
     liveCaption: 'Medido no seu navegador, nesta visita em tempo real',
     measuring: 'medindo',
     interact: 'clique ou digite',
+    metricsInvite:
+      'Alguma métrica ficou amarela ou vermelha? Me contate e veja quão rápido consigo corrigir.',
     scores: {
       performance: 'Performance',
       accessibility: 'Acessibilidade',
@@ -45,7 +47,14 @@ export const ui = {
       poor: 'Ruim',
     },
   },
-  experience: { title: 'Experiência', previously: 'Anteriormente' },
+  experience: {
+    title: 'Experiência',
+    previously: 'Anteriormente',
+    previewHint: 'Passe o mouse para revelar',
+    previewSite: 'Captura do site',
+    previewSectionHint:
+      'Cada linha pode mostrar uma prévia do site da empresa. Passe o mouse na linha ou foque com o teclado para revelar a imagem.',
+  },
   work: {
     title: 'Projetos selecionados',
     intro:

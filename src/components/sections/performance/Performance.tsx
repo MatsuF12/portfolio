@@ -30,7 +30,7 @@ export function Performance() {
         <RenderPipeline />
         <div className="mt-10">
           <ScoreGrid
-            caption={`${labels.labCaption}, ${lighthouseReport.measuredOn}`}
+            caption={labels.labCaption}
             scoreLabels={labels.scores}
             ratingLabels={labels.ratings}
           />
@@ -42,6 +42,14 @@ export function Performance() {
             }}
             ratingLabels={labels.ratings}
           />
+          <p className="mt-8 max-w-md text-right text-sm text-pretty text-ink-muted/80 md:ml-auto">
+            <a
+              href="#contact"
+              className="transition-colors duration-300 hover:text-ink"
+            >
+              <Fit>{labels.metricsInvite}</Fit>
+            </a>
+          </p>
         </div>
       </div>
       <div className={blockStackClassName}>
