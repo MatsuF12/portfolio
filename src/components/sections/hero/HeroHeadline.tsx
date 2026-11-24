@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-import { Fit } from '@/components/ui/Fit';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 
@@ -17,7 +16,7 @@ export function HeroHeadline({ lines }: { lines: readonly string[] }) {
             className={styles.lineInner}
             style={{ '--line-index': index } as CSSProperties}
           >
-            <Fit>{line}</Fit>
+            {line}
           </span>{' '}
         </span>
       ))}
