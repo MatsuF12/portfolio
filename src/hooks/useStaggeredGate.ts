@@ -11,19 +11,22 @@ export function useStaggeredGate(active: boolean, delayMs: number): boolean {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!active) {
-      setOpen(false);
-      return;
-    }
+    if (!active) return;
 
     if (delayMs <= 0) {
       const frame = requestAnimationFrame(() => setOpen(true));
-      return () => cancelAnimationFrame(frame);
+      return () => {
+        cancelAnimationFrame(frame);
+        setOpen(false);
+      };
     }
 
     const timer = window.setTimeout(() => setOpen(true), delayMs);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      setOpen(false);
+    };
   }, [active, delayMs]);
 
-  return open;
+  return active && open;
 }
