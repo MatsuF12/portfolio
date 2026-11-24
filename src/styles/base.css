@@ -6,21 +6,6 @@
     scroll-padding-top: 5rem;
   }
 
-  /*
-   * One fixed grain film for the whole page; the tile in --grain-tile repeats.
-   */
-  html::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    background-image: var(--grain-tile);
-    background-size: 160px 160px;
-    opacity: 0.065;
-    mix-blend-mode: overlay;
-  }
-
   body {
     min-height: 100svh;
     overflow-x: clip;

@@ -1,7 +1,16 @@
 .section {
   position: relative;
   z-index: 1;
-  background: var(--canvas);
+  background-color: var(--canvas);
+  background-image: var(--grain-tile);
+  background-size: var(--grain-size);
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+}
+
+:global(html[data-full-seigaiha]) .section {
+  background-color: transparent;
+  background-image: none;
 }
 
 .clip {

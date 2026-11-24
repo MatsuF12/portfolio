@@ -4,11 +4,36 @@
   fill: var(--canvas);
   stroke: var(--ink);
   stroke-width: 1;
-  opacity: var(--pattern-opacity);
+  opacity: calc(var(--pattern-opacity) * var(--pattern-intensity));
+}
+
+/* Hero spotlight (default when full-page flag is off). */
+.patternHero {
   mask-image: radial-gradient(
     120% 90% at 88% 18%,
     black 0%,
     rgb(0 0 0 / 0.35) 45%,
     transparent 78%
+  );
+}
+
+/* Site-wide test: fixed behind content, even wash. */
+.patternFullPage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: calc(var(--pattern-opacity) * var(--pattern-intensity));
+}
+
+.patternVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: color-mix(
+    in srgb,
+    var(--canvas) calc(var(--pattern-veil-opacity) * 100%),
+    transparent
   );
 }

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { SeigaihaBackdrop } from '@/components/atmosphere/seigaiha/SeigaihaBackdrop';
+import { FULL_PAGE_SEIGAIHA } from '@/config/atmosphere';
 import { localeInfo, type Locale } from '@/i18n/locales';
 import { buildPersonJsonLd } from '@/lib/seo';
 import { fontVariables } from '@/styles/fonts';
@@ -12,9 +14,14 @@ interface DocumentProps {
 /** The html shell shared by the root layout of every language. */
 export function Document({ locale, children }: DocumentProps) {
   return (
-    <html lang={localeInfo[locale].htmlLang} className={fontVariables}>
+    <html
+      lang={localeInfo[locale].htmlLang}
+      className={fontVariables}
+      data-full-seigaiha={FULL_PAGE_SEIGAIHA || undefined}
+    >
       <body className="text-ink font-body antialiased">
-        {children}
+        <SeigaihaBackdrop />
+        <div className="relative z-[1]">{children}</div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: buildPersonJsonLd() }}

@@ -11,7 +11,7 @@ export function ProjectSheet({ project }: { project: Project }) {
 
   return (
     <article
-      className={cn(styles.sheet, 'scroll-sheet-edge bg-canvas py-14')}
+      className={cn(styles.sheet, 'scroll-sheet-edge page-grain py-14')}
     >
       <Container className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
         <header className="lg:col-span-7">

@@ -1,4 +1,6 @@
 import { SeigaihaPattern } from '@/components/atmosphere/seigaiha/SeigaihaPattern';
+import seigaihaStyles from '@/components/atmosphere/seigaiha/seigaiha.module.css';
+import { FULL_PAGE_SEIGAIHA } from '@/config/atmosphere';
 import { Container } from '@/components/ui/Container';
 import { Label } from '@/components/ui/Label';
 import { getContent } from '@/i18n/getContent';
@@ -16,8 +18,20 @@ export function Hero() {
   const descriptionStep = hero.meta.length;
 
   return (
-    <section className="section-sheet-end relative isolate flex min-h-svh flex-col overflow-clip">
-      <SeigaihaPattern className="absolute inset-0 -z-10" />
+    <section
+      className={cn(
+        'section-sheet-end relative isolate flex min-h-svh flex-col overflow-clip',
+        !FULL_PAGE_SEIGAIHA && 'bg-canvas',
+      )}
+    >
+      {!FULL_PAGE_SEIGAIHA && (
+        <SeigaihaPattern
+          className={cn(
+            'absolute inset-0 -z-10',
+            seigaihaStyles.patternHero,
+          )}
+        />
+      )}
       <Container className="flex flex-1 flex-col justify-end pt-28 pb-8 md:pb-10">
         <div
           className={cn(

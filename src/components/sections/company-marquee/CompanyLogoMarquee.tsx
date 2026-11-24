@@ -18,7 +18,7 @@ export function CompanyLogoMarquee() {
     <section
       id="companies"
       aria-labelledby={HEADING_ID}
-      className="section-sheet-end text-ink-muted border-line border-t py-10 [--logo-height:1.75rem] md:py-4 md:[--logo-height:2.25rem]"
+      className="page-grain section-sheet-end text-ink-muted border-line border-t py-10 [--logo-height:1.75rem] md:py-4 md:[--logo-height:2.25rem]"
     >
       <Marquee
         items={logos}
