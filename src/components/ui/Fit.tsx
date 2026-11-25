@@ -18,7 +18,17 @@ export function Fit({ children, variants, inline = false, suffix }: FitProps) {
   ).filter((variant, index, all) => {
     return variant !== children && all.indexOf(variant) === index;
   });
-  if (others.length === 0) return children;
+  if (others.length === 0) {
+    if (!suffix) {
+      return children;
+    }
+    return (
+      <span className="inline-flex max-w-full items-center gap-[0.35em]">
+        {children}
+        {suffix}
+      </span>
+    );
+  }
 
   return (
     <span

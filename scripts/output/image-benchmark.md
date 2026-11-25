@@ -1,6 +1,6 @@
 # Image optimization benchmark
 
-Generated: 2026-11-24T13:19:41.832Z
+Generated: 2026-11-25T15:03:13.462Z
 
 ## Portrait source (800×1000 cover, `top`)
 
@@ -20,20 +20,13 @@ Generated: 2026-11-24T13:19:41.832Z
 
 **Production choice:** keep **WebP master** in `public/` (sharp q=66) for editing; **Next.js Image** serves **AVIF/WebP** on the wire at request width (best of both: small repo + smaller CDN responses).
 
-### Runtime check (Next `/_next/image`, w=640, q=66)
-
-| Negotiation | Approx. size |
-| ----------- | ------------: |
-| default (JPEG/WebP per Accept) | ~45 KiB |
-| `Accept: image/avif` | **~21 KiB** (640px wide) |
-
-`cwebp` / `avifenc` CLIs were not installed in the benchmark environment; **sharp** covered WebP and AVIF encoding.
-
 ## Processed assets
 
 | Asset | Before | After (WebP master) |
 | ----- | ------: | ------------------: |
 | fabio-portrait | 186.5 KiB | 70.7 KiB |
-| stefanini | 14.7 KiB | 14.7 KiB |
-| alume | 21.3 KiB | 21.3 KiB |
-| serasa-experian | 21.2 KiB | 21.2 KiB |
+| stefanini | 14.2 KiB | 14.2 KiB |
+| alume | 19.8 KiB | 19.8 KiB |
+| serasa-experian | 20.3 KiB | 20.3 KiB |
+| workana | 180.5 KiB | 35.4 KiB |
+| james-tip | 220.3 KiB | 43.4 KiB |

@@ -25,6 +25,19 @@ describe('Fit', () => {
     expect(screen.getByText('Fast interfaces,')).toBeInTheDocument();
   });
 
+  it('renders suffix when there are no alternate locale variants', () => {
+    const { container } = renderInEnglish(
+      <Fit
+        inline
+        suffix={<span data-testid="affordance">icon</span>}
+      >
+        github.com/hitmain13
+      </Fit>,
+    );
+    expect(container.querySelector('.locale-fit')).toBeNull();
+    expect(screen.getByTestId('affordance')).toBeInTheDocument();
+  });
+
   function renderInEnglish(ui: ReactElement) {
     setRequestLocale('en');
     return render(ui);
