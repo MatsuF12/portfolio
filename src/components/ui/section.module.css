@@ -1,6 +1,7 @@
 .section {
   position: relative;
   z-index: 1;
+  box-shadow: var(--section-stack-shadow);
 }
 
 .clip {

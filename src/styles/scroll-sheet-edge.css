@@ -10,6 +10,7 @@
   z-index: 2;
   height: 1px;
   background: var(--section-edge-gradient);
+  box-shadow: var(--section-edge-umbra);
   pointer-events: none;
 }
 
@@ -26,5 +27,6 @@
   z-index: 2;
   height: 1px;
   background: var(--section-edge-gradient);
+  box-shadow: 0 -8px 24px -18px rgb(0 0 0 / 0.35);
   pointer-events: none;
 }
