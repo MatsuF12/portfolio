@@ -1,6 +1,6 @@
 import type { ContactContent } from '@/types/content';
 export const contact = {
-  headingLines: ['Seu frontend', 'pode ser mais rápido?'],
+  headingLines: ['Sua aplicação', 'precisa ser mais rápido e confiável?'],
   body: 'Estou aberto a vagas sênior de frontend e full stack. E-mail é o jeito mais rápido de falar comigo.',
   prompts: {
     afterPerformance:
