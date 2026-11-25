@@ -58,9 +58,7 @@ const JOBS = [
     out: 'public/experience/workana.webp',
     maxWidth: 1200,
     aspect: 8 / 5,
-    fit: 'letterbox',
-    padRatio: 0.12,
-    letterboxBackground: EXPERIENCE_SURFACE,
+    position: 'top',
     quality: 70,
   },
   {
@@ -69,9 +67,7 @@ const JOBS = [
     out: 'public/experience/james-tip.webp',
     maxWidth: 1200,
     aspect: 8 / 5,
-    fit: 'letterbox',
-    padRatio: 0.12,
-    letterboxBackground: EXPERIENCE_SURFACE,
+    position: 'top',
     quality: 70,
   },
 ];
