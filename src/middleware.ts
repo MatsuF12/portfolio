@@ -16,9 +16,8 @@ import {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (!(LOCALE_HOME_PATHS as readonly string[]).includes(pathname)) {
+  if (!(LOCALE_HOME_PATHS as readonly string[]).includes(pathname))
     return NextResponse.next();
-  }
 
   const url = request.nextUrl.clone();
   const pathLocale = localeFromPathname(pathname);
@@ -104,17 +103,13 @@ function setLocaleCookie(response: NextResponse, locale: Locale): void {
 
 function readAcceptLanguage(request: NextRequest): string | null {
   const simulated = request.headers.get(SIMULATE_ACCEPT_LANGUAGE_HEADER);
-  if (simulated) {
-    return simulated;
-  }
+  if (simulated) return simulated;
 
   if (process.env.NODE_ENV === 'development') {
     const fromQuery = request.nextUrl.searchParams.get(
       SIMULATE_ACCEPT_LANGUAGE_PARAM,
     );
-    if (fromQuery) {
-      return fromQuery;
-    }
+    if (fromQuery) return fromQuery;
   }
 
   return request.headers.get('accept-language');
