@@ -10,9 +10,19 @@ interface FitProps {
   readonly inline?: boolean;
 
   readonly suffix?: React.ReactNode;
+
+  readonly wrapClassName?: string;
 }
 
-export function Fit({ children, variants, inline = false, suffix }: FitProps) {
+const fitWrapClassName = 'inline-flex max-w-full items-center gap-[0.35em]';
+
+export function Fit({
+  children,
+  variants,
+  inline = false,
+  suffix,
+  wrapClassName,
+}: FitProps) {
   const others = (
     variants ?? otherLocaleVariants(getRequestLocale(), children)
   ).filter((variant, index, all) => {
@@ -23,7 +33,7 @@ export function Fit({ children, variants, inline = false, suffix }: FitProps) {
       return children;
     }
     return (
-      <span className="inline-flex max-w-full items-center gap-[0.35em]">
+      <span className={cn(fitWrapClassName, wrapClassName)}>
         {children}
         {suffix}
       </span>
@@ -36,13 +46,7 @@ export function Fit({ children, variants, inline = false, suffix }: FitProps) {
       data-fit-a={others[0]}
       data-fit-b={others[1]}
     >
-      <span
-        className={
-          suffix
-            ? 'inline-flex max-w-full items-center gap-[0.35em]'
-            : undefined
-        }
-      >
+      <span className={suffix ? cn(fitWrapClassName, wrapClassName) : undefined}>
         {children}
         {suffix}
       </span>

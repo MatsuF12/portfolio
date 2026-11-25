@@ -42,13 +42,17 @@ export function ContactLinks() {
             <a
               href={href}
               {...newTabLinkProps(href)}
-              className="group grid items-baseline gap-1 py-5 md:grid-cols-[6rem_1fr] md:gap-4"
+              className="group grid items-baseline gap-1 py-5 transition-colors duration-300 md:grid-cols-[6rem_1fr] md:gap-4"
             >
               <span className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
                 <Fit>{links[id]}</Fit>
               </span>
-              <span className="font-display decoration-accent w-fit max-w-full text-xl font-bold tracking-tight underline-offset-8 group-hover:underline xl:text-3xl">
-                <Fit inline suffix={valueSuffix}>
+              <span className="font-display w-fit max-w-full text-xl font-bold tracking-tight xl:text-3xl">
+                <Fit
+                  inline
+                  suffix={valueSuffix}
+                  wrapClassName="decoration-accent underline-offset-8 transition-colors duration-300 group-hover:text-accent group-hover:underline"
+                >
                   {display ?? links.resumeDisplay}
                 </Fit>
               </span>
