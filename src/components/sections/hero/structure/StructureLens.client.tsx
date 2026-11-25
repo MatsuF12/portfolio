@@ -1,6 +1,8 @@
 'use client';
 
 import { actionControlClassName } from '@/components/ui/actionControl';
+import { ChevronRightIcon } from '@/components/ui/icons/ChevronRightIcon';
+import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
 import { cn } from '@/lib/cn';
 import { useEffect, useRef, useState } from 'react';
 import { useComponentBoxes } from '@/hooks/useComponentBoxes';
@@ -94,6 +96,13 @@ export function StructureLens({ showLabel, hideLabel }: StructureLensProps) {
         )}
       >
         {isPinned ? hideLabel : showLabel}
+        <ChevronRightIcon
+          className={cn(
+            inlineIconClassName,
+            'transition-transform duration-300',
+            isPinned && 'rotate-90',
+          )}
+        />
       </button>
       <div
         ref={attachOverlay}

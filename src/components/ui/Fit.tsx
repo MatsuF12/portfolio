@@ -8,9 +8,11 @@ interface FitProps {
   readonly variants?: readonly string[];
 
   readonly inline?: boolean;
+
+  readonly suffix?: React.ReactNode;
 }
 
-export function Fit({ children, variants, inline = false }: FitProps) {
+export function Fit({ children, variants, inline = false, suffix }: FitProps) {
   const others = (
     variants ?? otherLocaleVariants(getRequestLocale(), children)
   ).filter((variant, index, all) => {
@@ -24,7 +26,16 @@ export function Fit({ children, variants, inline = false }: FitProps) {
       data-fit-a={others[0]}
       data-fit-b={others[1]}
     >
-      <span>{children}</span>
+      <span
+        className={
+          suffix
+            ? 'inline-flex max-w-full items-center gap-[0.35em]'
+            : undefined
+        }
+      >
+        {children}
+        {suffix}
+      </span>
     </span>
   );
 }

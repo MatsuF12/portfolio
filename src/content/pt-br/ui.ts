@@ -8,6 +8,9 @@ export const ui = {
   menu: 'Menu',
   close: 'Fechar',
   backToTop: 'Voltar ao topo',
+  opensInNewTab: '(abre em nova aba)',
+  emailCopyAction: 'Copiar endereço de email',
+  emailCopied: 'Email copiado',
   footerLocalTime: 'Meu horário local',
   nav: {
     about: 'Sobre',
@@ -23,7 +26,7 @@ export const ui = {
     hideStructure: 'Ocultar estrutura',
   },
   companies: {
-    heading: 'Empresas com que trabalhei',
+    heading: 'Empresas que trabalhei',
     pauseLabel: 'Pausar a animação dos logos das empresas',
     pause: 'Pausar',
     play: 'Reproduzir',

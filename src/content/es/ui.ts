@@ -8,6 +8,9 @@ export const ui = {
   menu: 'Menú',
   close: 'Cerrar',
   backToTop: 'Volver arriba',
+  opensInNewTab: '(abre en una pestaña nueva)',
+  emailCopyAction: 'Copiar dirección de correo',
+  emailCopied: 'Correo copiado',
   footerLocalTime: 'Mi hora local',
   nav: {
     about: 'Sobre mí',

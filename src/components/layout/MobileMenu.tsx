@@ -1,4 +1,7 @@
+import { ChevronRightIcon } from '@/components/ui/icons/ChevronRightIcon';
+import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
 import { profile } from '@/content/profile';
+import { cn } from '@/lib/cn';
 import { getContent } from '@/i18n/getContent';
 import { NavLinks } from './NavLinks';
 
@@ -15,9 +18,10 @@ export function MobileMenu() {
         <NavLinks className="text-2xl normal-case" />
         <a
           href="#contact"
-          className="font-display mt-auto text-3xl font-bold tracking-tight"
+          className="font-display mt-auto inline-flex items-center gap-2 text-3xl font-bold tracking-tight"
         >
           {ui.getInTouch}
+          <ChevronRightIcon className={cn(inlineIconClassName, 'size-4')} />
         </a>
         <p className="text-label text-ink-muted mt-3 font-mono">
           {profile.links.find(({ id }) => id === 'email')?.display}

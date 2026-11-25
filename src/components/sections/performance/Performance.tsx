@@ -1,4 +1,6 @@
 import { Fit } from '@/components/ui/Fit';
+import { ChevronRightIcon } from '@/components/ui/icons/ChevronRightIcon';
+import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
 import { Section } from '@/components/ui/Section';
 import { blockStackClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -45,9 +47,10 @@ export function Performance() {
           <p className="text-ink-muted/80 mt-8 max-w-md text-right text-sm text-pretty md:ml-auto">
             <a
               href="#contact"
-              className="hover:text-ink transition-colors duration-300"
+              className="hover:text-ink inline-flex items-center gap-1.5 transition-colors duration-300"
             >
               <Fit>{labels.metricsInvite}</Fit>
+              <ChevronRightIcon className={inlineIconClassName} />
             </a>
           </p>
         </div>

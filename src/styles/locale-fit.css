@@ -14,6 +14,12 @@
   min-width: 0;
 }
 
+.locale-fit > * {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+}
+
 .locale-fit::before {
   content: attr(data-fit-a);
   visibility: hidden;

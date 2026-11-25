@@ -10,6 +10,9 @@ export interface UiStrings {
   readonly menu: string;
   readonly close: string;
   readonly backToTop: string;
+  readonly opensInNewTab: string;
+  readonly emailCopyAction: string;
+  readonly emailCopied: string;
   readonly footerLocalTime: string;
   readonly nav: Record<NavId, string>;
   readonly hero: {

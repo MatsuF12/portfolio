@@ -3,6 +3,8 @@ import { MatsuMark } from '@/components/logos/MatsuMark';
 import { Container } from '@/components/ui/Container';
 import { profile } from '@/content/profile';
 import { getContent } from '@/i18n/getContent';
+import { ChevronRightIcon } from '@/components/ui/icons/ChevronRightIcon';
+import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
 import { HeaderState } from './HeaderState.client';
 import { LanguageSwitch } from './LanguageSwitch';
 import { MobileMenu } from './MobileMenu';
@@ -34,9 +36,10 @@ export function SiteHeader() {
           <a
             href="#contact"
             data-component="GetInTouch"
-            className="text-label hidden px-1 py-3 font-mono tracking-[0.08em] uppercase underline-offset-4 hover:underline lg:inline"
+            className="text-label hidden items-center gap-1.5 px-1 py-3 font-mono tracking-[0.08em] uppercase underline-offset-4 hover:underline lg:inline-flex"
           >
             {ui.getInTouch}
+            <ChevronRightIcon className={inlineIconClassName} />
           </a>
           <LanguageSwitch />
           <MobileMenu />

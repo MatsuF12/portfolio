@@ -4,6 +4,8 @@ import { Fit } from '@/components/ui/Fit';
 import { SectionFrame, sectionSurfaceClassName } from '@/components/ui/Section';
 import { sectionPaddingCompactClassName } from '@/components/ui/sectionSpacing';
 import { profile } from '@/content/profile';
+import { ChevronUpIcon } from '@/components/ui/icons/ChevronUpIcon';
+import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
 import { getContent } from '@/i18n/getContent';
 
 export function SiteFooter() {
@@ -23,9 +25,10 @@ export function SiteFooter() {
           />
           <a
             href="#main"
-            className="hover:text-ink justify-self-center py-3 transition-colors sm:justify-self-end sm:text-right"
+            className="hover:text-ink inline-flex items-center justify-center gap-1.5 justify-self-center py-3 transition-colors sm:justify-self-end sm:text-right"
           >
             <Fit inline>{ui.backToTop}</Fit>
+            <ChevronUpIcon className={inlineIconClassName} />
           </a>
         </div>
       </SectionFrame>

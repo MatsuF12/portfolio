@@ -67,7 +67,7 @@
 }
 
 .root:has(.toggle:checked) .whenPaused {
-  display: inline;
+  display: inline-flex;
 }
 
 @keyframes scroll {
