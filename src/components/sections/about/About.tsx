@@ -36,7 +36,7 @@ export function About() {
               <Fit>{paragraph}</Fit>
             </p>
           ))}
-          <ul className="border-line text-label mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-5 font-mono tracking-[0.08em] uppercase">
+          <ul className="border-line text-label mt-12 border-t pt-5 font-mono tracking-[0.08em] uppercase max-md:grid max-md:grid-flow-col max-md:grid-cols-2 max-md:grid-rows-3 max-md:gap-x-6 max-md:gap-y-2 md:flex md:flex-wrap md:gap-x-6 md:gap-y-2">
             {about.highlights.map((highlight) => (
               <li
                 key={highlight}
