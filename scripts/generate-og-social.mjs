@@ -21,10 +21,11 @@ const THUMB = 630;
 const SURFACE = { r: 17, g: 26, b: 44 };
 
 function brandingSvg() {
+  const padX = 40;
   return Buffer.from(`<svg width="570" height="630" xmlns="http://www.w3.org/2000/svg">
-  <text x="48" y="280" fill="#ece7da" font-family="system-ui, sans-serif" font-size="56" font-weight="600">Matsu</text>
-  <text x="48" y="340" fill="#8a93a6" font-family="system-ui, sans-serif" font-size="26">Full Stack · frontend-heavy</text>
-  <text x="48" y="400" fill="#b8c0d0" font-family="ui-monospace, monospace" font-size="22">matsuf.dev</text>
+  <text x="${padX}" y="268" fill="#ece7da" font-family="system-ui, -apple-system, sans-serif" font-size="96" font-weight="700" letter-spacing="-0.03em">Matsu</text>
+  <text x="${padX}" y="338" fill="#c5cad6" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="500">Full Stack · frontend-heavy</text>
+  <text x="${padX}" y="398" fill="#b8c0d0" font-family="ui-monospace, monospace" font-size="32" font-weight="500">matsuf.dev</text>
 </svg>`);
 }
 
