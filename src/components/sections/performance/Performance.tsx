@@ -44,10 +44,10 @@ export function Performance() {
             }}
             ratingLabels={labels.ratings}
           />
-          <p className="text-ink-muted/80 mt-8 max-w-md text-right text-sm text-pretty md:ml-auto">
+          <p className="mt-8 max-w-md text-right text-sm text-pretty md:ml-auto">
             <a
               href="#contact"
-              className="hover:text-ink inline-flex items-center gap-1.5 transition-colors duration-300"
+              className="text-ink-muted hover:text-ink inline-flex items-center gap-1.5 underline decoration-line/40 underline-offset-[0.2em] transition-colors duration-300"
             >
               <Fit>{labels.metricsInvite}</Fit>
               <ChevronRightIcon className={inlineIconClassName} />
