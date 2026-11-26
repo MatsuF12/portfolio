@@ -32,6 +32,7 @@ pnpm audit:deps       # pnpm audit for production dependencies only
 | --- | --- |
 | `pnpm measure` | Lighthouse desktop run; rewrites `src/content/lighthouse.ts`. Start the app on port **3200** first (`PORT=3200 pnpm start`). |
 | `pnpm images:optimize` | Compress images under `public/images/sources/` into WebP under `public/`. |
+| `pnpm images:og` | Regenerate `public/og/social.jpg` (1200×630, face in the left square for WhatsApp). |
 | `pnpm audit:mobile-layout` | Playwright spacing audit; writes snapshots under `.playwright-mcp/`. |
 
 `pnpm test:e2e` uses `PLAYWRIGHT_BASE_URL` when set; otherwise it expects `http://localhost:3000`.

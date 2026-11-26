@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "measure": "node scripts/measure-lighthouse.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "images:og": "node scripts/generate-og-social.mjs",
     "audit:mobile-layout": "node scripts/mobile-layout-audit.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
