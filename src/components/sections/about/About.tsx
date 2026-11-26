@@ -4,6 +4,7 @@ import { Section } from '@/components/ui/Section';
 import { titleToBodyClassName } from '@/components/ui/sectionSpacing';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { getContent } from '@/i18n/getContent';
+import { AboutHighlights } from './AboutHighlights';
 import { AboutPortrait } from './AboutPortrait';
 
 export function About() {
@@ -36,16 +37,9 @@ export function About() {
               <Fit>{paragraph}</Fit>
             </p>
           ))}
-          <ul className="border-line text-label mt-12 border-t pt-5 font-mono tracking-[0.08em] uppercase max-md:grid max-md:grid-flow-col max-md:grid-cols-2 max-md:grid-rows-3 max-md:gap-x-6 max-md:gap-y-2 md:flex md:flex-wrap md:gap-x-6 md:gap-y-2">
-            {about.highlights.map((highlight) => (
-              <li
-                key={highlight}
-                className="hover:text-accent transition-colors"
-              >
-                <Fit>{highlight}</Fit>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12">
+            <AboutHighlights highlights={about.highlights} />
+          </div>
         </div>
       </div>
     </Section>

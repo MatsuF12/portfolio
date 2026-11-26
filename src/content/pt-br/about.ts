@@ -7,10 +7,10 @@ export const about = {
     'No lado full stack, construo APIs em Node.js, faço deploy na AWS e uso Datadog para observabilidade. Isso me ajuda a acompanhar uma funcionalidade da interface até a infraestrutura.',
   ],
   highlights: [
-    'Engenharia de frontend',
+    'Eng. de frontend',
     'Otimização de performance',
+    'Eng. Full stack',
     'Arquitetura de software',
-    'Experiência full stack',
     'Liderança técnica',
   ],
 } as const satisfies AboutContent;
