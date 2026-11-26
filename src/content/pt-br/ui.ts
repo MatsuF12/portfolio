@@ -64,7 +64,7 @@ export const ui = {
   work: {
     title: 'Projetos selecionados',
     intro:
-      'Três problemas em que trabalhei para empregadores. Nomes de clientes e detalhes internos ficaram de fora de propósito.',
+      'Três grandes projetos, cada um com desafios diferentes. Abordagem, contribuições e resultados.',
     challenge: 'Desafio',
     approach: 'Abordagem',
     contributions: 'Minhas contribuições',

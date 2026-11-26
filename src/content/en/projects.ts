@@ -4,7 +4,6 @@ export const projects = [
   {
     slug: 'ecommerce-platform',
     title: 'Unified e-commerce platform',
-    companyId: 'stefanini',
     overview:
       'Front-end applications for an e-commerce engine built in a monorepo, sharing Design System tokens across customer and internal surfaces.',
     challenge:
@@ -37,7 +36,6 @@ export const projects = [
   {
     slug: 'design-system',
     title: 'Design system',
-    companyId: 'serasa-experian',
     overview:
       'Internal Design System led as technical lead, adopted by product teams for shared components and documentation.',
     challenge:
