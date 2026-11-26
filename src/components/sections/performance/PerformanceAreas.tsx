@@ -1,25 +1,37 @@
 import { Fit } from '@/components/ui/Fit';
+import { AccordionItem } from '@/components/ui/accordion/AccordionItem.client';
 import { getContent } from '@/i18n/getContent';
+import { PerformanceAreaItemList } from './PerformanceAreaItemList';
 
 export function PerformanceAreas() {
   const { areas } = getContent().performance;
 
   return (
-    <div className="grid gap-10 md:grid-cols-3">
-      {areas.map(({ id, title, items }) => (
-        <div key={id}>
-          <h3 className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
-            <Fit>{title}</Fit>
-          </h3>
-          <ul className="mt-4">
-            {items.map((item) => (
-              <li key={item} className="border-line border-t py-2.5">
-                <Fit>{item}</Fit>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    <>
+      <div className="border-line border-t md:hidden">
+        {areas.map((area, index) => (
+          <AccordionItem
+            key={area.id}
+            id={area.id}
+            defaultOpen={index === 0}
+            title={<Fit>{area.title}</Fit>}
+          >
+            <PerformanceAreaItemList items={area.items} />
+          </AccordionItem>
+        ))}
+      </div>
+      <div className="hidden gap-10 md:grid md:grid-cols-3">
+        {areas.map(({ id, title, items }) => (
+          <div key={id}>
+            <h3 className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
+              <Fit>{title}</Fit>
+            </h3>
+            <div className="mt-4">
+              <PerformanceAreaItemList items={items} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
