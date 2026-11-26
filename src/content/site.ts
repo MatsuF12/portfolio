@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://matsuh.me',
+  url: 'https://matsuf.dev',
   ogImage: {
     path: '/og/social.jpg',
     width: 1200,

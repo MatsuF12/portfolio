@@ -14,13 +14,13 @@ describe('buildMetadata', () => {
     expect(metadata.openGraph?.images).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          url: 'https://matsuh.me/og/social.jpg',
+          url: 'https://matsuf.dev/og/social.jpg',
           type: 'image/jpeg',
           alt: expect.stringContaining('Matsu'),
         }),
       ]),
     );
-    expect(metadata.openGraph?.url).toBe('https://matsuh.me/');
+    expect(metadata.openGraph?.url).toBe('https://matsuf.dev/');
     expect(metadata.twitter).toMatchObject({
       card: 'summary_large_image',
     });
