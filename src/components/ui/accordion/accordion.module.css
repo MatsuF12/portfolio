@@ -1,23 +1,142 @@
 .trigger {
+  position: relative;
+  isolation: isolate;
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.35rem;
-  border-radius: 0.35rem;
-  margin-inline: -0.35rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 0.65rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
   text-align: left;
-  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
   transition:
     color 0.3s var(--ease-out-expo),
-    background-color 0.3s var(--ease-out-expo);
+    background-color 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo);
+}
+
+.trigger::before,
+.trigger::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.trigger::before {
+  inset: -130% -45%;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    transparent 40%,
+    rgb(236 231 218 / 0.05) 45.5%,
+    rgb(236 231 218 / 0.22) 48.5%,
+    rgb(255 248 235 / 0.55) 50%,
+    rgb(234 106 69 / 0.14) 50.6%,
+    rgb(236 231 218 / 0.22) 51.5%,
+    rgb(236 231 218 / 0.05) 54.5%,
+    transparent 60%,
+    transparent 100%
+  );
+  filter: blur(0.35px);
+  mix-blend-mode: soft-light;
+  transform: translate3d(-68%, -68%, 0);
+  opacity: 0;
+}
+
+.trigger::after {
+  inset: -160% -55%;
+  background: linear-gradient(
+    118deg,
+    transparent 28%,
+    rgb(236 231 218 / 0.04) 42%,
+    rgb(236 231 218 / 0.1) 49%,
+    rgb(234 106 69 / 0.08) 50%,
+    rgb(236 231 218 / 0.1) 51%,
+    rgb(236 231 218 / 0.04) 58%,
+    transparent 72%
+  );
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  transform: translate3d(-68%, -68%, 0);
+  opacity: 0;
+}
+
+.trigger:not([data-expanded='true'])::before {
+  animation: accordionWaveShine 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.trigger:not([data-expanded='true'])::after {
+  animation: accordionWaveShineSoft 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 0.07s;
+}
+
+.trigger > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes accordionWaveShine {
+  0%,
+  5% {
+    transform: translate3d(-72%, -72%, 0) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  38% {
+    transform: translate3d(72%, 72%, 0) scale(1.015);
+    opacity: 1;
+  }
+
+  44% {
+    transform: translate3d(78%, 78%, 0) scale(1);
+    opacity: 0;
+  }
+
+  45%,
+  100% {
+    transform: translate3d(78%, 78%, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes accordionWaveShineSoft {
+  0%,
+  6% {
+    transform: translate3d(-76%, -76%, 0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.85;
+  }
+
+  40% {
+    transform: translate3d(76%, 76%, 0);
+    opacity: 0.75;
+  }
+
+  46%,
+  100% {
+    transform: translate3d(82%, 82%, 0);
+    opacity: 0;
+  }
 }
 
 .trigger:hover {
-  color: var(--ink);
-  background-color: rgb(236 231 218 / 0.05);
+  background-color: rgb(236 231 218 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(236 231 218 / 0.12);
 }
 
 .trigger:focus-visible {
@@ -27,12 +146,39 @@
 
 .chevron {
   flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--ink);
+  opacity: 0.92;
   transform: rotate(180deg);
   transition: transform 0.35s var(--ease-out-expo);
 }
 
+.trigger:not([data-expanded='true']) .chevron {
+  animation: chevronInvite 2.4s ease-in-out infinite;
+}
+
 .trigger[data-expanded='true'] .chevron {
+  animation: none;
   transform: rotate(0deg);
+}
+
+@keyframes chevronInvite {
+  0%,
+  100% {
+    transform: rotate(180deg) translateY(0);
+    opacity: 0.92;
+  }
+
+  45% {
+    transform: rotate(180deg) translateY(4px);
+    opacity: 1;
+  }
+
+  55% {
+    transform: rotate(180deg) translateY(4px);
+    opacity: 1;
+  }
 }
 
 .panel {
@@ -50,12 +196,20 @@
 }
 
 .panelInner > :first-child {
-  padding-bottom: 0.25rem;
+  padding: 0.35rem 0.65rem 0.85rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .chevron,
   .panel {
+    animation: none;
     transition: none;
+  }
+
+  .trigger:not([data-expanded='true']) .chevron,
+  .trigger:not([data-expanded='true'])::before,
+  .trigger:not([data-expanded='true'])::after {
+    animation: none;
+    opacity: 0;
   }
 }

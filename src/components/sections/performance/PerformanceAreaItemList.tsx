@@ -8,7 +8,10 @@ export function PerformanceAreaItemList({
   return (
     <ul>
       {items.map((item) => (
-        <li key={item} className="border-line border-t py-2.5">
+        <li
+          key={item}
+          className="border-line text-ink border-t py-2.5 text-sm leading-snug"
+        >
           <Fit>{item}</Fit>
         </li>
       ))}

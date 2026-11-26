@@ -8,8 +8,8 @@ export const about = {
   highlights: [
     'Frontend engineering',
     'Performance optimization',
-    'Software architecture',
     'Full-stack experience',
+    'Software architecture',
     'Technical leadership',
   ],
 } as const;

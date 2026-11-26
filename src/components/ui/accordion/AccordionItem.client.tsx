@@ -17,8 +17,13 @@ export function AccordionItem({
   const { buttonId, panelId } = accordionIds(id);
 
   return (
-    <div className={cn('border-line border-b last:border-b-0', className)}>
-      <h3 className="text-label font-mono tracking-[0.08em] uppercase">
+    <div
+      className={cn(
+        'border-line bg-canvas/30 rounded-lg border font-mono tracking-[0.04em]',
+        className,
+      )}
+    >
+      <h3 className="m-0 p-0">
         <button
           type="button"
           id={buttonId}
