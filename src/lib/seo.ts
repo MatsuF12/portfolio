@@ -14,6 +14,7 @@ export function buildMetadata(locale: Locale): Metadata {
     metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
+    keywords: [...meta.keywords],
     applicationName: profile.name,
     authors: [{ name: profile.fullName, url: site.url }],
     creator: profile.fullName,
@@ -68,8 +69,22 @@ export function buildPersonJsonLd(): string {
     name: profile.fullName,
     alternateName: profile.name,
     jobTitle: profile.role,
+    description:
+      'Senior full-stack engineer in São Paulo — React, Next.js, design systems, e-commerce and production performance.',
     url: site.url,
     address: { '@type': 'PostalAddress', addressLocality: profile.location },
+    worksFor: { '@type': 'Organization', name: 'Stefanini Group' },
+    knowsAbout: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Design Systems',
+      'E-commerce',
+      'Frontend Performance',
+      'Frontend Architecture',
+      'Technical Leadership',
+    ],
+    knowsLanguage: ['en', 'pt-BR', 'es'],
     sameAs: profile.links
       .filter(({ id }) => id === 'linkedin' || id === 'github')
       .map(({ href }) => href),
