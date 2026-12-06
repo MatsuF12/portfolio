@@ -29,14 +29,20 @@ export function MarqueePauseToggle({
       />
       <span
         aria-hidden="true"
-        className={cn(styles.whenRunning, 'inline-flex items-center gap-[0.35em]')}
+        className={cn(
+          styles.whenRunning,
+          'inline-flex items-center gap-[0.35em]',
+        )}
       >
         <PauseIcon className={inlineIconClassName} />
         {pauseText}
       </span>
       <span
         aria-hidden="true"
-        className={cn(styles.whenPaused, 'inline-flex items-center gap-[0.35em]')}
+        className={cn(
+          styles.whenPaused,
+          'inline-flex items-center gap-[0.35em]',
+        )}
       >
         <PlayIcon className={inlineIconClassName} />
         {playText}

@@ -17,7 +17,8 @@ interface ContactCtaProps {
 }
 
 export function ContactCta({ text }: ContactCtaProps) {
-  const { links, opensInNewTab, emailCopyAction, emailCopied } = getContent().ui;
+  const { links, opensInNewTab, emailCopyAction, emailCopied } =
+    getContent().ui;
   const resume = profile.links.find(({ id }) => id === 'resume');
   const emailAddress = profileEmailAddress();
 

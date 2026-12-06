@@ -47,7 +47,7 @@ export function Performance() {
           <p className="mt-8 max-w-md text-right text-sm text-pretty md:ml-auto">
             <a
               href="#contact"
-              className="text-ink-muted hover:text-ink inline-flex items-center gap-1.5 underline decoration-line/40 underline-offset-[0.2em] transition-colors duration-300"
+              className="text-ink-muted hover:text-ink decoration-line/40 inline-flex items-center gap-1.5 underline underline-offset-[0.2em] transition-colors duration-300"
             >
               <Fit>{labels.metricsInvite}</Fit>
               <ChevronRightIcon className={inlineIconClassName} />

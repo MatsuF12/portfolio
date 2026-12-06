@@ -1,6 +1,10 @@
 import { cn } from '@/lib/cn';
 
-export function ExternalLinkIcon({ className }: { readonly className?: string }) {
+export function ExternalLinkIcon({
+  className,
+}: {
+  readonly className?: string;
+}) {
   return (
     <svg
       aria-hidden

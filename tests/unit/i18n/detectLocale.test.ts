@@ -12,7 +12,9 @@ describe('resolveLocaleFromAcceptLanguage', () => {
 
   it('falls back to English for unsupported languages', () => {
     expect(resolveLocaleFromAcceptLanguage('ja')).toBe(defaultLocale);
-    expect(resolveLocaleFromAcceptLanguage('de-DE,fr;q=0.8')).toBe(defaultLocale);
+    expect(resolveLocaleFromAcceptLanguage('de-DE,fr;q=0.8')).toBe(
+      defaultLocale,
+    );
   });
 
   it('falls back to English when parsing throws', () => {
