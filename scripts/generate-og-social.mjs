@@ -52,7 +52,9 @@ async function main() {
   await writeFile(OUT, composed);
 
   const { width, height, size } = await sharp(composed).metadata();
-  console.log(`Wrote ${OUT} (${width}×${height}, ${(size / 1024).toFixed(1)} KiB)`);
+  console.log(
+    `Wrote ${OUT} (${width}×${height}, ${(size / 1024).toFixed(1)} KiB)`,
+  );
 }
 
 main().catch((error) => {

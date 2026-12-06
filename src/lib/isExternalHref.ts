@@ -17,6 +17,8 @@ export function newTabLinkProps(href: string): {
 }
 
 /** @deprecated Use {@link newTabLinkProps} */
-export function externalLinkProps(href: string): ReturnType<typeof newTabLinkProps> {
+export function externalLinkProps(
+  href: string,
+): ReturnType<typeof newTabLinkProps> {
   return newTabLinkProps(href);
 }

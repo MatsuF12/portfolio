@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { LOCALE_COOKIE, SIMULATE_ACCEPT_LANGUAGE_HEADER } from '@/i18n/detectLocale';
+import {
+  LOCALE_COOKIE,
+  SIMULATE_ACCEPT_LANGUAGE_HEADER,
+} from '@/i18n/detectLocale';
 
 test.describe('locale auto-detection', () => {
   test.beforeEach(async ({ context }) => {
@@ -26,7 +29,9 @@ test.describe('locale auto-detection', () => {
     await expect(page).toHaveURL(/\/es$/);
   });
 
-  test('stays on English when the language is unsupported', async ({ page }) => {
+  test('stays on English when the language is unsupported', async ({
+    page,
+  }) => {
     await page.setExtraHTTPHeaders({
       [SIMULATE_ACCEPT_LANGUAGE_HEADER]: 'ja,ko;q=0.8',
     });
