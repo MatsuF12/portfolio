@@ -43,7 +43,7 @@ export function Hero() {
             hideLabel={ui.hero.hideStructure}
           />
         </div>
-        <HeroHeadline lines={hero.headlineLines} />
+        <HeroHeadline lines={hero.headlineLines} prefix={hero.headlinePrefix} />
         <div className="border-line mt-10 grid gap-8 border-t pt-6 md:mt-12 md:grid-cols-12">
           <HeroMeta items={hero.meta} className="md:col-span-4" />
           <HeroDescription

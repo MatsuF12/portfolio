@@ -23,4 +23,25 @@ describe('HeroHeadline', () => {
     }
     expect(heading.querySelector('.locale-fit')).toBeNull();
   });
+
+  it('includes the screen-reader-only prefix in the H1 without changing the visible lines', () => {
+    const lines = [
+      'Fast interfaces,',
+      'and the systems',
+      'behind them.',
+    ] as const;
+    render(
+      <HeroHeadline
+        lines={lines}
+        prefix="Fabio Matsumoto — Senior Full-Stack Engineer in São Paulo"
+      />,
+    );
+
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading.textContent).toContain('Fabio Matsumoto');
+    expect(heading.textContent).toContain('Senior Full-Stack Engineer');
+    expect(heading.querySelector('.sr-only')?.textContent).toContain(
+      'Fabio Matsumoto',
+    );
+  });
 });
