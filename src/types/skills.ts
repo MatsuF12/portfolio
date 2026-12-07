@@ -36,6 +36,8 @@ export interface SkillsContent {
   readonly installNote: string;
   readonly viewOnGithub: string;
   readonly basedOnLabel: string;
+  readonly copyLabel: string;
+  readonly copiedLabel: string;
   readonly note: string;
   readonly skills: readonly SkillEntry[];
 }

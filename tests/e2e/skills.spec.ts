@@ -33,5 +33,9 @@ for (const { path, heading } of LOCALES) {
       'href',
       'https://github.com/MatsuF12/skill-explanation-in-video',
     );
+
+    await expect(page.getByRole('button', { name: /Copy|Copiar/ })).toHaveCount(
+      2,
+    );
   });
 }
