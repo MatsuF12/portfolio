@@ -18,8 +18,8 @@ export const profile: Profile = {
     },
     {
       id: 'github',
-      href: 'https://github.com/hitmain13',
-      display: 'github.com/hitmain13',
+      href: 'https://github.com/MatsuF12',
+      display: 'github.com/MatsuF12',
     },
     { id: 'resume', href: '/fabio-matsumoto-resume.pdf' },
   ],
