@@ -32,6 +32,8 @@ export const skills: SkillsContent = {
     'O pídele a tu agente: “Clona https://github.com/MatsuF12/skill-explanation-in-video e instala la skill explanation-in-video siguiendo el AGENTS.md.”',
   viewOnGithub: 'Ver en GitHub',
   basedOnLabel: 'Basada en',
+  copyLabel: 'Copiar',
+  copiedLabel: 'Copiado',
   note: 'Primera skill — vienen más.',
   skills: [
     {

@@ -4,6 +4,7 @@ import { SkipLink } from '@/components/layout/SkipLink';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { actionControlClassName } from '@/components/ui/actionControl';
+import { CopyCodeButton } from '@/components/ui/CopyCodeButton.client';
 import { Fit } from '@/components/ui/Fit';
 import { ExternalLinkIcon } from '@/components/ui/icons/ExternalLinkIcon';
 import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
@@ -147,9 +148,16 @@ export function SkillsPage({ locale }: { readonly locale: Locale }) {
                 <h3 className="font-display text-xl leading-tight font-bold tracking-tight">
                   {label}
                 </h3>
-                <pre className="border-line bg-canvas/30 mt-4 overflow-x-auto rounded-lg border p-4 font-mono text-sm leading-relaxed whitespace-pre">
-                  {command}
-                </pre>
+                <div className="relative mt-4">
+                  <pre className="border-line bg-canvas/30 overflow-x-auto rounded-lg border p-4 pr-24 font-mono text-sm leading-relaxed whitespace-pre">
+                    {command}
+                  </pre>
+                  <CopyCodeButton
+                    text={command}
+                    copyLabel={content.copyLabel}
+                    copiedLabel={content.copiedLabel}
+                  />
+                </div>
               </div>
             ))}
           </div>
