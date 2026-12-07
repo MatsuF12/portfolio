@@ -7,6 +7,11 @@ export function ScrollToTopOnPathname() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // A hash means the navigation targets a section (e.g. /#about from
+    // /skills): leave the scroll alone so the browser/Next can land on it.
+    if (window.location.hash) {
+      return;
+    }
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
