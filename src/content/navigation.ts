@@ -6,5 +6,6 @@ export const navigation = [
   { id: 'experience', href: '#experience' },
   { id: 'work', href: '#work' },
   { id: 'stack', href: '#stack' },
+  { id: 'skills', href: '/skills' },
   { id: 'contact', href: '#contact' },
 ] as const satisfies readonly NavItem[];
