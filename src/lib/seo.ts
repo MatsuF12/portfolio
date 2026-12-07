@@ -2,11 +2,35 @@ import type { Metadata } from 'next';
 import { profile } from '@/content/profile';
 import { site } from '@/content/site';
 import { getContent } from '@/i18n/getContent';
+import { getSkillsContent } from '@/i18n/getSkillsContent';
 import { localeInfo, locales, type Locale } from '@/i18n/locales';
+import type { PageMeta } from '@/types/content';
 
 export function buildMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  const { path, openGraph } = localeInfo[locale];
+  const paths = Object.fromEntries(
+    locales.map((other) => [other, localeInfo[other].path]),
+  ) as Record<Locale, string>;
+  return buildPageMetadata(locale, meta, localeInfo[locale].path, paths);
+}
+
+export function buildSkillsMetadata(locale: Locale): Metadata {
+  const { meta } = getSkillsContent(locale);
+  const paths: Record<Locale, string> = {
+    en: '/skills',
+    'pt-br': '/pt-br/skills',
+    es: '/es/skills',
+  };
+  return buildPageMetadata(locale, meta, paths[locale], paths);
+}
+
+function buildPageMetadata(
+  locale: Locale,
+  meta: PageMeta,
+  path: string,
+  paths: Record<Locale, string>,
+): Metadata {
+  const { openGraph } = localeInfo[locale];
   const pageUrl = new URL(path, site.url).toString();
   const ogImageUrl = new URL(site.ogImage.path, site.url).toString();
 
@@ -23,12 +47,9 @@ export function buildMetadata(locale: Locale): Metadata {
       canonical: path,
       languages: {
         ...Object.fromEntries(
-          locales.map((other) => [
-            localeInfo[other].htmlLang,
-            localeInfo[other].path,
-          ]),
+          locales.map((other) => [localeInfo[other].htmlLang, paths[other]]),
         ),
-        'x-default': '/',
+        'x-default': paths.en,
       },
     },
     openGraph: {
