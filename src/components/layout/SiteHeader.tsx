@@ -3,6 +3,8 @@ import { MatsuMark } from '@/components/logos/MatsuMark';
 import { Container } from '@/components/ui/Container';
 import { profile } from '@/content/profile';
 import { getContent } from '@/i18n/getContent';
+import { getHomePath } from '@/i18n/locales';
+import { getRequestLocale } from '@/i18n/requestLocale';
 import { ChevronRightIcon } from '@/components/ui/icons/ChevronRightIcon';
 import { inlineIconClassName } from '@/components/ui/icons/inlineIcon';
 import { HeaderState } from './HeaderState.client';
@@ -12,13 +14,14 @@ import { NavLinks } from './NavLinks';
 
 export function SiteHeader() {
   const { ui } = getContent();
+  const homePath = getHomePath(getRequestLocale());
 
   return (
     <HeaderState>
       <AtmosphereFill inFixedHost />
       <Container className="flex items-center justify-between py-4">
         <a
-          href="#main"
+          href={homePath}
           aria-label={profile.name}
           data-component="MatsuMark"
           className="text-ink"
@@ -34,7 +37,7 @@ export function SiteHeader() {
             <NavLinks className="flex gap-7" />
           </nav>
           <a
-            href="#contact"
+            href={`${homePath}#contact`}
             data-component="GetInTouch"
             className="text-label hidden items-center gap-1.5 px-1 py-3 font-mono tracking-[0.08em] uppercase underline-offset-4 hover:underline lg:inline-flex"
           >
