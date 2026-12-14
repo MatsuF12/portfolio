@@ -9,8 +9,13 @@ describe('buildMetadata', () => {
   it('exposes title, description, OG image, and Twitter card', () => {
     const metadata = buildMetadata('en');
 
-    expect(metadata.title).toContain('Matsu');
+    expect(metadata.title).toContain('Fabio Matsumoto');
+    expect(metadata.title).toContain('Senior Full-Stack Engineer');
+    expect(metadata.description).toContain('Fabio Matsumoto');
     expect(metadata.description).toContain('React');
+    expect(metadata.keywords).toEqual(
+      expect.arrayContaining(['Fabio Matsumoto', 'React developer']),
+    );
     expect(metadata.openGraph?.images).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -34,6 +39,9 @@ describe('buildPersonJsonLd', () => {
     expect(JSON.parse(json.replace(/\\u003c/g, '<'))).toMatchObject({
       '@type': 'Person',
       name: 'Fabio Matsumoto',
+      jobTitle: 'Senior Full-Stack Engineer',
+      worksFor: { '@type': 'Organization', name: 'Stefanini Group' },
+      knowsAbout: expect.arrayContaining(['React', 'Next.js']),
     });
   });
 });

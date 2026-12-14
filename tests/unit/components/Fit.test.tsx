@@ -27,10 +27,7 @@ describe('Fit', () => {
 
   it('renders suffix when there are no alternate locale variants', () => {
     const { container } = renderInEnglish(
-      <Fit
-        inline
-        suffix={<span data-testid="affordance">icon</span>}
-      >
+      <Fit inline suffix={<span data-testid="affordance">icon</span>}>
         github.com/hitmain13
       </Fit>,
     );

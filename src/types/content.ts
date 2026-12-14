@@ -7,12 +7,14 @@ import type { UiStrings } from '@/types/ui';
 export interface PageMeta {
   readonly title: string;
   readonly description: string;
+  readonly keywords: readonly string[];
   readonly location: string;
   readonly ogImageAlt: string;
 }
 
 export interface HeroContent {
   readonly eyebrow: string;
+  readonly headlinePrefix: string;
   readonly headlineLines: readonly string[];
   readonly description: string;
   readonly meta: readonly { readonly label: string; readonly value: string }[];

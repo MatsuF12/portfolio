@@ -8,7 +8,8 @@ import { newTabLinkProps, opensInNewTabHref } from '@/lib/isExternalHref';
 import { profileEmailAddress } from '@/lib/profileEmail';
 
 export function ContactLinks() {
-  const { links, opensInNewTab, emailCopyAction, emailCopied } = getContent().ui;
+  const { links, opensInNewTab, emailCopyAction, emailCopied } =
+    getContent().ui;
   const emailAddress = profileEmailAddress();
 
   return (

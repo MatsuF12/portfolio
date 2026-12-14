@@ -2,9 +2,17 @@ import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import styles from './hero.module.css';
 
-export function HeroHeadline({ lines }: { lines: readonly string[] }) {
+interface HeroHeadlineProps {
+  readonly lines: readonly string[];
+  /** Screen-reader-only prefix so the H1 names the person and role
+   *  without changing the visual headline. */
+  readonly prefix?: string;
+}
+
+export function HeroHeadline({ lines, prefix }: HeroHeadlineProps) {
   return (
     <h1 data-component="HeroHeadline" className={styles.headline}>
+      {prefix ? <span className="sr-only">{prefix}: </span> : null}
       {lines.map((line, index) => (
         <span
           key={line}

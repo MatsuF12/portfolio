@@ -46,7 +46,9 @@ export function Fit({
       data-fit-a={others[0]}
       data-fit-b={others[1]}
     >
-      <span className={suffix ? cn(fitWrapClassName, wrapClassName) : undefined}>
+      <span
+        className={suffix ? cn(fitWrapClassName, wrapClassName) : undefined}
+      >
         {children}
         {suffix}
       </span>

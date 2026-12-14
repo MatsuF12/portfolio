@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className={sectionSurfaceClassName}>
       <AtmosphereFill />
       <SectionFrame className={sectionPaddingCompactClassName}>
-        <div className="text-label text-ink-muted grid grid-cols-1 items-center gap-y-3 gap-x-4 font-mono tracking-[0.08em] uppercase sm:grid-cols-[1fr_auto_1fr]">
+        <div className="text-label text-ink-muted grid grid-cols-1 items-center gap-x-4 gap-y-3 font-mono tracking-[0.08em] uppercase sm:grid-cols-[1fr_auto_1fr]">
           <p className="text-center sm:text-left">
             {profile.name}, <Fit inline>{meta.location}</Fit>
           </p>

@@ -41,3 +41,7 @@ export const localeInfo = {
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
+
+export function getHomePath(locale: Locale): string {
+  return localeInfo[locale].path;
+}

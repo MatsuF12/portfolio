@@ -1,6 +1,10 @@
 import { cn } from '@/lib/cn';
 
-export function ChevronRightIcon({ className }: { readonly className?: string }) {
+export function ChevronRightIcon({
+  className,
+}: {
+  readonly className?: string;
+}) {
   return (
     <svg
       aria-hidden

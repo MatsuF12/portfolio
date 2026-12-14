@@ -18,6 +18,7 @@ export const ui = {
     experience: 'Experiência',
     work: 'Projetos',
     stack: 'Stack',
+    skills: 'Skills',
     contact: 'Contato',
   },
   hero: {

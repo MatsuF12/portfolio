@@ -33,7 +33,7 @@ export function ContactEmailRow({
       <span className="text-label text-ink-muted font-mono tracking-[0.08em] uppercase">
         {fieldLabel}
       </span>
-      <span className="font-display w-fit max-w-full inline-flex items-center gap-[0.35em] text-xl font-bold tracking-tight underline-offset-8 group-hover:underline xl:text-3xl">
+      <span className="font-display inline-flex w-fit max-w-full items-center gap-[0.35em] text-xl font-bold tracking-tight underline-offset-8 group-hover:underline xl:text-3xl">
         {display}
         <CopyStatusIcon copied={copied} />
       </span>

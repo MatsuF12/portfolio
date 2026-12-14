@@ -14,7 +14,7 @@ import {
   type Locale,
 } from '@/i18n/locales';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (!(LOCALE_HOME_PATHS as readonly string[]).includes(pathname))
     return NextResponse.next();

@@ -161,7 +161,7 @@ async function processJob(job) {
           job.maxWidth,
           job.aspect,
           job.padRatio ?? 0.08,
-          job.letterboxBackground ?? { r: 17, g: 26, b: 44 },
+          job.letterboxBackground ?? EXPERIENCE_SURFACE,
         )
       : await fitCover(input, job.maxWidth, job.aspect, job.position);
   const out = await encodeWebp(fitted, job.quality);

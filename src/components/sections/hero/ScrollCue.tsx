@@ -28,7 +28,10 @@ export function ScrollCue({ label, step, className }: ScrollCueProps) {
     >
       {label}
       <ArrowDownIcon
-        className={cn(inlineIconClassName, 'text-ink-muted group-hover:text-ink')}
+        className={cn(
+          inlineIconClassName,
+          'text-ink-muted group-hover:text-ink',
+        )}
       />
       <span aria-hidden="true" className="bg-line block h-10 w-px">
         <span className={cn(styles.cueLine, 'bg-ink block h-full w-px')} />
